@@ -2834,8 +2834,18 @@ The selected date and note will be stored with the rank, medal or title record.
  <li><strong>LibreOffice Calc:</strong> File &gt; Save As, then select Excel 2007-365 (.xlsx) and confirm the Excel format if prompted.</li>
  </ul>
  Alternative applications may alter dropdowns or worksheet structure. Check that the Personnel worksheet, original column headings and exact rank and regiment values remain intact before uploading.</li>
- <li>Fill only the action columns required (up to 500 actions per upload). New Username requires a matching Roblox ID; Newly Obtained Award selects a medal; Promotion and Demotion select a rank; Inactivity selects Archive; Enlistment selects an active regiment and requires Rank; Regiment Transfer selects a different active regiment. Promotions must be strictly higher and demotions strictly lower than the current rank. Existing awards and unchanged or occupied usernames are rejected. Roblox Username and Record Date are mandatory. Roblox ID is otherwise optional. Multiple compatible actions may share a row and reason; username changes run last within a row. Use separate rows for enlistment, conflicting actions or different reasons and dates. Regiment-specific templates prefill Enlistment; clear that cell for existing-profile actions.</li>
- <li>Reason is mandatory for Newly Obtained Award, Promotion and Demotion. Record Date must be DD/MM/YYYY or Before September 2026. Medal Recipient is visual-only and ignored during import.</li>
+ <li>Complete Column A (Roblox Username) and Column L (Record Date) for every action. Column B (Roblox ID) is mandatory for New Username and Enlistment, and optional for other actions. Use the currently registered username in A for existing personnel. Enter the date as DD/MM/YYYY or Before September 2026.</li>
+ <li>Complete only the relevant action columns (up to 500 actions per upload):
+ <ul><li><strong>C — New Username:</strong> enter the new username; B must match the existing profile. K is optional.</li>
+ <li><strong>D — Newly Obtained Award:</strong> select an award not already held; K (Reason) is mandatory.</li>
+ <li><strong>E — Promotion:</strong> select a strictly higher rank; K (Reason) is mandatory.</li>
+ <li><strong>F — Demotion:</strong> select a strictly lower rank; K (Reason) is mandatory.</li>
+ <li><strong>G — Inactivity:</strong> select Archive; K is optional.</li>
+ <li><strong>H — Enlistment:</strong> select the initial active regiment. A (Roblox Username), B (Roblox ID), I (initial Rank) and L (Record Date) are mandatory; K is optional. Use a separate row for each new recruit.</li>
+ <li><strong>I — Rank:</strong> initial rank for Enlistment only; leave blank for existing-profile actions.</li>
+ <li><strong>J — Regiment Transfer:</strong> select a different active regiment; K is optional. The current regiment is retrieved from the existing profile.</li>
+ <li><strong>M — Medal Recipient:</strong> visual only; ignored during import.</li></ul></li>
+ <li>Multiple compatible actions may share a row, reason and date. Username changes run last within a row. Use separate rows for different reasons or dates. Do not combine conflicting actions. Regiment-specific templates prefill H; clear H for existing-profile actions.</li>
  <li>Independent dropdowns reflect registry options at export. Leave unused action columns blank. The website validates literal values independently and rejects formulas in action cells. Keep original headings and worksheet. Save as .xlsx, upload, verify and review before confirming. Download the new template instead of using an old enlistment-only sheet.</li>
  <li>Download the Personnel Action Receipt (PDF) or Action Report (Excel) for confirmed and rejected actions and reasons. Neither report is an import template.</li></ol></div>
  <div class="bulk-controls"><select id="bulkTemplateUnit" aria-label="Template regiment" onfocus="bulkRefreshUnits()"><option value="">Default Template</option></select><button class="secondary-btn" onclick="bulkDownloadTemplate()">Download Excel Template</button><button class="secondary-btn" onclick="document.getElementById('bulkFile').click()">Upload Excel File</button></div>
@@ -11450,24 +11460,31 @@ async function bulkDownloadTemplate(){
  if(units.includes(selected)&&i<=101)ws.getCell(i,8).value=selected;
  }
  ws.addConditionalFormatting({ref:'K2:K501',rules:[{type:'expression',formulae:['AND(OR(LEN(TRIM($D2))>0,LEN(TRIM($E2))>0,LEN(TRIM($F2))>0),LEN(TRIM($K2))=0)'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFFCCCC'}}}}]});
+ const missingFill={fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFFCCCC'}}};
+ const enlistmentUsed='AND(LEN(TRIM($H2))>0,OR(LEN(TRIM($A2))>0,LEN(TRIM($B2))>0,LEN(TRIM($I2))>0,LEN(TRIM($L2))>0))';
+ for(const col of ['A','B','I','L'])ws.addConditionalFormatting({ref:col+'2:'+col+'501',rules:[{type:'expression',formulae:[`AND(${col==='B'?'OR('+enlistmentUsed+',LEN(TRIM($C2))>0)':enlistmentUsed},LEN(TRIM($${col}2))=0)`],style:missingFill}]});
  await ref.protect('VaM-template');await ws.protect('VaM-template',{selectLockedCells:true,selectUnlockedCells:true});await bulkSaveWorkbook(wb,'VaM_Personnel_Import.xlsx');
  }catch(e){bulkMessage(e.message);}finally{bulkLock(false);}}
 function bulkRankOrder(rank){const parts=splitRegistryRank(rank), pos=getRegistryRankPosition(rank);return pos===QUICK_RANKS.length?null:[pos,parts.appointment?getSubstantiveRankPosition(parts.substantive):0];}
 function bulkPlan(r,people,units){
  const x={...r,result:'Rejected',details:'',record:''};const fail=t=>({...x,details:t});const norm=v=>String(v||'').trim().toLowerCase();const validName=v=>/^[A-Za-z0-9_]{3,20}$/.test(v);const id=r.robloxId;
  if(r.invalid)return fail(r.invalid);if(!validName(r.username)||id&&!/^[1-9]\d*$/.test(id))return fail('Invalid username or Roblox ID');if(!bulkCategories.includes(r.category))return fail('Invalid Action Category');const date=bulkDate(r.date);if(!date)return fail('Invalid Record Date');
- const names=people.filter(p=>norm(p.username)===norm(r.username)),ids=id?people.filter(p=>String(p.robloxId||'')===id):[];
- if(names.length>1||ids.length>1||names.length&&ids.length&&names[0].id!==ids[0].id||names.length&&id&&String(names[0].robloxId||'')!==id)return fail('Conflicting existing identity');
- const existing=names[0]||ids[0];if(existing&&norm(existing.username)!==norm(r.username))return fail('Username does not match Roblox ID');if(existing)x.record=existing.id.startsWith('Pending row ')?'Pending enlistment':existing.id;
+ const names=people.filter(p=>norm(p.username)===norm(r.username)),ids=id?people.filter(p=>String(p.robloxId||'').trim()===id):[];
+ if((r.category==='Enlistment'||r.category==='Username Update')&&!id)return fail('Roblox ID is mandatory for '+r.category);
+ if(names.length>1)return fail('Multiple profiles share the submitted username');
+ if(ids.length>1)return fail('Multiple profiles share the submitted Roblox ID');
+ if(names.length&&ids.length&&names[0].id!==ids[0].id)return fail('Username and Roblox ID belong to different profiles');
+ if(names.length&&id&&String(names[0].robloxId||'').trim()!==id)return fail('Submitted Roblox ID does not match the ID recorded on this profile');
+ const existing=names[0]||ids[0];if(existing&&norm(existing.username)!==norm(r.username))return fail('Roblox Username must be the currently registered username; enter the replacement in New Username');if(existing)x.record=existing.id.startsWith('Pending row ')?'Pending enlistment':existing.id;
  if(['Newly Obtained Award','Promotion','Demotion'].includes(r.category)&&!r.reason.trim())return fail('Mandatory reason not provided');
  if(r.category==='Enlistment'){
  if(existing)return {...x,result:'Existing Profile Found',details:'Existing profile retained unchanged'};
- if(!bulkRanks().includes(r.regiment))return fail('Rank not recognised');if(!bulkActiveUnits(units).includes(r.input))return fail('Regiment not recognised or inactive');
+ if(!r.regiment)return fail('Initial Rank (Column I) is mandatory for Enlistment');if(!bulkRanks().includes(r.regiment))return fail('Rank not recognised');if(!bulkActiveUnits(units).includes(r.input))return fail('Regiment not recognised or inactive');
  return {...x,result:'Ready',details:'Create '+r.regiment+' in '+r.input,person:{name:r.username,username:r.username,robloxId:id,rank:r.regiment,title:'',unit:r.input,status:'Active',medals:[],serviceEvents:[],campaignHistory:[],rankHistory:[{rank:r.regiment,date,reason:r.reason}],titleHistory:[],unitHistory:[{unit:r.input,date,reason:r.reason}]}};
  }
  if(!existing)return fail('Existing profile not found');const p=JSON.parse(JSON.stringify(existing));ensureServiceCollections(p);let details='';
  switch(r.category){
- case 'Username Update':if(!id||String(p.robloxId||'')!==id)return fail('Matching Roblox ID required for username update');if(!validName(r.input)||norm(r.input)===norm(p.username)||people.some(q=>q.id!==p.id&&norm(q.username)===norm(r.input)))return fail('Invalid, unchanged or duplicate new username');details=p.username+' → '+r.input;p.username=r.input;p.serviceEvents.push({type:'username_changed',date,item:details,reason:r.reason||'Roblox username updated'});break;
+ case 'Username Update':if(!id||String(p.robloxId||'').trim()!==id)return fail('Matching Roblox ID required for username update');if(!validName(r.input)||String(r.input)===String(p.username||'').trim()||people.some(q=>q.id!==p.id&&norm(q.username)===norm(r.input)))return fail('Invalid, unchanged or duplicate new username');details=p.username+' → '+r.input;p.username=r.input;p.serviceEvents.push({type:'username_changed',date,item:details,reason:r.reason||'Roblox username updated'});break;
  case 'Newly Obtained Award':if(!QUICK_MEDALS.includes(r.input))return fail('Medal not recognised');if(p.medals.some(m=>norm(m.name)===norm(r.input)))return fail('Medal already held');p.medals.push({name:r.input,grade:'',date,citation:r.reason});details='Award '+r.input;break;
  case 'Promotion':case 'Demotion':{if(!bulkRanks().includes(r.input))return fail('Rank not recognised');const a=bulkRankOrder(p.rank),b=bulkRankOrder(r.input);if(!a||!b)return fail('Current rank cannot be safely compared');const diff=b[0]-a[0]||b[1]-a[1];if(r.category==='Promotion'?diff>=0:diff<=0)return fail('Selected rank is not '+(r.category==='Promotion'?'higher':'lower'));const former=p.rank;p.rank=r.input;details=former+' → '+r.input;p.rankHistory.push({rank:r.input,date,reason:(r.category==='Promotion'?'Promoted':'Demoted')+' from '+former+': '+r.reason});p.serviceEvents.push(r.category==='Promotion'?{type:'rank_promoted',date,item:r.input,former,reason:r.reason}:{type:'rank_removed',date,item:former,replacement:r.input,reason:r.reason});break;}
  case 'Regiment Transfer':{if(!bulkActiveUnits(units).includes(r.input)||units.filter(u=>norm(u.title)===norm(r.input)).length!==1)return fail('Destination regiment not recognised, inactive or ambiguous');if(norm(p.unit)===norm(r.input))return fail('Already in destination regiment');const previousUnit=p.unit||'Unassigned';p.unit=r.input;details=previousUnit+' → '+r.input;p.unitHistory.push({unit:r.input,previousUnit,date,reason:r.reason});p.serviceEvents.push({type:'unit_transfer',date,item:details,reason:r.reason});break;}
