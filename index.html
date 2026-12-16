@@ -2038,6 +2038,45 @@ th {
     background: #bfa16f; font-weight: bold; outline: 2px solid #761c25; outline-offset: -2px; box-shadow: none;
 }
 #personnelSpreadsheet .personnel-sheet-table tbody td.sheet-col-username.sheet-crosshair-focus { background: #bfa16f; box-shadow: none; }
+
+/* Davenport desk theme — paper records and exports remain isolated. */
+body {
+ background: radial-gradient(ellipse at 45% 0%, #503324 0%, transparent 65%), repeating-linear-gradient(96deg, #ffffff03 0px, #ffffff03 1px, transparent 2px, transparent 9px), #291a12;
+ color:#d5b477;
+}
+.page {--red:#e1bc78;--dark-red:#f0cc90;--gold:#b58c4c;--cream:#39251a;--light-cream:#422c20;--border:#80603b;--text:#e6c995;--muted:#c0a47b;color:var(--text);}
+:is(.passport,.certificate-profile-export,.personnel-ledger-export,#personnelSpreadsheet) {--red:#761c25;--dark-red:#4e1118;--gold:#a98743;--cream:#f4ecd9;--light-cream:#fffaf0;--border:#d4c5aa;--text:#28221c;--muted:#756b61;color:var(--text);}
+.top-header,.nav-tabs {background:linear-gradient(180deg,#493022,#2e1c13);border-bottom:3px double #a98743;}
+.role-badge,.site-version {background:#2c1b12;color:#e6c995;border:1px solid #a98743;}
+:is(.entry-card,.login-box,.admin-card,.quick-recorder,.unit-recorder,.unit-transfer-registry,.campaign-record-registry,.unit-membership-transfer-registry,.review-queue,.account-management,.update-board,.update-admin-editor,.audit-card,.registry-modal,.unit-roster-section-header) {background:linear-gradient(145deg,#493022,#352219);border:3px double #a98743;border-radius:5px;box-shadow:inset 0 0 0 2px #28190f,0 7px 18px #0004;}
+:is(.review-card,.account-row,.quick-note-box,.quick-unit-assignment-box,.unit-transfer-current,.unit-membership-summary,.flag-target-summary,.history-confirm-summary,.review-note,.unit-action-menu,.unit-roster-empty,.person-card,.username-suggestion) {background:#39251a;border-color:#80603b;color:#e6c995;}
+:is(#bulkPersonnelImport,#campaignBulkPersonnelImport) :is(.bulk-summary > div,.bulk-instructions) {background:#302017;border-color:#80603b;}
+#personnelList .person-card.selected,#personnelList .person-card.selected:hover {background:#62432b;border-color:#d5b477;box-shadow:inset 4px 0 #d5b477;}
+.page :is(input,select,textarea):not(:is(.passport,.passport *,.certificate-profile-export *)) {background:#291b13;color:#e6c995;border-color:#9b7847;color-scheme:dark;}
+.page :is(input,textarea):not(.passport *)::placeholder {color:#b99b75;}
+.page :is(input,select,textarea):disabled:not(.passport *) {opacity:.65;}
+.page :is(th):not(:is(#personnelSpreadsheet *,.passport *,.personnel-ledger-export *)) {background:#503522;color:#e9c98c;}
+.page :is(.status-active,.unit-status-active,.quick-feedback.success,.quick-unit-message.success) {color:#b5d29b;}
+.page :is(.quick-unit-message.notice,.quick-id-message) {color:#e6c995;}
+.page a:not(.passport *) {color:#f0ce8e;}
+/* Consistent brass-edged controls; keep compact icon and circular controls distinct. */
+.page button:not(:is(.passport *,.certificate-profile-export *,.personnel-ledger-export *,.person-card,.performance-toggle,.quick-id-toggle)) {
+ background:linear-gradient(#63452e,#3d281b);color:#efd39a;border:1px solid #b58c4c;border-radius:4px;
+ font: bold 13px/1.35 Georgia,serif;min-height:38px;padding:9px 14px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+ box-shadow:inset 0 1px #e6c99535,0 2px 3px #0004;
+}
+.page button:not(:is(.passport *,.certificate-profile-export *,.personnel-ledger-export *,.person-card,.performance-toggle,.quick-id-toggle)):hover:not(:disabled),.page button.active:not(:is(.passport *,.performance-toggle,.quick-id-toggle)) {background:linear-gradient(#89643c,#62432b);color:#fff0c9;border-color:#e1bc78;}
+.page button:focus-visible:not(.passport *) {outline:2px solid #f1ce88;outline-offset:2px;}
+.page button:disabled:not(.passport *) {cursor:not-allowed;opacity:.5;}
+.page :is(.performance-toggle,.quick-id-toggle) {border-color:#b58c4c;}
+.page :is(.unit-status-btn,.review-delete-btn,.sheet-export-btn) {width:38px;min-width:38px;height:38px;padding:0!important;display:inline-grid;place-items:center;}
+.page :is(.quick-enter-btn,.unit-enter-btn,.quick-date-btn,.unit-date-btn) {min-height:46px;}
+.page .review-actions>button {min-height:48px;}
+.page .header-right .section-refresh-btn {min-height:38px;padding:9px 14px;}
+.page .nav-tabs {gap:6px;padding-top:8px;padding-bottom:8px;}
+.page .tab-button.active {border-bottom:3px solid #e1bc78;}
+#soundToggle {position:fixed;bottom:12px;left:14px;z-index:5001;background:linear-gradient(#63452e,#3d281b);color:#efd39a;border:1px solid #b58c4c;border-radius:4px;padding:8px 13px;font:bold 13px Georgia,serif;}
+#soundToggle:hover {background:#89643c;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -11506,5 +11545,51 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
         <button type="button" class="primary-btn" id="formationDateSave" style="margin-top:0" onclick="saveFormationDate()">Save Creation Date</button>
     </div>
 </dialog>
+<button type="button" id="soundToggle" aria-pressed="true">Sound: on</button>
+<script>
+// Mechanical sounds ported from Campaign V0.2.2.
+(() => {
+    let enabled = true, ctx, lastHover = -Infinity;
+    try { enabled = localStorage.getItem('vam-ui-sound') !== 'off'; } catch (_) {}
+    const toggle = document.getElementById('soundToggle');
+    function label(){toggle.textContent = 'Sound: ' + (enabled ? 'on' : 'off');toggle.setAttribute('aria-pressed',String(enabled));}
+    label();
+    function unlock(){
+        if (!enabled) return;
+        try { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; ctx ||= new Audio(); if(ctx.state==='suspended') ctx.resume().catch(()=>{}); } catch (_) {}
+    }
+    function play(click){
+        if (!enabled || !ctx || ctx.state !== 'running') return;
+        try {
+            const t=ctx.currentTime, duration=click ? .045 : .032;
+            const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate), data=buffer.getChannelData(0);
+            for(let i=0;i<data.length;i++){
+                const x=i/ctx.sampleRate;
+                data[i]=(Math.random()*2-1)*Math.exp(-x/(click ? .007 : .005));
+            }
+            const noise=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
+            noise.buffer=buffer;filter.type='bandpass';filter.frequency.value=2400;filter.Q.value=click ? .55 : .85;gain.gain.value=click ? .24 : .065;
+            noise.connect(filter).connect(gain).connect(ctx.destination);noise.start(t);
+            if(click){
+                const body=ctx.createBufferSource(), low=ctx.createBiquadFilter(), weight=ctx.createGain();
+                body.buffer=buffer;low.type='lowpass';low.frequency.value=720;low.Q.value=.5;weight.gain.value=.65;
+                body.connect(low).connect(weight).connect(ctx.destination);body.start(t);
+            }
+        } catch (_) {}
+    }
+    const control = target => target instanceof Element ? target.closest('button,input[type=file],.entry-card,[role=button]') : null;
+    document.addEventListener('pointerdown',unlock,true);
+    document.addEventListener('keydown',unlock,true);
+    document.addEventListener('pointerover',e=>{
+        const b=control(e.target);if(!b||b.disabled||e.pointerType==='touch'||(e.relatedTarget instanceof Node&&b.contains(e.relatedTarget)))return;
+        const now=performance.now();if(now-lastHover<65)return;lastHover=now;play(false);
+    });
+    document.addEventListener('click',e=>{
+        const b=control(e.target);if(!b||b.disabled||b===toggle||!e.isTrusted)return;
+        unlock();if(ctx?.state==='running')play(true);else if(ctx)ctx.resume().then(()=>play(true)).catch(()=>{});
+    },true);
+    toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('vam-ui-sound',enabled?'on':'off');}catch(_){}label();if(enabled){unlock();if(ctx?.state==='running')play(true);else if(ctx)ctx.resume().then(()=>play(true)).catch(()=>{});}});
+})();
+</script>
 </body>
 </html>
