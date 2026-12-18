@@ -7410,7 +7410,7 @@ async function downloadOrderOfBattleImage(archives){
     // Reuse the roster's scoped styles without duplicating its live ID.
     const style=document.createElement('style');
     const rules=[];for(const sheet of document.styleSheets){try{for(const rule of sheet.cssRules){if(rule.cssText.includes('#unitRosterTable'))rules.push(rule.cssText.replaceAll('#unitRosterTable','#oobExportCapture'));}}catch(_) {}}
-    style.textContent=rules.join('\n')+'\n#oobExportCapture{position:absolute!important;left:0;top:0;z-index:-1;width:'+Math.max(900,Math.ceil(source.getBoundingClientRect().width))+'px;max-width:none;height:auto;overflow:visible;box-shadow:none!important;}#oobExportCapture::before{display:none;}#oobExportCapture .oob-branch{border-top:0;}';
+    style.textContent=rules.join('\n')+'\n#oobExportCapture{position:absolute!important;left:0;top:0;z-index:-1;width:'+Math.max(900,Math.ceil(source.getBoundingClientRect().width))+'px;max-width:none;height:auto;overflow:visible;box-shadow:none!important;}#oobExportCapture::before{display:none;}#oobExportCapture .oob-branch{border-top:0;}#oobExportCapture .certificate-export-rule,#oobExportCapture .certificate-export-corner{position:absolute;pointer-events:none;z-index:2;}#oobExportCapture .certificate-export-rule{border:1px solid #8b7348;}#oobExportCapture .certificate-export-corner{width:8px;height:8px;background:#8b7348;transform:rotate(45deg);}';
     document.head.append(style);document.body.append(clone);
     try{
         for(const inset of [7,13]){const rule=document.createElement('div');rule.className='certificate-export-rule';rule.style.inset=inset+'px';clone.append(rule);}
