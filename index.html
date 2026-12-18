@@ -2120,7 +2120,10 @@ body button.vam-negative:hover:not(:disabled){background:linear-gradient(#963b48
 #unitRosterTable .oob-branch{border-top:0;flex-wrap:wrap;}
 #unitRosterTable .oob-branch::before,#unitRosterTable .oob-branch>.oob-card::before{display:none;}
 .oob-connectors{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
-#unitRosterTable .oob-archive-tier{border-top:3px double #796044;padding-top:28px;}
+#unitRosterTable .oob-archive-tier{border-top:3px double #796044;padding-top:28px;position:relative;}
+#unitRosterTable > .oob-download{top:24px;left:24px;}
+#unitRosterTable .oob-archive-tier > .oob-download{top:12px;left:0;}
+#unitRosterTable > .oob-imperial-title{padding-inline:38px;}
 
 .flagtemplate{display:flex;flex-direction:column;align-items:center;gap:12px}.flagtemplate>button{width:100%;max-width:220px;min-height:44px;margin:0!important}.flagtemplate>svg{display:block;max-width:100%;height:auto;aspect-ratio:1;max-height:240px}
 #flagWork .flaglayout{align-items:start;overflow-anchor:none}#flagWork .flagcanvas{align-self:start;user-select:none;-webkit-user-select:none;overflow-anchor:none}#flagWork .flagcanvas svg{display:block;touch-action:none}#flagWork .flagpanel{max-height:75vh;overflow:auto;overflow-anchor:none;overscroll-behavior:contain}#flagLayers{max-height:180px;overflow:auto;overscroll-behavior:contain}.flag-layer-row{display:block;width:100%;text-align:left;margin:3px 0!important}.flag-layer-row.selected{outline:2px solid #329aff;outline-offset:-2px}
@@ -3318,14 +3321,16 @@ flagShapes['Sample V Ray Left']='<path d="M-50 -50H50L50 50Z"/>';
 flagShapes['Sample V Ray Right']='<path d="M-50 -50H50L-50 50Z"/>';
 flagShapes['Sample VI Upper']='<path d="M-50 -50H50V50H-20Z"/>';
 flagShapes['Sample VI Lower']='<path d="M-20 -50H50V50H-50Z"/>';
+flagShapes['Sample VII Band']='<path d="M-35.3658536585 -50H50V50H-50Z"/>';
+flagShapes['Sample VII Stripe']='<path d="M-40.3225806452 -50H50V50H-50Z"/>';
 const fc=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#000000'; const fn=(v,d=0)=>Number.isFinite(Number(v))?Math.max(-3000,Math.min(3000,Number(v))):d;
 let flagClipSerial=0;
 function flagSVG(d,editing=false){if(!d||!Array.isArray(d.objects))return '';const clip='flag-clip-'+(++flagClipSerial);return `<svg xmlns="http://www.w3.org/2000/svg" ${editing?'id="flagCanvas"':'class="flag-emblem"'} viewBox="0 0 ${Math.max(1,fn(d.w,500))} ${Math.max(1,fn(d.h,500))}"><defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse"><rect width="${Math.max(1,fn(d.w,500))}" height="${Math.max(1,fn(d.h,500))}"/></clipPath></defs><g clip-path="url(#${clip})"><rect width="100%" height="100%" fill="${d.transparentBackground===true?'none':fc(d.bg)}"/>${d.objects.slice(0,500).map((o,i)=>`<g ${editing?`data-object="${i}"`:''} transform="translate(${fn(o.x)} ${fn(o.y)}) rotate(${fn(o.r)}) scale(${fn(o.w)/100} ${fn(o.h)/100})" fill="${fc(o.fill)}" stroke="${fc(o.stroke)}" stroke-width="${Math.max(0,fn(o.sw))}" opacity="${Math.max(0,Math.min(1,fn(o.opacity,1)))}">${o.type==='Text'?`<text text-anchor="middle" dominant-baseline="middle" font-size="20">${escapeHTML(String(o.text||''))}</text>`:Object.hasOwn(flagShapes,o.type)?flagShapes[o.type]:''}</g>`).join('')}</g></svg>`;}
 async function flagLoad(){try{const [a,b]=await Promise.all([supabaseClient.from('registry_colours').select('*'),supabaseClient.from('registry_colour_assignments').select('*')]);if(a.error||b.error)throw a.error||b.error;flagRecords=a.data||[];flagLinks=b.data||[];flagError='';}catch(e){flagRecords=[];flagLinks=[];flagError='Flag storage unavailable: '+e.message;}}
 function flagObj(type,x=250,y=250,w=100,h=w,fill='#a98743',stroke='#a98743',sw=0,r=0){return {type,x,y,w,h,fill,stroke,sw,r,opacity:1,text:'Imperial Colours'};}
-function flagPreset(i){let d={w:500,h:500,bg:['#292929','#eeeae2','#194b78','#e9e4d8','#292929','#194b78','#e9e4d8'][i],objects:[]};let a=d.objects,p=(...v)=>a.push(flagObj(...v));if(i===0)p('TaperedCross',250,250,500,500,'#761c25');if(i===1){for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(let j=0;j<4;j++){const lo=Math.min(j*125,250),hi=Math.max((j+1)*125,250),x=(lo+hi)/2-250,y=-125;p('Sample II Sector '+(j+1),250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),hi-lo,250,j%2===0?'#eeeae2':'#761c25',j%2===0?'#eeeae2':'#761c25',0,r);}}}if(i===2){d.bg='#dfae32';for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(const [name,w,h,color] of [['A',250,227.5,'#eeeae2'],['B',227.5,250,'#194b78']]){const x=w/2-250,y=h/2-250;p('Sample III Corner '+name,250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),w,h,color,color,0,r);}}}if(i<3){p('Circle',250,250,215,215,'#e69825','#a98743',1);p('Laurel',250,250,240,240,'#31583c');p('Eagle',250,247,155,155,'#242019');for(let x of [50,450])for(let y of [50,450])p('Monogram',x,y,47,47,'#a98743');}if(i===3){p('Frame',250,250,480,480,'#e9e4d8','#a7824c',1);p('Frame',250,250,310,310,'#e9e4d8','#a7824c',1);for(let r=0;r<360;r+=90){p('Sample IV Laurel',250+Math.sin(r*Math.PI/180)*200,250-Math.cos(r*Math.PI/180)*200,280,40,'#a7824c','#a7824c',0,r);}for(let x of [50,450])for(let y of [50,450])p('Rosette',x,y,55,55,'#31583c','#a7824c',2);p('Eagle',250,250,220,220,'#a7824c');p('Shield',250,260,40,50,'#8b3028');}if(i===4){for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(const [x,c] of [[-62.5,'#00613d'],[62.5,'#b84d79']]){const y=-125; p(x<0?'Sample V Ray Left':'Sample V Ray Right',250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),125,250,c,c,0,r);}}p('Circle',250,270,215,215,'#e69825');p('Laurel',250,270,240,240,'#31583c');p('Eagle',250,267,155,155,'#242019');p('Crown',250,135,100,75,'#a98743');}if(i===5){d.transparentBackground=true;p('Sample VI Upper',250,125,500,250,'#123c60');p('Sample VI Lower',250,375,500,250,'#eeeae2');p('Rectangle',411.5,167,177,31,'#eeeae2');}return d;}
+function flagPreset(i){let d={w:500,h:500,bg:['#292929','#eeeae2','#194b78','#e9e4d8','#292929','#194b78','#6b1244','#e9e4d8'][i],objects:[]};let a=d.objects,p=(...v)=>a.push(flagObj(...v));if(i===0)p('TaperedCross',250,250,500,500,'#761c25');if(i===1){for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(let j=0;j<4;j++){const lo=Math.min(j*125,250),hi=Math.max((j+1)*125,250),x=(lo+hi)/2-250,y=-125;p('Sample II Sector '+(j+1),250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),hi-lo,250,j%2===0?'#eeeae2':'#761c25',j%2===0?'#eeeae2':'#761c25',0,r);}}}if(i===2){d.bg='#dfae32';for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(const [name,w,h,color] of [['A',250,227.5,'#eeeae2'],['B',227.5,250,'#194b78']]){const x=w/2-250,y=h/2-250;p('Sample III Corner '+name,250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),w,h,color,color,0,r);}}}if(i<3){p('Circle',250,250,215,215,'#e69825','#a98743',1);p('Laurel',250,250,240,240,'#31583c');p('Eagle',250,247,155,155,'#242019');for(let x of [50,450])for(let y of [50,450])p('Monogram',x,y,47,47,'#a98743');}if(i===3){p('Frame',250,250,480,480,'#e9e4d8','#a7824c',1);p('Frame',250,250,310,310,'#e9e4d8','#a7824c',1);for(let r=0;r<360;r+=90){p('Sample IV Laurel',250+Math.sin(r*Math.PI/180)*200,250-Math.cos(r*Math.PI/180)*200,280,40,'#a7824c','#a7824c',0,r);}for(let x of [50,450])for(let y of [50,450])p('Rosette',x,y,55,55,'#31583c','#a7824c',2);p('Eagle',250,250,220,220,'#a7824c');p('Shield',250,260,40,50,'#8b3028');}if(i===4){for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(const [x,c] of [[-62.5,'#00613d'],[62.5,'#b84d79']]){const y=-125; p(x<0?'Sample V Ray Left':'Sample V Ray Right',250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),125,250,c,c,0,r);}}p('Circle',250,270,215,215,'#e69825');p('Laurel',250,270,240,240,'#31583c');p('Eagle',250,267,155,155,'#242019');p('Crown',250,135,100,75,'#a98743');}if(i===5){d.transparentBackground=true;p('Sample VI Upper',250,125,500,250,'#123c60');p('Sample VI Lower',250,375,500,250,'#eeeae2');p('Rectangle',411.5,167,177,31,'#eeeae2');}if(i===6){d.transparentBackground=true;p('Sample VI Upper',250,125,500,250,'#6b1244');p('Sample VI Lower',250,375,500,250,'#e1e0dd');p('Sample VII Band',295,300,410,100,'#6b1244');p('Sample VII Stripe',306.25,281.25,387.5,62.5,'#e1e0dd');}return d;}
 function flagStorage(){if(!flagAdmin())return;flagDoc=null;document.getElementById('flagWork').innerHTML=`<h3>Flag Storage</h3><p>${escapeHTML(flagError)}</p><div class="flaggrid">${flagRecords.map((f,i)=>`<div class="flagitem">${flagSVG(f.design)}<h3>${escapeHTML(f.name)}</h3><p>${flagLinks.filter(l=>l.flag_id===f.id).length} assignment(s)</p><div class="flagtools"><button onclick="flagEdit(${i})">Edit</button><button onclick="flagEdit(${i},true)">Duplicate</button><button onclick="flagDelete(${i})">Delete</button></div></div>`).join('')||'No flags stored.'}</div>`;}
-function flagTemplates(){if(!flagAdmin())return;flagDoc=null;document.getElementById('flagWork').innerHTML='<div class="flaggrid">'+['Sample I','Sample II','Sample III','Sample IV','Sample V','Sample VI','Custom Flag'].map((n,i)=>`<div class="flagitem flagtemplate">${flagSVG(flagPreset(i))}<button onclick="flagStart(${i})">${n}</button></div>`).join('')+'</div>';}
+function flagTemplates(){if(!flagAdmin())return;flagDoc=null;document.getElementById('flagWork').innerHTML='<div class="flaggrid">'+['Sample I','Sample II','Sample III','Sample IV','Sample V','Sample VI','Sample VII','Custom Flag'].map((n,i)=>`<div class="flagitem flagtemplate">${flagSVG(flagPreset(i))}<button onclick="flagStart(${i})">${n}</button></div>`).join('')+'</div>';}
 function flagStart(i){flagDoc={id:null,name:'',design:flagPreset(i)};flagSelected=-1;flagMulti=[];flagUndo=[];flagRedo=[];flagEditor();}function flagEdit(i,duplicate=false){flagDoc=flagClone(flagRecords[i]);if(duplicate){flagDoc.id=null;flagDoc.name+=' copy';}flagSelected=-1;flagMulti=[];flagUndo=[];flagRedo=[];flagEditor();}
 function flagCheckpoint(){flagUndo.push(flagClone(flagDoc.design));if(flagUndo.length>100)flagUndo.shift();flagRedo=[];}function flagHistory(redo){const a=redo?flagRedo:flagUndo,b=redo?flagUndo:flagRedo;if(!a.length)return;b.push(flagClone(flagDoc.design));flagDoc.design=a.pop();flagSelected=-1;flagMulti=[];flagDraw();}
 function flagEditor(){document.getElementById('flagWork').innerHTML=`<div class="flagtools"><input id="flagName" style="flex:1;min-width:180px" placeholder="Flag name" value="${escapeHTML(flagDoc.name)}" oninput="flagDoc.name=this.value"><button onclick="flagSave()">Submit Flag</button><button onclick="flagStorage()">Cancel</button></div><div class="flagtools">${[['Undo','flagHistory(false)'],['Redo','flagHistory(true)'],['Copy','flagCopy()'],['Paste','flagPaste()'],['Centre horizontally',"flagAlign('x')"],['Centre vertically',"flagAlign('y')"],['Bring forward','flagLayer(1)'],['Send backward','flagLayer(-1)'],['Delete shape','flagRemove()'],['Lock selection','flagLock()'],['Align left',"flagBetween('l')"],['Align right',"flagBetween('r')"],['Align top',"flagBetween('t')"],['Align bottom',"flagBetween('b')"],['Align centres X',"flagBetween('x')"],['Align centres Y',"flagBetween('y')"]].map(([n,f])=>`<button onclick="${f}">${n}</button>`).join('')}</div><div class="flaglayout"><div class="flagcanvas" id="flagDrawing"></div><aside class="flagpanel"><h3>Shape Library</h3><div class="flagshapes">${Object.keys(flagShapes).map(t=>`<button draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${t}')" onclick="flagAdd('${t}')">${t}</button>`).join('')}</div><h3>Layers</h3><div id="flagLayers"></div><div id="flagProperties"></div></aside></div><p id="flagMessage"></p>`;flagDraw();}
@@ -7389,6 +7394,39 @@ async function exportRegistryElementPNG(element, name, {sheet = false} = {}){
     }catch(error){console.error("Image export failed:",error);deskAlert("Could not export this image. The result may exceed this browser's canvas limit.");}
     finally{clone.remove();}
 }
+function oobDownloadButton(archives){
+    const b=document.createElement('button');b.type='button';b.className='profile-export-btn oob-download';b.textContent='⤓';b.title=b.getAttribute('aria-label')||('Download '+(archives?'Archives':'Order of Battle')+' as image');b.setAttribute('aria-label',b.title);b.onclick=()=>downloadOrderOfBattleImage(archives);return b;
+}
+async function downloadOrderOfBattleImage(archives){
+    if(document.getElementById('oobExportCapture'))return;
+    const source=document.getElementById('unitRosterTable');
+    if(!source||typeof html2canvas!=='function'){deskAlert('Image export library could not load.');return;}
+    const clone=source.cloneNode(true);clone.id='oobExportCapture';
+    clone.querySelectorAll('.oob-detail,button,.oob-connectors').forEach(el=>el.remove());
+    clone.querySelectorAll(':scope > p').forEach(el=>el.remove());
+    clone.querySelectorAll('.oob-tier').forEach(el=>{if(el.classList.contains('oob-archive-tier')!==archives)el.remove();});
+    if(archives){clone.querySelector(':scope > h2').textContent='Archives';const tier=clone.querySelector('.oob-archive-tier');if(tier){tier.classList.remove('oob-archive-tier');tier.querySelector('h3')?.remove();}}
+    if(!clone.querySelector('.oob-card'))return;
+    // Reuse the roster's scoped styles without duplicating its live ID.
+    const style=document.createElement('style');
+    const rules=[];for(const sheet of document.styleSheets){try{for(const rule of sheet.cssRules){if(rule.cssText.includes('#unitRosterTable'))rules.push(rule.cssText.replaceAll('#unitRosterTable','#oobExportCapture'));}}catch(_) {}}
+    style.textContent=rules.join('\n')+'\n#oobExportCapture{position:absolute!important;left:0;top:0;z-index:-1;width:'+Math.max(900,Math.ceil(source.getBoundingClientRect().width))+'px;max-width:none;height:auto;overflow:visible;box-shadow:none!important;}#oobExportCapture::before{display:none;}#oobExportCapture .oob-branch{border-top:0;}';
+    document.head.append(style);document.body.append(clone);
+    try{
+        for(const inset of [7,13]){const rule=document.createElement('div');rule.className='certificate-export-rule';rule.style.inset=inset+'px';clone.append(rule);}
+        for(const v of ['top','bottom'])for(const h of ['left','right']){const corner=document.createElement('div');corner.className='certificate-export-corner';corner.style[v]='17px';corner.style[h]='17px';clone.append(corner);}
+        // Rebuild connectors after removing expanded information.
+        for(const branch of clone.querySelectorAll('.oob-branch')){
+            const r=branch.getBoundingClientRect(),center=r.width/2,children=[...branch.children].filter(c=>c.classList.contains('oob-card'));if(!children.length)continue;
+            const rows=new Map();for(const c of children){const q=c.getBoundingClientRect(),y=Math.round(q.top-r.top),x=q.left-r.left+q.width/2;if(!rows.has(y))rows.set(y,[]);rows.get(y).push(x);}
+            let d='';for(const [y,xs] of rows){d+=`M${center} ${y-18}H${Math.min(...xs)}M${center} ${y-18}H${Math.max(...xs)}`;for(const x of xs)d+=`M${x} ${y-18}V${y}`;}d+=`M${center} -26V${Math.min(...rows.keys())-18}`;
+            const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('class','oob-connectors');svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','#796044');svg.append(path);branch.prepend(svg);
+        }
+        const width=Math.ceil(clone.offsetWidth),height=Math.ceil(clone.offsetHeight),scale=Math.min(2,16000/Math.max(width,height),Math.sqrt(60000000/(width*height)));
+        const canvas=await html2canvas(clone,{backgroundColor:'#f3ebd7',useCORS:true,allowTaint:false,width,height,scale,windowWidth:Math.max(window.innerWidth,width),scrollX:0,scrollY:0,logging:false});
+        const link=document.createElement('a');link.href=canvas.toDataURL('image/png');link.download=archives?'Archives.png':'Order_of_Battle.png';document.body.append(link);link.click();link.remove();
+    }catch(error){console.error('Roster export failed',error);deskAlert('Could not export this image.');}finally{clone.remove();style.remove();}
+}
 function downloadPersonnelProfileImage(personID){
     if(String(selectedPerson)!==String(personID)) return;
     const person=personnel.find(p=>String(p.id)===String(personID));
@@ -8286,8 +8324,8 @@ function renderOrderOfBattle(){
  for(const m of korpsMemberships.filter(m=>m.korps_id===k.id)){const u=unitRoster.find(u=>String(u.id)===String(m.regiment_id));if(!u||archive(u)||!unitCards.has(String(u.id)))continue;attached.add(String(u.id));const child=unitCards.get(String(u.id));if(userRole==='staff'){const b=document.createElement('button');b.type='button';b.className='oob-cancel';b.textContent='Remove from Korps';b.onclick=()=>removeKorpsRegiment(k.id,u.id);child.querySelector(".oob-detail").append(b);}branch.append(child);}
  }
  for(const u of unitRoster.slice().sort(compareUnitsByType)){const id=String(u.id);if(!attached.has(id)&&unitCards.has(id))groups[priority(u.unitType,archive(u))].push(unitCards.get(id));}
- kp.replaceChildren();kp.style.display='none';up.replaceChildren();const imperial=document.createElement('div');imperial.className='oob-imperial-title';imperial.textContent='RUSSKAYA IMPERATORSKAYA ARMIYA';const title=document.createElement('h2');title.textContent='Order of Battle';up.append(imperial,title);if(!korpsReady){const note=document.createElement('p');note.textContent='Korps data unavailable; regiments shown independently.';up.append(note);}
- ['General Staff','Guard','Regiments / Korps','Archives'].forEach((name,i)=>{if(!groups[i].length)return;const section=document.createElement('section');section.className='oob-tier'+(i===3?' oob-archive-tier':'');const h=document.createElement('h3');h.textContent=name;section.append(h);const grid=document.createElement('div');grid.className='oob-grid';grid.append(...groups[i]);section.append(grid);up.append(section);});
+ kp.replaceChildren();kp.style.display='none';up.replaceChildren();const imperial=document.createElement('div');imperial.className='oob-imperial-title';imperial.textContent='RUSSKAYA IMPERATORSKAYA ARMIYA';const title=document.createElement('h2');title.textContent='Order of Battle';up.append(imperial,title);if(groups.slice(0,3).some(g=>g.length))up.prepend(oobDownloadButton(false));if(!korpsReady){const note=document.createElement('p');note.textContent='Korps data unavailable; regiments shown independently.';up.append(note);}
+ ['General Staff','Guard','Regiments / Korps','Archives'].forEach((name,i)=>{if(!groups[i].length)return;const section=document.createElement('section');section.className='oob-tier'+(i===3?' oob-archive-tier':'');const h=document.createElement('h3');h.textContent=name;section.append(h);if(i===3)section.prepend(oobDownloadButton(true));const grid=document.createElement('div');grid.className='oob-grid';grid.append(...groups[i]);section.append(grid);up.append(section);});
 }
 
 /* Kept as a compatibility alias because the existing tab is still internally named "ranks". */
@@ -11729,7 +11767,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
     label();
     function unlock(){
         if (!enabled) return;
-        try { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; ctx ||= new Audio({latencyHint:"interactive"}); if(ctx.state==='suspended') ctx.resume().catch(()=>{}); } catch (_) {}
+        try { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; ctx ||= new Audio({latencyHint:"interactive"}); if(ctx.state==='closed')ctx=new Audio({latencyHint:'interactive'}); if(ctx.state!=='running') ctx.resume().catch(()=>{}); } catch (_) {}
     }
     function play(click){
         if (!enabled || !ctx || ctx.state !== 'running') return;
@@ -11753,9 +11791,12 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
     const control = target => target instanceof Element ? target.closest('button,input[type=file],.entry-card,[role=button]') : null;
     document.addEventListener('pointerdown',unlock,true);
     document.addEventListener('keydown',unlock,true);
+    window.addEventListener('focus',()=>{if(ctx)unlock();});
+    window.addEventListener('pageshow',()=>{if(ctx)unlock();});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx)unlock();});
     document.addEventListener('pointerover',e=>{
         const b=control(e.target);if(!b||b.disabled||e.pointerType==='touch'||(e.relatedTarget instanceof Node&&b.contains(e.relatedTarget)))return;
-        const now=performance.now();if(now-lastHover<65)return;lastHover=now;play(false);
+        const now=performance.now();if(now-lastHover<25)return;lastHover=now;if(ctx&&ctx.state!=='running')unlock();play(false);
     });
     function pressSound(e){
         const b=control(e.target);if(!b||b.disabled||b===toggle||!e.isTrusted)return;
@@ -11782,7 +11823,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
  function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();});}}
  const resize=new ResizeObserver(schedule);
  function draw(){
-  const branches=[...document.querySelectorAll('.oob-branch')];
+  const branches=[...document.querySelectorAll('#unitRosterTable .oob-branch')];
   for(const old of observed){if(!old.isConnected){resize.unobserve(old);observed.delete(old);}}
   for(const branch of branches){
    const children=[...branch.children].filter(c=>c.classList.contains('oob-card'));
