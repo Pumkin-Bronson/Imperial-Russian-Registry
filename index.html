@@ -7415,6 +7415,28 @@ async function downloadOrderOfBattleImage(archives){
     try{
         for(const inset of [7,13]){const rule=document.createElement('div');rule.className='certificate-export-rule';rule.style.inset=inset+'px';clone.append(rule);}
         for(const v of ['top','bottom'])for(const h of ['left','right']){const corner=document.createElement('div');corner.className='certificate-export-corner';corner.style[v]='17px';corner.style[h]='17px';clone.append(corner);}
+        // Rasterise formation emblems before html2canvas captures the roster.
+        // Explicit SVG viewport dimensions preserve the complete flag and its aspect ratio.
+        for(const svg of clone.querySelectorAll('.oob-heading > svg')){
+            const isFlag=svg.classList.contains('flag-emblem');
+            const w=isFlag?78:76,h=isFlag?78:54;
+            const standalone=svg.cloneNode(true);
+            standalone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+            standalone.setAttribute('width',String(w*4));
+            standalone.setAttribute('height',String(h*4));
+            standalone.setAttribute('preserveAspectRatio','xMidYMid meet');
+            standalone.style.width='';standalone.style.height='';
+            standalone.style.color=getComputedStyle(svg).color;
+            const image=new Image();
+            image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(standalone));
+            await image.decode();
+            const bitmap=document.createElement('canvas');bitmap.width=w*4;bitmap.height=h*4;
+            bitmap.getContext('2d').drawImage(image,0,0,bitmap.width,bitmap.height);
+            const replacement=document.createElement('img');
+            replacement.src=bitmap.toDataURL('image/png');
+            replacement.alt='';replacement.style.cssText=`display:block;width:${w}px;height:${h}px;min-width:${w}px;max-width:none;flex:none;object-fit:contain;margin:0 auto;`;
+            await replacement.decode();svg.replaceWith(replacement);
+        }
         // Rebuild connectors after removing expanded information.
         for(const branch of clone.querySelectorAll('.oob-branch')){
             const r=branch.getBoundingClientRect(),center=r.width/2,children=[...branch.children].filter(c=>c.classList.contains('oob-card'));if(!children.length)continue;
