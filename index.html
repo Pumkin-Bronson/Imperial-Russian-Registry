@@ -2077,6 +2077,16 @@ body {
 .page .tab-button.active {border-bottom:3px solid #e1bc78;}
 #soundToggle {position:fixed;bottom:12px;left:14px;z-index:5001;background:linear-gradient(#63452e,#3d281b);color:#efd39a;border:1px solid #b58c4c;border-radius:4px;padding:8px 13px;font:bold 13px Georgia,serif;}
 #soundToggle:hover {background:#89643c;}
+
+/* Davenport refinement */
+.top-header{background:linear-gradient(to bottom, #ffffff 0 33.333%,#00163d 33.333% 66.667%,#530301 66.667% 100%);color:#f6dca5;min-height:120px;}
+.top-header>div:first-child{background:#20160ee8;border:1px solid #b58c4c;padding:10px 18px;border-radius:3px;}.top-header .small-title{margin-top:0;color:#efd39a;}
+.registry-modal,dialog.registry-modal{--text:#efd39a;--muted:#cdb48c;--border:#80603b;color:#efd39a!important;background:linear-gradient(145deg,#493022,#352219)!important;border:3px double #b58c4c;max-height:90dvh;overflow:auto;color-scheme:dark;}
+.registry-modal p{color:#cdb48c;white-space:pre-wrap}.registry-modal :is(input,select,textarea){background:#291b13!important;color:#efd39a!important;border:1px solid #9b7847;color-scheme:dark;}.registry-modal::backdrop{background:#100b08b8}.registry-modal :is(.flag-target-summary,.history-confirm-summary){background:#302017;color:#efd39a;}
+body :is(button,.unit-action-menu button):not(.person-card,.performance-toggle,.quick-id-toggle){background:linear-gradient(#63452e,#3d281b);color:#efd39a;border:1px solid #b58c4c;border-radius:4px;box-shadow:inset 0 1px #e6c99535,0 2px 3px #0004;}
+body button.oob-cancel,body .page button.oob-cancel,body button.oob-cancel:hover,body .page button.oob-cancel:hover{background:linear-gradient(#822d39,#4e1118)!important;color:#ffe0a8!important;border-color:#b58c4c!important;}
+.registry-modal button{min-height:38px;padding:9px 14px;font:bold 13px Georgia,serif;}.registry-modal button:hover{filter:brightness(1.2)}
+.oob-tier{margin:24px 0;border-top:3px double #a98743;padding-top:12px}.oob-tier h3{text-align:center;color:#e6c995;letter-spacing:1px}.oob-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px}.oob-card{min-width:0;width:min(100%,340px);padding:16px;border:3px double #a98743;background:linear-gradient(145deg,#493022,#302017);color:#e6c995;box-shadow:0 5px 12px #0004;}.oob-corps{width:min(100%,1100px)}.oob-heading{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.oob-symbol{width:84px;height:60px;color:#e6c995}.oob-title{overflow-wrap:anywhere}.oob-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:14px 0;text-align:center}.oob-meta small{display:block;color:#c0a47b;font-size:11px}.oob-actions{text-align:center}.oob-actions details>summary{cursor:pointer;padding:8px}.oob-branch{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}.oob-branch:empty{display:none}.oob-branch>.oob-card{position:relative;border-top:3px solid #b58c4c}.oob-branch>.oob-card:before{content:'';position:absolute;top:-19px;left:50%;height:16px;border-left:1px solid #b58c4c}.oob-add{margin-top:12px}.oob-add select{max-width:280px}.oob-card .unit-action-menu{z-index:100;min-width:200px}.oob-card button{margin:3px}.oob-card .unit-action-menu button{margin:2px 0}.entry-icon{color:#d5b477}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -2113,7 +2123,7 @@ titles, decorations and service records.
 
 <button class="entry-card" onclick="enterGuest()">
 
-<div class="entry-icon">👤</div>
+<div class="entry-icon"><svg viewBox="0 0 48 48" width="48" height="48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="14" r="9"/><path d="M5 43v-5a19 19 0 0 1 38 0v5Z"/></svg></div>
 
 <h2>Enter as Guest</h2>
 
@@ -2127,7 +2137,7 @@ ranks, titles and decorations.
 
 <button class="entry-card" onclick="openStaffLogin()">
 
-<div class="entry-icon">🔐</div>
+<div class="entry-icon"><svg viewBox="0 0 48 48" width="48" height="48" fill="currentColor" aria-hidden="true"><path d="M10 22h28v22H10zM15 22V13a9 9 0 0 1 18 0v9h-5V13a4 4 0 0 0-8 0v9z"/><circle cx="24" cy="31" r="3" fill="#39251a"/></svg></div>
 
 <h2>Staff Login</h2>
 
@@ -3246,6 +3256,22 @@ aria-hidden="true">
 
 <script>
 
+let deskDialogQueue=Promise.resolve();
+function deskDialog(kind,message,initial=''){
+ const run=()=>new Promise(resolve=>{
+ const d=document.createElement('dialog');d.className='registry-modal desk-dialog';d.setAttribute('aria-label',kind==='alert'?'Registry notice':'Registry confirmation');
+ const h=document.createElement('h2');h.textContent=kind==='alert'?'Registry Notice':kind==='prompt'?'Registry Entry':'Confirm Action';
+ const p=document.createElement('p');p.textContent=String(message);d.append(h,p);let input;
+ if(kind==='prompt'){input=document.createElement('input');input.value=initial;input.setAttribute('aria-label',String(message));d.append(input);}
+ const actions=document.createElement('div');actions.className='registry-modal-actions';const finish=value=>{d.close();d.remove();resolve(value);};
+ if(kind!=='alert'){const cancel=document.createElement('button');cancel.className='oob-cancel';cancel.textContent='Cancel';cancel.onclick=()=>finish(kind==='prompt'?null:false);actions.append(cancel);}
+ const ok=document.createElement('button');ok.textContent=kind==='alert'?'OK':'Confirm';ok.onclick=()=>finish(kind==='prompt'?input.value:true);actions.append(ok);d.append(actions);d.addEventListener('cancel',e=>{e.preventDefault();finish(kind==='prompt'?null:false);});if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok.click();}});document.body.append(d);d.showModal();(input||ok).focus();
+ });const result=deskDialogQueue.then(run);deskDialogQueue=result.catch(()=>{});return result;
+}
+function deskConfirm(m){return deskDialog('confirm',m);}
+function deskPrompt(m,v=''){return deskDialog('prompt',m,v);}
+function deskAlert(m){return deskDialog('alert',m);}
+
 /* =========================================================
    SECURE STAFF AUTHENTICATION — SUPABASE
    =========================================================
@@ -4103,7 +4129,7 @@ async function korpsWrite(operation, message) {
         if(selectedPerson) openPassport(selectedPerson);
         if(!korpsReady){korpsFeedback("Saved, but reload failed. Refresh the page.");return false;}
         korpsFeedback(message,true); return true;
-    } catch(e){korpsFeedback(e.message||"Could not save Korps record.");alert(e.message||"Could not save Korps record.");return false;}
+    } catch(e){korpsFeedback(e.message||"Could not save Korps record.");deskAlert(e.message||"Could not save Korps record.");return false;}
     finally{korpsBusy=false;}
 }
 async function createKorps() {
@@ -4126,16 +4152,16 @@ async function addKorpsRegiment(id){
     addingKorps=null; await korpsWrite(()=>supabaseClient.from("registry_korps_memberships").insert({regiment_id:regiment,korps_id:id}),"Regiment assigned.");
 }
 async function removeKorpsRegiment(id,regiment){
-    if(userRole!=="staff"||!confirm("Remove this regiment from the Korps? Its personnel and regiment record will remain unchanged."))return;
+    if(userRole!=="staff"||!await deskConfirm("Remove this regiment from the Korps? Its personnel and regiment record will remain unchanged."))return;
     await korpsWrite(()=>supabaseClient.from("registry_korps_memberships").delete().eq("korps_id",id).eq("regiment_id",regiment),"Regiment removed.");
 }
 async function editKorps(id,field){
     if(userRole!=="staff")return;
     const k=korpsRecords.find(k=>k.id===id);if(!k)return;
     let value;
-    if(field==="status"){value=k.status==="Archived"?"Active":"Archived";if(!confirm(value+" this Korps?"))return;}
+    if(field==="status"){value=k.status==="Archived"?"Active":"Archived";if(!await deskConfirm(value+" this Korps?"))return;}
     else if(field==="unit_type"){value=document.getElementById("korpsType-"+id)?.value;if(!KORPS_TYPES.includes(value))return;}
-    else if(field==="commander"||field==="title"){value=prompt(field==="title"?"Korps title":"Commander of the Korps",k[field]||"");if(value===null)return;value=value.trim();if(field==="title"&&!value)return;}
+    else if(field==="commander"||field==="title"){value=await deskPrompt(field==="title"?"Korps title":"Commander of the Korps",k[field]||"");if(value===null)return;value=value.trim();if(field==="title"&&!value)return;}
     else return;
     await korpsWrite(()=>supabaseClient.from("registry_korps").update({[field]:value}).eq("id",id),"Korps updated.");
 }
@@ -4165,9 +4191,9 @@ async function saveFormationDate() {
     const record = (pending.kind === "unit" ? unitRoster : korpsRecords).find(r => String(r.id) === String(pending.id));
     if(!record) return;
     const date = getRecordDateFromInput("formationDateInput",false);
-    if(!date || (date !== SPECIAL_RECORD_DATE_BEFORE_SEPTEMBER_2026 && !/^\d{4}-\d{2}-\d{2}$/.test(date))) { alert("Choose a creation date."); return; }
+    if(!date || (date !== SPECIAL_RECORD_DATE_BEFORE_SEPTEMBER_2026 && !/^\d{4}-\d{2}-\d{2}$/.test(date))) { deskAlert("Choose a creation date."); return; }
     const oldDate = pending.kind === "unit" ? record.date : record.record_date;
-    if(date === oldDate) { alert("The creation date has not changed."); return; }
+    if(date === oldDate) { deskAlert("The creation date has not changed."); return; }
     const save = document.getElementById("formationDateSave");
     save.disabled = true;
     try {
@@ -4184,10 +4210,11 @@ async function saveFormationDate() {
         }
         document.getElementById("formationDateDialog").close();
         pendingFormationDate = null;
-    } catch(error) { alert("Could not save creation date: " + (error.message || error)); }
+    } catch(error) { deskAlert("Could not save creation date: " + (error.message || error)); }
     finally { save.disabled = false; }
 }
-function renderKorpsRoster(){
+function renderKorpsRoster(){ renderUnitRoster(); }
+function renderKorpsRosterLegacy(){
     const panel=document.getElementById("korpsRosterTable");if(!panel)return;
     const staff=userRole==="staff", cols=staff?8:7;
     const rows=korpsRecords.slice().sort((a,b)=>Number(a.status==="Archived")-Number(b.status==="Archived")||KORPS_TYPES.indexOf(a.unit_type)-KORPS_TYPES.indexOf(b.unit_type)||a.title.localeCompare(b.title));
@@ -5500,7 +5527,7 @@ function savePassportRobloxId(personID) {
 
     if(value && !/^\d+$/.test(value)) {
 
-        alert("Roblox ID must contain numbers only.");
+        deskAlert("Roblox ID must contain numbers only.");
         return;
 
     }
@@ -5557,7 +5584,7 @@ function promoteCurrentRank(personID) {
     if(hasCurrentRank) {
         currentIndex = getRankHierarchyIndex(currentRank);
         if(currentIndex === -1) {
-            alert("The current rank is not part of the standard hierarchy, so a promotion cannot be calculated safely.");
+            deskAlert("The current rank is not part of the standard hierarchy, so a promotion cannot be calculated safely.");
             return;
         }
         higherRanks = QUICK_RANKS.slice(0, currentIndex);
@@ -5566,7 +5593,7 @@ function promoteCurrentRank(personID) {
     }
 
     if(!higherRanks.length) {
-        alert("No higher rank is available for this user.");
+        deskAlert("No higher rank is available for this user.");
         return;
     }
 
@@ -5621,7 +5648,7 @@ function confirmRankPromotion() {
     const formerRank = pendingRankPromotion.currentRank;
     const reason = document.getElementById("rankPromotionReason").value.trim();
     if(!reason) {
-        alert("Enter the reason for the promotion.");
+        deskAlert("Enter the reason for the promotion.");
         document.getElementById("rankPromotionReason").focus();
         return;
     }
@@ -5632,7 +5659,7 @@ function confirmRankPromotion() {
         ? QUICK_RANKS
         : (currentIndex < 0 ? [] : QUICK_RANKS.slice(0, currentIndex));
     if(!allowedRanks.includes(selectedRank)) {
-        alert("The selected rank is no longer a valid promotion. Please reopen Promote.");
+        deskAlert("The selected rank is no longer a valid promotion. Please reopen Promote.");
         cancelRankPromotion();
         return;
     }
@@ -5731,7 +5758,7 @@ function getRankHierarchyIndex(rank) {
 }
 
 
-function removeCurrentRank(personID) {
+async function removeCurrentRank(personID) {
 
     if(userRole !== "staff" || staffRole !== "admin") {
 
@@ -5766,14 +5793,14 @@ function removeCurrentRank(personID) {
         normalizeRobloxUsername("None")
     ) {
 
-        alert("This user does not currently possess a rank.");
+        deskAlert("This user does not currently possess a rank.");
         return;
 
     }
 
 
     const reason =
-    prompt(
+    await deskPrompt(
         "Enter the reason for the demotion / removal of the current rank:"
     );
 
@@ -5783,7 +5810,7 @@ function removeCurrentRank(personID) {
 
     if(!reason.trim()) {
 
-        alert("A reason is required.");
+        deskAlert("A reason is required.");
         return;
 
     }
@@ -5996,7 +6023,7 @@ function removeCurrentTitle(personID) {
     openTitleChange(personID, "demote");
 }
 
-function openTitleChange(personID, mode) {
+async function openTitleChange(personID, mode) {
     if(userRole !== "staff" || staffRole !== "admin") return;
     const person = personnel.find(item => item.id === personID);
     if(!person) return;
@@ -6005,11 +6032,11 @@ function openTitleChange(personID, mode) {
     const hasTitle = !!currentTitle && normalizeRobloxUsername(currentTitle) !== "none";
     const currentIndex = getTitleHierarchyIndex(currentTitle);
     if(mode === "demote" && !hasTitle) {
-        alert("This user does not currently possess a title.");
+        deskAlert("This user does not currently possess a title.");
         return;
     }
     if(mode === "promote" && hasTitle && currentIndex < 0) {
-        alert("The current title is not part of the standard hierarchy. A promotion cannot be calculated safely.");
+        deskAlert("The current title is not part of the standard hierarchy. A promotion cannot be calculated safely.");
         return;
     }
     const choices = mode === "promote"
@@ -6017,15 +6044,15 @@ function openTitleChange(personID, mode) {
         : (currentIndex < 0 ? [] : QUICK_TITLES.slice(currentIndex + 1));
     if(mode === "demote") choices.unshift("None");
     if(!choices.length) {
-        alert("No higher title is available for this user.");
+        deskAlert("No higher title is available for this user.");
         return;
     }
-    const reason = prompt(mode === "promote"
+    const reason = await deskPrompt(mode === "promote"
         ? "Enter the reason for promotion of the current title:"
         : "Enter the reason for demotion / removal of the current title:");
     if(reason === null) return;
     if(!reason.trim()) {
-        alert("A reason is required.");
+        deskAlert("A reason is required.");
         return;
     }
     pendingTitleChange = {personID, mode, currentTitle: hasTitle ? currentTitle : "None", reason: reason.trim()};
@@ -6061,7 +6088,7 @@ function confirmTitleChange() {
     const actualIndex = getTitleHierarchyIndex(actualTitle);
     const hasTitle = !!actualTitle && normalizeRobloxUsername(actualTitle) !== "none";
     if(normalizeRobloxUsername(hasTitle ? actualTitle : "None") !== normalizeRobloxUsername(currentTitle)) {
-        alert("The current title has changed. Please reopen the title action.");
+        deskAlert("The current title has changed. Please reopen the title action.");
         cancelTitleChange();
         return;
     }
@@ -6070,7 +6097,7 @@ function confirmTitleChange() {
         : (hasTitle ? ["None", ...(actualIndex < 0 ? [] : QUICK_TITLES.slice(actualIndex + 1))] : []);
     const selectedTitle = document.getElementById("titleChangeSelect").value;
     if(!allowed.includes(selectedTitle)) {
-        alert("The selected title is no longer a valid change. Please reopen the title action.");
+        deskAlert("The selected title is no longer a valid change. Please reopen the title action.");
         cancelTitleChange();
         return;
     }
@@ -6093,7 +6120,7 @@ function confirmTitleChange() {
     openPassport(personID);
 }
 
-function removeDecoration(personID, medalIndex) {
+async function removeDecoration(personID, medalIndex) {
 
     if(userRole !== "staff" || staffRole !== "admin") {
 
@@ -6120,7 +6147,7 @@ function removeDecoration(personID, medalIndex) {
 
 
     const reason =
-    prompt(
+    await deskPrompt(
         "Enter the reason for stripping this decoration / honour:"
     );
 
@@ -6130,7 +6157,7 @@ function removeDecoration(personID, medalIndex) {
 
     if(!reason.trim()) {
 
-        alert("A reason is required.");
+        deskAlert("A reason is required.");
         return;
 
     }
@@ -7194,7 +7221,7 @@ function serviceHistorySortValue(dateText) {
 /* Full-size PNG exports; clones never modify the live profile or spreadsheet. */
 function safeExportName(value){return String(value || "record").replace(/[^a-z0-9_-]+/gi,"_").slice(0,90);}
 async function exportRegistryElementPNG(element, name, {sheet = false} = {}){
-    if(typeof html2canvas !== "function") { alert("Image export library could not load. Please check your internet connection."); return; }
+    if(typeof html2canvas !== "function") { deskAlert("Image export library could not load. Please check your internet connection."); return; }
     const clone = element.cloneNode(true);
     clone.removeAttribute("id");
     clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
@@ -7253,7 +7280,7 @@ async function exportRegistryElementPNG(element, name, {sheet = false} = {}){
         const url = canvas.toDataURL("image/png");
         const link = document.createElement("a");link.href=url;link.download=name+".png";
         document.body.appendChild(link);link.click();link.remove();
-    }catch(error){console.error("Image export failed:",error);alert("Could not export this image. The result may exceed this browser's canvas limit.");}
+    }catch(error){console.error("Image export failed:",error);deskAlert("Could not export this image. The result may exceed this browser's canvas limit.");}
     finally{clone.remove();}
 }
 function downloadPersonnelProfileImage(personID){
@@ -7887,7 +7914,7 @@ function confirmUnitRename() {
 
 
 function renderUnitRoster() {
-    renderKorpsRoster();
+    renderKorpsRosterLegacy();
     const panel =
     document
     .getElementById("unitRosterTable");
@@ -8130,9 +8157,32 @@ function renderUnitRoster() {
         "Former or inactive formations retained in the historical registry.",
         archivedUnits
     );
+    renderOrderOfBattle();
 
 }
 
+
+
+function renderOrderOfBattle(){
+ const kp=document.getElementById('korpsRosterTable'), up=document.getElementById('unitRosterTable');
+ if(!kp||!up)return;
+ const kr=[...kp.querySelectorAll('tbody > tr')], ur=[...up.querySelectorAll('tbody > tr')];
+ const norm=x=>String(x||'').trim().toLowerCase();
+ const archive=u=>u.status==='Archived'||norm(u.unitType)==='archive'||norm(u.title)==='archive';
+ const priority=(t,a)=>a?3:/general staff/i.test(t)?0:/guard/i.test(t)?1:2;
+ const symbol=(type,corps,arch)=>{const t=norm(type), cavalry=!arch&&/cavalry|lancer/.test(t), staff=!arch&&/general staff/.test(t), combined=!arch&&t==='combine';return `<svg class="oob-symbol" viewBox="0 0 84 60" role="img" aria-label="${escapeHTML(arch?'Archive infantry':type||'Infantry')} ${corps?'Korps':'regiment'}"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="19" width="66" height="34"/>${corps?'<path d="M24 4l10 10m0-10L24 14M37 4l10 10m0-10L37 14M50 4l10 10m0-10L50 14"/>':'<path d="M32 5v10m10-10v10m10-10v10"/>'}${staff?'<path d="M42 19v34M9 36h66"/>':cavalry?'<path d="M9 53L75 19"/>':combined?'<path d="M9 19L75 53M9 53L75 19M42 19v34"/>':'<path d="M9 19L75 53M9 53L75 19"/>'}</g></svg>`};
+ const make=(row,record,corps)=>{const card=document.createElement('article');card.className='oob-card';const cells=[...row.cells];const head=document.createElement('div');head.className='oob-heading';head.innerHTML=symbol(corps?record.unit_type:record.unitType,corps,!corps&&archive(record));const title=document.createElement('div');title.className='oob-title';while(cells[0].firstChild)title.append(cells[0].firstChild);head.append(title);card.append(head);const meta=document.createElement('div');meta.className='oob-meta';const labels=corps?['Commander','Record Date','Regiments','Members','Unit Type','Status']:['Commander','Record Date','Members','Unit Type','Status'];labels.forEach((label,i)=>{const cell=cells[i+1];if(!cell)return;const item=document.createElement('div');const caption=document.createElement('small');caption.textContent=label;item.append(caption);while(cell.firstChild)item.append(cell.firstChild);meta.append(item);});card.append(meta);if(cells.length>labels.length+1){const actions=document.createElement('div');actions.className='oob-actions';const cell=cells.at(-1);while(cell.firstChild)actions.append(cell.firstChild);card.append(actions);}return card;};
+ const unitCards=new Map();for(const row of ur){const u=unitRoster.find(u=>norm(u.title)===norm(row.cells[0]?.textContent));if(u)unitCards.set(String(u.id),make(row,u,false));}
+ const groups=[[],[],[],[]], attached=new Set();let current=null;
+ for(const row of kr){if(row.classList.contains('korps-child')){if(current&&row.querySelector('select')){const add=document.createElement('div');add.className='oob-add';while(row.cells[0].firstChild)add.append(row.cells[0].firstChild);current.card.append(add);}continue;}
+ const k=korpsRecords.find(k=>norm(k.title)===norm(row.cells[0]?.querySelector('strong')?.textContent));if(!k)continue;
+ const card=make(row,k,true);card.classList.add('oob-corps');const branch=document.createElement('div');branch.className='oob-branch';card.append(branch);current={card,branch};groups[priority(k.unit_type,k.status==='Archived')].push(card);
+ for(const m of korpsMemberships.filter(m=>m.korps_id===k.id)){const u=unitRoster.find(u=>String(u.id)===String(m.regiment_id));if(!u||archive(u)||!unitCards.has(String(u.id)))continue;attached.add(String(u.id));if(!expandedKorps.has(k.id))continue;const child=unitCards.get(String(u.id));if(userRole==='staff'){const b=document.createElement('button');b.type='button';b.className='oob-cancel';b.textContent='Remove from Korps';b.onclick=()=>removeKorpsRegiment(k.id,u.id);child.append(b);}branch.append(child);}
+ }
+ for(const u of unitRoster.slice().sort(compareUnitsByType)){const id=String(u.id);if(!attached.has(id)&&unitCards.has(id))groups[priority(u.unitType,archive(u))].push(unitCards.get(id));}
+ kp.replaceChildren();kp.style.display='none';up.replaceChildren();const title=document.createElement('h2');title.textContent='Order of Battle';up.append(title);if(!korpsReady){const note=document.createElement('p');note.textContent='Korps data unavailable; regiments shown independently.';up.append(note);}
+ ['General Staff','Guard','Regiments / Korps','Archives'].forEach((name,i)=>{if(!groups[i].length)return;const section=document.createElement('section');section.className='oob-tier';const h=document.createElement('h3');h.textContent=name;section.append(h);const grid=document.createElement('div');grid.className='oob-grid';grid.append(...groups[i]);section.append(grid);up.append(section);});
+}
 
 /* Kept as a compatibility alias because the existing tab is still internally named "ranks". */
 function renderRanks() {
@@ -8946,7 +8996,7 @@ function submitQuickRecord() {
 
     if(userRole !== "staff") {
 
-        alert("Staff access is required.");
+        deskAlert("Staff access is required.");
         return;
 
     }
@@ -9523,11 +9573,11 @@ function updateBulkUnitTransferRegistry(){
  const source=unitRoster.find(u=>u.id===s.value), target=unitRoster.find(u=>u.id===t.value); const members=source?personnel.filter(p=>normalizeRobloxUsername(p.unit||"")===normalizeRobloxUsername(source.title||"")):[];
  box.innerHTML=source?`<strong>${members.length}</strong> member${members.length===1?"":"s"} currently assigned to <strong>${escapeHTML(source.title)}</strong>.${target?" Destination: <strong>"+escapeHTML(target.title)+"</strong>.":""}`:"Select a source regiment / unit to see its current membership."; if(msg){msg.textContent="";msg.className="quick-feedback";}
 }
-function submitBulkUnitMembershipTransfer(){
+async function submitBulkUnitMembershipTransfer(){
  if(userRole !== "staff" && userRole !== "admin") return; const s=document.getElementById("bulkUnitTransferSource"),t=document.getElementById("bulkUnitTransferTarget"),msg=document.getElementById("bulkUnitTransferMessage"); const source=unitRoster.find(u=>u.id===s.value),target=unitRoster.find(u=>u.id===t.value);
  if(!source||!target){msg.className="quick-feedback warning";msg.textContent="Please select both the source and destination regiment / unit.";return;} if(source.id===target.id){msg.className="quick-feedback warning";msg.textContent="Source and destination must be different regiments / units.";return;}
  const members=personnel.filter(p=>normalizeRobloxUsername(p.unit||"")===normalizeRobloxUsername(source.title||"")); if(!members.length){msg.className="quick-feedback warning";msg.textContent="The selected source regiment / unit has no current members to transfer.";return;}
- if(!confirm(`Transfer all ${members.length} member${members.length===1?"":"s"} from ${source.title} to ${target.title}? The source regiment / unit will remain in the roster.`))return; const today=getTodayISO();
+ if(!await deskConfirm(`Transfer all ${members.length} member${members.length===1?"":"s"} from ${source.title} to ${target.title}? The source regiment / unit will remain in the roster.`))return; const today=getTodayISO();
  members.forEach(person=>{
     ensureServiceCollections(person);
     const previousUnit=String(person.unit||source.title||"Unassigned").trim();
@@ -9778,7 +9828,7 @@ function addPersonnel() {
 
     if(!name || !username || !rank) {
 
-        alert(
+        deskAlert(
         "Name, Roblox Username and Rank are required."
         );
 
@@ -9878,7 +9928,7 @@ function addPersonnel() {
     openPassport(newID);
 
 
-    alert(
+    deskAlert(
     "Personnel record created."
     );
 
@@ -10012,7 +10062,7 @@ function awardMedal() {
 
     if(!medalName || !medalDate) {
 
-        alert(
+        deskAlert(
         "Decoration name and date are required."
         );
 
@@ -10102,7 +10152,7 @@ function awardMedal() {
     .value = "";
 
 
-    alert(
+    deskAlert(
     "Decoration entered into the register."
     );
 
@@ -10217,7 +10267,7 @@ async function loadReviewQueueFromSupabase({silent = false} = {}) {
         console.error("Could not load shared Review Queue from Supabase:", error);
 
         if(!silent) {
-            alert("Could not load the shared Review Queue from Supabase.");
+            deskAlert("Could not load the shared Review Queue from Supabase.");
         }
 
         renderReviewQueue();
@@ -10232,7 +10282,7 @@ async function submitRecordFlag(){
     const category = document.getElementById("flagRecordCategory").value;
 
     if(!reason){
-        alert("Please enter a reason for flagging this record.");
+        deskAlert("Please enter a reason for flagging this record.");
         return;
     }
 
@@ -10306,7 +10356,7 @@ async function submitRecordFlag(){
             person.lastEditedBy = previousEditor;
             person.lastEditedAt = previousEditedAt;
             console.error("Flag saved, but profile attribution update failed:", attributionError);
-            alert("The flag was saved, but Last Edited attribution could not be updated.");
+            deskAlert("The flag was saved, but Last Edited attribution could not be updated.");
         } else {
             cacheRegistryCoreData();
             snapshotPersonnelEdits();
@@ -10318,14 +10368,14 @@ async function submitRecordFlag(){
     }
     catch(error) {
         console.error("Could not submit shared record flag:", error);
-        alert("The flag could not be saved to the shared Review Queue.");
+        deskAlert("The flag could not be saved to the shared Review Queue.");
     }
 }
 
 function openFlaggedPersonnelProfile(personId) {
     const person = personnel.find(item => String(item.id) === String(personId));
     if(!person) {
-        alert("This personnel profile could not be found in the current registry data.");
+        deskAlert("This personnel profile could not be found in the current registry data.");
         return;
     }
     const category = document.getElementById("personnelSearchCategory");
@@ -10415,7 +10465,7 @@ async function deleteReviewQueueRecord(flagId) {
     if(userRole !== "staff" || staffRole !== "admin") return;
     const flag = recordFlags.find(item => item.id === flagId);
     if(!flag) return;
-    if(!confirm("Permanently delete this Review Queue entry for @" +
+    if(!await deskConfirm("Permanently delete this Review Queue entry for @" +
         (flag.username || "Unknown") + "? This will not delete the personnel profile or its service records.")) return;
 
     try {
@@ -10439,7 +10489,7 @@ async function deleteReviewQueueRecord(flagId) {
         if(selectedPerson) openPassport(selectedPerson);
     } catch(error) {
         console.error("Could not delete Review Queue record:", error);
-        alert("The Review Queue record could not be deleted. Check administrator permissions in Supabase.");
+        deskAlert("The Review Queue record could not be deleted. Check administrator permissions in Supabase.");
     }
 }
 
@@ -10454,7 +10504,7 @@ async function resolveRecordFlag(flagId,resolution){
         ? "Resolve this flag with no change to the personnel record?"
         : "Mark this flag as requiring a correction? The underlying record will remain unchanged until an administrator edits/removes it.";
 
-    if(!confirm(wording)) return;
+    if(!await deskConfirm(wording)) return;
 
     try {
         const { data: authData, error: authError } =
@@ -10497,7 +10547,7 @@ async function resolveRecordFlag(flagId,resolution){
     }
     catch(error) {
         console.error("Could not resolve shared record flag:", error);
-        alert("The Review Queue item could not be updated in Supabase.");
+        deskAlert("The Review Queue item could not be updated in Supabase.");
     }
 }
 
@@ -10644,7 +10694,7 @@ async function renderFounderAccounts() {
 
 async function updateFounderAccount(account,role,active,button) {
     if(!founderAccountsAuthorized() || account.is_founder) return;
-    if(!confirm(`Set ${account.account_name} to ${role} with status ${active ? "Active" : "Inactive"}?`)) return;
+    if(!await deskConfirm(`Set ${account.account_name} to ${role} with status ${active ? "Active" : "Inactive"}?`)) return;
     button.disabled = true;
     const {error} = await supabaseClient.rpc("registry_founder_manage_staff", {
         target_user: account.id, target_role: role, target_active: active
@@ -10927,7 +10977,7 @@ function editRegistryUpdate(id) {
 
 async function deleteRegistryUpdate(id) {
     if(userRole !== "staff" || staffRole !== "admin") return;
-    if(!confirm("Delete this public update from Supabase?")) return;
+    if(!await deskConfirm("Delete this public update from Supabase?")) return;
 
     setUpdateEditorMessage("Deleting update from Supabase...");
 
@@ -11074,7 +11124,7 @@ async function submitUnitInfoDateEditor() {
     const date = input.dataset.specialDate || input.value;
     if(!date || (date !== SPECIAL_RECORD_DATE_BEFORE_SEPTEMBER_2026 && !/^\d{4}-\d{2}-\d{2}$/.test(date))) return warn("Choose a creation date or Before September 2026.");
     if(date === unit.date) return warn("The creation date has not changed.");
-    if(!confirm(`Change the creation date of ${unit.title} from ${unit.date || "—"} to ${date}?`)) return;
+    if(!await deskConfirm(`Change the creation date of ${unit.title} from ${unit.date || "—"} to ${date}?`)) return;
     const oldDate = unit.date;
     unit.date = date;
     // Persist the selected record without altering any other unit or personnel data.
@@ -11183,7 +11233,7 @@ async function submitUnitInfoCommanderEditor() {
         return warn("The commander name has not changed.");
 
     const oldCommander = String(unit.commander || "");
-    if(!confirm(`Change the commander of ${unit.title} from ${oldCommander || "Unassigned"} to ${newCommander}?`)) return;
+    if(!await deskConfirm(`Change the commander of ${unit.title} from ${oldCommander || "Unassigned"} to ${newCommander}?`)) return;
 
     unit.commander = newCommander;
 
@@ -11266,7 +11316,7 @@ function submitUnitInfoTypeEditor() {
     updated.textContent = "Unit type saved: " + unit.unitType;
 }
 
-function submitUnitTitleEditor() {
+async function submitUnitTitleEditor() {
     if(userRole !== "staff" || staffRole !== "admin") return;
     const select = document.getElementById("unitTitleEditorSelect");
     const input = document.getElementById("unitTitleEditorInput");
@@ -11281,7 +11331,7 @@ function submitUnitTitleEditor() {
     if(unitRoster.some(item => item.id !== unit.id && normalizeRobloxUsername(item.title || "") === normalizeRobloxUsername(newTitle)))
         return warn("Another regiment / unit already uses that name.");
     const oldTitle = unit.title;
-    if(!confirm(`Rename ${oldTitle} to ${newTitle}? Its Active / Archived status will not change.`)) return;
+    if(!await deskConfirm(`Rename ${oldTitle} to ${newTitle}? Its Active / Archived status will not change.`)) return;
     // The existing routine updates personnel assignments and unit history,
     // logs the change, saves it and refreshes the registry.
     pendingUnitRename = {unitID: unit.id, originalStatus: unit.status === "Archived" ? "Archived" : "Active"};
@@ -11506,7 +11556,7 @@ function bulkExpandRow(v,i,invalid=''){
  return actions.sort(([a],[b])=>Number(a==='Username Update')-Number(b==='Username Update')).map(([category,input])=>({row:i,username,robloxId,category,input,reason,regiment:category==='Enlistment'?rank:'',date,invalid:invalid||conflict||(rank&&!enlistment?'Rank column is only for Enlistment':'')}));
 }
 async function bulkVerifyFile(){if(!bulkAllowed()||campaignBulkBusy||bulkBusy)return;const file=document.getElementById('bulkFile').files[0];if(!file)return bulkMessage('Select an Excel file first.');bulkLock(true);bulkRows=[];bulkFileRows=[];bulkReceiptData=null;document.getElementById('bulkResults').replaceChildren();try{if(file.size>10*1024*1024)throw Error('File exceeds 10 MB.');const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());const ws=wb.getWorksheet('Personnel');if(!ws||[...bulkHeaders,bulkVisualHeader].some((h,i)=>ws.getCell(1,i+1).text!==h))throw Error('Download the new Personnel template; keep headings unchanged.');const rows=[];ws.eachRow((row,i)=>{if(i===1)return;const cells=bulkHeaders.map((_,j)=>row.getCell(j+1));const v=cells.map(c=>c.value instanceof Date?`${String(c.value.getUTCDate()).padStart(2,'0')}/${String(c.value.getUTCMonth()+1).padStart(2,'0')}/${c.value.getUTCFullYear()}`:String(c.text||'').trim());const invalid=cells.some(c=>c.type===ExcelJS.ValueType.Formula)?'Formulas are not accepted in imported action cells':'';rows.push(...bulkExpandRow(v,i,invalid));});if(!rows.length||rows.length>500)throw Error('Enter 1–500 actions.');const [people,units]=await Promise.all([bulkFetch('registry_personnel'),bulkFetch('registry_units')]);bulkFileRows=rows;bulkRows=bulkClassify(rows,people,units);bulkRender();bulkMessage('Verification complete. Review actions in spreadsheet order before confirming.');}catch(e){bulkMessage('Verification failed: '+e.message);}finally{bulkLock(false);}}
-async function bulkRegister(){if(!bulkAllowed()||campaignBulkBusy||bulkBusy||bulkReceiptData||!bulkRows.some(r=>r.result==='Ready'))return;if(!confirm('Execute verified personnel actions in spreadsheet order?'))return;bulkLock(true);try{if(!await getAuthenticatedRegistryUser())throw Error('Session expired.');await new Promise(resolve=>setTimeout(resolve,150));await registryCoreSyncPromise;const [people,units]=await Promise.all([bulkFetch('registry_personnel'),bulkFetch('registry_units')]);const fresh=bulkClassify(bulkFileRows,people,units);if(JSON.stringify(fresh)!==JSON.stringify(bulkRows)){bulkRows=fresh;bulkRender();throw Error('Registry changed. Review the updated preview and confirm again.');}let largest=Math.max(129,...people.map(p=>Number(String(p.id).replace('RU-',''))||0));const stamp=new Date().toISOString(),actor=String(currentStaffProfile?.account_name||staffName||'Staff');const results=[];const blocked=new Set();for(let i=0;i<bulkFileRows.length;i++){const raw=bulkFileRows[i],preview=fresh[i],r=bulkPlan(raw,people,units);const p=r.person;delete r.person;if(preview.result!=='Ready'){results.push(preview);continue;}if(r.result!=='Ready'||r.details!==preview.details||blocked.has(raw.robloxId||raw.username.toLowerCase())){results.push({...r,result:'Rejected',details:'Earlier action failed or record changed; verify again'});continue;}const create=!p.id;const version=p._bulkVersion;delete p._bulkVersion;if(create){p.id='RU-'+String(++largest).padStart(6,'0');p.createdAt=stamp;}p.lastEditedBy=actor;p.lastEditedAt=stamp;const updated_at=new Date().toISOString();try{let query=create?supabaseClient.from('registry_personnel').insert({id:p.id,data:p,updated_at}):supabaseClient.from('registry_personnel').update({data:p,updated_at}).eq('id',p.id).eq('updated_at',version);const {data,error}=await query.select('id,updated_at').single();if(error||data?.id!==p.id)throw error||Error('No confirmation returned');r.record=p.id;r.result=create?'Profile Created':'Action Applied';const saved={...p,_bulkVersion:data.updated_at};if(create)people.push(saved);else people[people.findIndex(q=>q.id===p.id)]=saved;}catch(e){blocked.add(raw.robloxId||raw.username.toLowerCase());r.result='Unconfirmed / Rejected';r.details=String(e.message||e)+' — verify before retrying';}results.push(r);}
+async function bulkRegister(){if(!bulkAllowed()||campaignBulkBusy||bulkBusy||bulkReceiptData||!bulkRows.some(r=>r.result==='Ready'))return;if(!await deskConfirm('Execute verified personnel actions in spreadsheet order?'))return;bulkLock(true);try{if(!await getAuthenticatedRegistryUser())throw Error('Session expired.');await new Promise(resolve=>setTimeout(resolve,150));await registryCoreSyncPromise;const [people,units]=await Promise.all([bulkFetch('registry_personnel'),bulkFetch('registry_units')]);const fresh=bulkClassify(bulkFileRows,people,units);if(JSON.stringify(fresh)!==JSON.stringify(bulkRows)){bulkRows=fresh;bulkRender();throw Error('Registry changed. Review the updated preview and confirm again.');}let largest=Math.max(129,...people.map(p=>Number(String(p.id).replace('RU-',''))||0));const stamp=new Date().toISOString(),actor=String(currentStaffProfile?.account_name||staffName||'Staff');const results=[];const blocked=new Set();for(let i=0;i<bulkFileRows.length;i++){const raw=bulkFileRows[i],preview=fresh[i],r=bulkPlan(raw,people,units);const p=r.person;delete r.person;if(preview.result!=='Ready'){results.push(preview);continue;}if(r.result!=='Ready'||r.details!==preview.details||blocked.has(raw.robloxId||raw.username.toLowerCase())){results.push({...r,result:'Rejected',details:'Earlier action failed or record changed; verify again'});continue;}const create=!p.id;const version=p._bulkVersion;delete p._bulkVersion;if(create){p.id='RU-'+String(++largest).padStart(6,'0');p.createdAt=stamp;}p.lastEditedBy=actor;p.lastEditedAt=stamp;const updated_at=new Date().toISOString();try{let query=create?supabaseClient.from('registry_personnel').insert({id:p.id,data:p,updated_at}):supabaseClient.from('registry_personnel').update({data:p,updated_at}).eq('id',p.id).eq('updated_at',version);const {data,error}=await query.select('id,updated_at').single();if(error||data?.id!==p.id)throw error||Error('No confirmation returned');r.record=p.id;r.result=create?'Profile Created':'Action Applied';const saved={...p,_bulkVersion:data.updated_at};if(create)people.push(saved);else people[people.findIndex(q=>q.id===p.id)]=saved;}catch(e){blocked.add(raw.robloxId||raw.username.toLowerCase());r.result='Unconfirmed / Rejected';r.details=String(e.message||e)+' — verify before retrying';}results.push(r);}
  bulkRows=results;bulkReceiptData={number:'IMP-'+crypto.randomUUID(),date:stamp,actor,rows:results};const c=bulkCounts(results);try{addAudit(`Bulk import ${bulkReceiptData.number}: ${c.applied} actions completed, ${c.other} rejected/unconfirmed`);localStorage.setItem('vamBulkReceipt:'+actor,JSON.stringify(bulkReceiptData));}catch(e){console.warn(e);}bulkRender();bulkMessage(`Completed: ${c.applied} actions, ${c.existing} existing, ${c.other} rejected / unconfirmed.`);try{personnel=(await bulkFetch('registry_personnel')).map(({_bulkVersion,...p})=>p);unitRoster=units.map(({_bulkVersion,...u})=>u);cacheRegistryCoreData();snapshotPersonnelEdits();renderEverything();}catch(e){bulkMessage('Receipt ready. Refresh page before other edits.');}}catch(e){bulkMessage('Execution stopped: '+e.message);}finally{bulkLock(false);}}
 function bulkRestoreReceipt(){if(!bulkAllowed()||bulkBusy)return;try{const actor=String(currentStaffProfile?.account_name||staffName||'Staff');const d=JSON.parse(localStorage.getItem('vamBulkReceipt:'+actor)||'null');if(!d)return bulkMessage('No previous receipt in this browser.');if(d.rows.some(r=>!r.category))return bulkMessage('Previous receipt uses the old registration format.');bulkReceiptData=d;bulkRows=d.rows;bulkRender();bulkMessage('Last receipt retrieved from this browser.');bulkLock(false);}catch(e){bulkMessage(e.message);}}
 function bulkReceiptSummary(rows){const c=bulkCounts(rows);return [['Total Actions Submitted',rows.length],['Total Actions Completed',c.applied],...bulkCategories.map(a=>[a,rows.filter(r=>(r.category===a||(a==='Newly Obtained Award'&&r.category==='Newly Obtained Medals'))&&['Action Applied','Profile Created'].includes(r.result)).length]),['Total Existing Profiles Found',c.existing],['Total Actions Rejected / Unconfirmed',c.other]];}
@@ -11528,7 +11578,7 @@ function campaignBulkResetImport(){if(!bulkAllowed()||campaignBulkBusy)return;ca
 function campaignBulkSelectFile(){if(!bulkAllowed()||campaignBulkBusy)return;campaignBulkRows=[];campaignBulkFileRows=[];campaignBulkReceiptData=null;document.getElementById('campaignBulkResults').replaceChildren();document.getElementById('campaignBulkFilename').textContent=document.getElementById('campaignBulkFile').files[0]?.name||'No file selected';campaignBulkMessage('Verify the selected file before registering.');campaignBulkLock(false);}
 function campaignBulkClassify(rows,people,units){const working=JSON.parse(JSON.stringify(people));return rows.map(r=>{const x=campaignBulkPlan(r,working,units);if(x.result==='Ready'){if(x.person.id){working[working.findIndex(p=>p.id===x.person.id)]=x.person;}else{working.push({...x.person,id:'Pending row '+r.row});}}delete x.person;return x;});}
 function campaignBulkRender(){const c=bulkCounts(campaignBulkRows);document.getElementById('campaignBulkResults').innerHTML=`<div class="bulk-summary"><div>${campaignBulkReceiptData?'Actions completed':'Ready for execution'}<strong>${campaignBulkReceiptData?c.applied:c.ready}</strong></div><div>Existing profiles retained<strong>${c.existing}</strong></div><div>Rejected / Unconfirmed<strong>${c.other}</strong></div></div><div class="table-container"><table><thead><tr>${['Row','Username','Registration No.','Action Category','Input','Reason','Rank','Record Date','Result','Details'].map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${campaignBulkRows.map(r=>'<tr>'+[r.row,r.username,r.record,r.category,r.input,r.reason,r.regiment,r.date,r.result,r.details].map(v=>'<td>'+escapeHTML(String(v??''))+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;}
-async function campaignBulkRegister(){if(!bulkAllowed()||bulkBusy||campaignBulkBusy||campaignBulkReceiptData||!campaignBulkRows.some(r=>r.result==='Ready'))return;if(!confirm('Record verified campaign participation in spreadsheet order?'))return;campaignBulkLock(true);try{if(!await getAuthenticatedRegistryUser())throw Error('Session expired.');await new Promise(resolve=>setTimeout(resolve,150));await registryCoreSyncPromise;const [people,units]=await Promise.all([bulkFetch('registry_personnel'),bulkFetch('registry_units')]);const fresh=campaignBulkClassify(campaignBulkFileRows,people,units);if(JSON.stringify(fresh)!==JSON.stringify(campaignBulkRows)){campaignBulkRows=fresh;campaignBulkRender();throw Error('Registry changed. Review the updated preview and confirm again.');}let largest=Math.max(129,...people.map(p=>Number(String(p.id).replace('RU-',''))||0));const stamp=new Date().toISOString(),actor=String(currentStaffProfile?.account_name||staffName||'Staff');const results=[];const blocked=new Set();for(let i=0;i<campaignBulkFileRows.length;i++){const raw=campaignBulkFileRows[i],preview=fresh[i],r=campaignBulkPlan(raw,people,units);const p=r.person;delete r.person;if(preview.result!=='Ready'){results.push(preview);continue;}if(r.result!=='Ready'||r.details!==preview.details||blocked.has(raw.robloxId||raw.username.toLowerCase())){results.push({...r,result:'Rejected',details:'Earlier action failed or record changed; verify again'});continue;}const create=!p.id;const version=p._bulkVersion;delete p._bulkVersion;if(create){p.id='RU-'+String(++largest).padStart(6,'0');p.createdAt=stamp;}p.lastEditedBy=actor;p.lastEditedAt=stamp;const updated_at=new Date().toISOString();try{let query=create?supabaseClient.from('registry_personnel').insert({id:p.id,data:p,updated_at}):supabaseClient.from('registry_personnel').update({data:p,updated_at}).eq('id',p.id).eq('updated_at',version);const {data,error}=await query.select('id,updated_at').single();if(error||data?.id!==p.id)throw error||Error('No confirmation returned');r.record=p.id;r.result=create?'Profile Created':'Action Applied';const saved={...p,_bulkVersion:data.updated_at};if(create)people.push(saved);else people[people.findIndex(q=>q.id===p.id)]=saved;}catch(e){blocked.add(raw.robloxId||raw.username.toLowerCase());r.result='Unconfirmed / Rejected';r.details=String(e.message||e)+' — verify before retrying';}results.push(r);}
+async function campaignBulkRegister(){if(!bulkAllowed()||bulkBusy||campaignBulkBusy||campaignBulkReceiptData||!campaignBulkRows.some(r=>r.result==='Ready'))return;if(!await deskConfirm('Record verified campaign participation in spreadsheet order?'))return;campaignBulkLock(true);try{if(!await getAuthenticatedRegistryUser())throw Error('Session expired.');await new Promise(resolve=>setTimeout(resolve,150));await registryCoreSyncPromise;const [people,units]=await Promise.all([bulkFetch('registry_personnel'),bulkFetch('registry_units')]);const fresh=campaignBulkClassify(campaignBulkFileRows,people,units);if(JSON.stringify(fresh)!==JSON.stringify(campaignBulkRows)){campaignBulkRows=fresh;campaignBulkRender();throw Error('Registry changed. Review the updated preview and confirm again.');}let largest=Math.max(129,...people.map(p=>Number(String(p.id).replace('RU-',''))||0));const stamp=new Date().toISOString(),actor=String(currentStaffProfile?.account_name||staffName||'Staff');const results=[];const blocked=new Set();for(let i=0;i<campaignBulkFileRows.length;i++){const raw=campaignBulkFileRows[i],preview=fresh[i],r=campaignBulkPlan(raw,people,units);const p=r.person;delete r.person;if(preview.result!=='Ready'){results.push(preview);continue;}if(r.result!=='Ready'||r.details!==preview.details||blocked.has(raw.robloxId||raw.username.toLowerCase())){results.push({...r,result:'Rejected',details:'Earlier action failed or record changed; verify again'});continue;}const create=!p.id;const version=p._bulkVersion;delete p._bulkVersion;if(create){p.id='RU-'+String(++largest).padStart(6,'0');p.createdAt=stamp;}p.lastEditedBy=actor;p.lastEditedAt=stamp;const updated_at=new Date().toISOString();try{let query=create?supabaseClient.from('registry_personnel').insert({id:p.id,data:p,updated_at}):supabaseClient.from('registry_personnel').update({data:p,updated_at}).eq('id',p.id).eq('updated_at',version);const {data,error}=await query.select('id,updated_at').single();if(error||data?.id!==p.id)throw error||Error('No confirmation returned');r.record=p.id;r.result=create?'Profile Created':'Action Applied';const saved={...p,_bulkVersion:data.updated_at};if(create)people.push(saved);else people[people.findIndex(q=>q.id===p.id)]=saved;}catch(e){blocked.add(raw.robloxId||raw.username.toLowerCase());r.result='Unconfirmed / Rejected';r.details=String(e.message||e)+' — verify before retrying';}results.push(r);}
  campaignBulkRows=results;campaignBulkReceiptData={number:'IMP-'+crypto.randomUUID(),date:stamp,actor,rows:results};const c=bulkCounts(results);try{addAudit(`Bulk campaign import ${campaignBulkReceiptData.number}: ${c.applied} actions completed, ${c.other} rejected/unconfirmed`);localStorage.setItem('vamCampaignBulkReceipt:'+actor,JSON.stringify(campaignBulkReceiptData));}catch(e){console.warn(e);}campaignBulkRender();campaignBulkMessage(`Completed: ${c.applied} actions, ${c.existing} existing, ${c.other} rejected / unconfirmed.`);try{personnel=(await bulkFetch('registry_personnel')).map(({_bulkVersion,...p})=>p);unitRoster=units.map(({_bulkVersion,...u})=>u);cacheRegistryCoreData();snapshotPersonnelEdits();renderEverything();}catch(e){campaignBulkMessage('Receipt ready. Refresh page before other edits.');}}catch(e){campaignBulkMessage('Execution stopped: '+e.message);}finally{campaignBulkLock(false);}}
 function campaignBulkRestoreReceipt(){if(!bulkAllowed()||campaignBulkBusy)return;try{const actor=String(currentStaffProfile?.account_name||staffName||'Staff');const d=JSON.parse(localStorage.getItem('vamCampaignBulkReceipt:'+actor)||'null');if(!d)return campaignBulkMessage('No previous receipt in this browser.');if(d.rows.some(r=>!r.category))return campaignBulkMessage('Previous receipt uses the old registration format.');campaignBulkReceiptData=d;campaignBulkRows=d.rows;campaignBulkRender();campaignBulkMessage('Last receipt retrieved from this browser.');campaignBulkLock(false);}catch(e){campaignBulkMessage(e.message);}}
 function campaignBulkReceiptSummary(rows){const c=bulkCounts(rows);return [['Total Actions Submitted',rows.length],['Total Actions Completed',c.applied],...campaignBulkCategories.map(a=>[a,rows.filter(r=>(r.category===a||(a==='Newly Obtained Award'&&r.category==='Newly Obtained Medals'))&&['Action Applied','Profile Created'].includes(r.result)).length]),['Total Existing Profiles Found',c.existing],['Total Actions Rejected / Unconfirmed',c.other]];}
@@ -11608,5 +11658,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
     toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('vam-ui-sound',enabled?'on':'off');}catch(_){}label();if(enabled){unlock();if(ctx?.state==='running')play(true);else if(ctx)ctx.resume().then(()=>play(true)).catch(()=>{});}});
 })();
 </script>
-</body>
+<script>
+(()=>{function mark(){document.querySelectorAll('button').forEach(b=>{if(/^(cancel\b|discard\b|abort\b|close\b)/i.test(b.textContent.trim())||/cancel/i.test(b.getAttribute('onclick')||''))b.classList.add('oob-cancel');});}mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});})();
+</script></body>
 </html>
