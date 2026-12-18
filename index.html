@@ -2095,6 +2095,21 @@ body button.oob-cancel,body .page button.oob-cancel,body button.oob-cancel:hover
 #unitRosterTable .oob-toggle{background:transparent!important;color:#59432d!important;border:0!important;box-shadow:none!important;min-height:28px;width:28px;height:28px;padding:0!important;font-size:19px;flex:0 0 28px;}
 .oob-detail{margin:10px auto 0;padding:10px 0;border-top:1px solid #a58b68;max-width:460px;min-width:0;}.oob-detail[hidden]{display:none!important;}.oob-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:10px;margin:8px 0;text-align:center;line-height:1.4;}.oob-meta>div{min-width:0;overflow-wrap:anywhere;}.oob-meta small{display:block;color:#725b40;font-size:11px;}.oob-actions{text-align:center;}.oob-actions details>summary{cursor:pointer;padding:8px;}.oob-branch{margin-top:26px;padding-top:18px;position:relative;border-top:1px solid #796044;}.oob-branch:before{content:'';position:absolute;top:-26px;left:50%;height:26px;border-left:1px solid #796044;}.oob-branch:empty{display:none;}.oob-branch>.oob-card{position:relative;}.oob-branch>.oob-card:before{content:'';position:absolute;top:-18px;left:50%;height:18px;border-left:1px solid #796044;}.oob-add{margin:12px auto;max-width:280px;}.oob-card .unit-action-menu{position:static;min-width:0;width:100%;margin-top:6px;}.oob-card button{margin:3px;}.oob-card .unit-action-wrap{display:block;max-width:100%;}.oob-card .unit-action-menu button{margin:2px 0;}.oob-card .unit-status-active{color:#365b32!important;}.oob-card .unit-status-archived{color:#725b40!important;}
 .entry-icon{color:#d5b477}
+
+/* Shared action sizing: comparable controls share a height; icons stay compact. */
+body button.vam-action {box-sizing:border-box;min-height:38px!important;height:auto!important;line-height:1.35!important;padding:9px 14px!important;margin-block:0!important;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;}
+body :is(.registry-modal-actions,.account-actions,.review-actions,.service-rank-actions,.update-actions,.header-right,.bulk-actions){align-items:stretch;flex-wrap:wrap;}
+body :is(.registry-modal-actions,.account-actions,.review-actions,.service-rank-actions,.update-actions,.bulk-actions)>button.vam-action{align-self:stretch;}
+body :is(.quick-enter-btn,.unit-enter-btn,.quick-date-btn,.unit-date-btn,#korpsEstablishment .korps-entry-grid button).vam-action{min-height:46px!important;}
+body .review-actions>button.vam-action{min-height:56px!important;}
+body button.vam-icon{box-sizing:border-box;display:inline-grid;place-items:center;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;margin-block:0!important;line-height:1!important;}
+body .service-history-actions button.vam-icon{width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important;}
+body button.vam-negative,body .page button.vam-negative{background:linear-gradient(#822d39,#4e1118)!important;color:#ffe0a8!important;border-color:#b58c4c!important;}
+body button.vam-negative:hover:not(:disabled){background:linear-gradient(#963b48,#651923)!important;}
+#unitRosterTable .oob-branch{border-top:0;flex-wrap:wrap;}
+#unitRosterTable .oob-branch::before,#unitRosterTable .oob-branch>.oob-card::before{display:none;}
+.oob-connectors{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+#unitRosterTable .oob-archive-tier{border-top:3px double #796044;padding-top:28px;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -8189,7 +8204,7 @@ function renderOrderOfBattle(){
  }
  for(const u of unitRoster.slice().sort(compareUnitsByType)){const id=String(u.id);if(!attached.has(id)&&unitCards.has(id))groups[priority(u.unitType,archive(u))].push(unitCards.get(id));}
  kp.replaceChildren();kp.style.display='none';up.replaceChildren();const title=document.createElement('h2');title.textContent='Order of Battle';up.append(title);if(!korpsReady){const note=document.createElement('p');note.textContent='Korps data unavailable; regiments shown independently.';up.append(note);}
- ['General Staff','Guard','Regiments / Korps','Archives'].forEach((name,i)=>{if(!groups[i].length)return;const section=document.createElement('section');section.className='oob-tier';const h=document.createElement('h3');h.textContent=name;section.append(h);const grid=document.createElement('div');grid.className='oob-grid';grid.append(...groups[i]);section.append(grid);up.append(section);});
+ ['General Staff','Guard','Regiments / Korps','Archives'].forEach((name,i)=>{if(!groups[i].length)return;const section=document.createElement('section');section.className='oob-tier'+(i===3?' oob-archive-tier':'');const h=document.createElement('h3');h.textContent=name;section.append(h);const grid=document.createElement('div');grid.className='oob-grid';grid.append(...groups[i]);section.append(grid);up.append(section);});
 }
 
 /* Kept as a compatibility alias because the existing tab is still internally named "ranks". */
@@ -11667,6 +11682,37 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
 })();
 </script>
 <script>
-(()=>{function mark(){document.querySelectorAll('button').forEach(b=>{if(/^(cancel\b|discard\b|abort\b|close\b)/i.test(b.textContent.trim())||/cancel/i.test(b.getAttribute('onclick')||''))b.classList.add('oob-cancel');});}mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});})();
+(()=>{
+ const excluded='.person-card,.performance-toggle,.quick-id-toggle,.oob-toggle,.tab-button,.username-suggestion';
+ const negative=/^(?:(?:confirm|permanently)\s+)?(?:cancel|discard|abort|close|disable|deactivate|remove|delete|demote|demotion|archive|revoke|reject|clear|reset|dissolve|terminate|sign out|log out|logout|unassign|unlink|withdraw|flag)\b/i;
+ function mark(){document.querySelectorAll('button').forEach(b=>{
+  const label=b.textContent.trim(), description=[b.title,b.getAttribute('aria-label')||''].join(' ').trim();
+  const icon=b.matches('.unit-status-btn,.review-delete-btn,.sheet-export-btn,.profile-export-btn,.service-history-delete-btn')||/^[×✕✖⚙]$/.test(label);
+  b.classList.toggle('vam-icon',icon&&!b.matches(excluded));
+  b.classList.toggle('vam-action',!icon&&!b.matches(excluded));
+  const neg=negative.test(label)||negative.test(description)||b.matches('.danger-btn,.service-remove-btn,.archive-action,.oob-cancel,.review-delete-btn')||/^(?:cancel|delete|remove|demote|disable|deactivate|revoke)/i.test(b.getAttribute('onclick')||'');
+  b.classList.toggle('vam-negative',neg&&!b.matches(excluded));
+ });}
+ const observed=new Set();let queued=false;
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();});}}
+ const resize=new ResizeObserver(schedule);
+ function draw(){
+  const branches=[...document.querySelectorAll('.oob-branch')];
+  for(const old of observed){if(!old.isConnected){resize.unobserve(old);observed.delete(old);}}
+  for(const branch of branches){
+   const children=[...branch.children].filter(c=>c.classList.contains('oob-card'));
+   if(!children.length||!branch.getBoundingClientRect().width)continue;
+   for(const el of [branch,...children])if(!observed.has(el)){observed.add(el);resize.observe(el);}
+   const r=branch.getBoundingClientRect(), center=r.width/2;
+   const points=children.map(c=>{const q=c.getBoundingClientRect();return {x:q.left-r.left+q.width/2,y:q.top-r.top};});
+   const rows=new Map();for(const p of points){const key=Math.round(p.y);if(!rows.has(key))rows.set(key,[]);rows.get(key).push(p);}
+   let d='';for(const row of rows.values()){const y=row[0].y-18;const xs=row.map(p=>p.x);d+=`M${center} ${y}H${Math.min(...xs)}M${center} ${y}H${Math.max(...xs)}`;for(const p of row)d+=`M${p.x} ${y}V${p.y}`;}
+   d+=`M${center} -26V${Math.min(...points.map(p=>p.y-18))}`;
+   let svg=branch.querySelector(':scope > .oob-connectors');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','oob-connectors');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('fill','none');path.setAttribute('stroke','#796044');path.setAttribute('stroke-width','1');svg.append(path);branch.prepend(svg);}
+   svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);svg.firstChild.setAttribute('d',d);
+  }
+ }
+ mark();schedule();new MutationObserver(()=>{mark();schedule();}).observe(document.body,{childList:true,subtree:true,characterData:true});window.addEventListener('resize',schedule);
+})();
 </script></body>
 </html>
