@@ -3046,6 +3046,7 @@ The selected date and note will be stored with the rank, medal or title record.
 <div class="review-queue">
 <p class="account-help">Staff flags do not alter personnel records. Administrators review each report and decide whether the record requires correction or no change.</p>
 <div id="reviewQueueList"></div>
+<div class="audit-card"><h2>Registry Action Log</h2><div id="sharedReviewAuditLog"></div></div>
 </div>
 </section>
 
@@ -3102,10 +3103,12 @@ aria-hidden="true">
         <label>
         New Rank
 
-        <select id="rankPromotionSelect">
+        <select id="rankPromotionSelect" onchange="syncModalActualRank('Promotion')">
         </select>
 
         </label>
+        <label id="rankPromotionActualWrap" class="hidden">Actual Rank<select id="rankPromotionActual"></select></label>
+
 
         <label>
         Reason for Promotion
@@ -3150,10 +3153,12 @@ aria-hidden="true">
         <label>
         New Rank
 
-        <select id="rankDemotionSelect">
+        <select id="rankDemotionSelect" onchange="syncModalActualRank('Demotion')">
         </select>
 
         </label>
+        <label id="rankDemotionActualWrap" class="hidden">Actual Rank<select id="rankDemotionActual"></select></label>
+
 
         <div class="registry-modal-actions">
 
@@ -3514,10 +3519,8 @@ personnel = personnel.filter(person =>
 localStorage.setItem("vamPersonnel", JSON.stringify(personnel));
 
 
-let auditLog =
-(JSON.parse(localStorage.getItem("vamAudit")) || []).slice(-40);
-localStorage.setItem("vamAudit", JSON.stringify(auditLog));
-
+let auditLog = [];
+let auditError = "";
 
 const UNIT_TYPES = ["Archive", "General Staff", "Guard", "Guard Cavalry", "Grenadier", "Line Infantry", "Light Infantry", "Light Cavalry", "Lancer", "Heavy Cavalry"];
 function unitTypeRank(unit) { const i = UNIT_TYPES.indexOf(unit && unit.unitType); return i < 0 ? UNIT_TYPES.length : i; }
@@ -3584,6 +3587,7 @@ async function enterGuest() {
        Guests never upload local browser data to Supabase. */
     await loadRegistryCoreDataFromSupabase({allowMigration: false});
     await loadReviewQueueFromSupabase({silent: true});
+    await loadSharedAudit();
 
     renderEverything();
     await loadRegistryUpdatesFromSupabase();
@@ -4065,6 +4069,7 @@ async function exitRegistry() {
     staffRole = null;
 
     currentStaffProfile = null;
+    auditLog=[]; auditError=""; renderAudit();
     document.getElementById("founderAccountsTabButton")?.classList.add("hidden");
 
     selectedPerson = null;
@@ -4123,6 +4128,7 @@ async function openTab(tabName,button) {
     /* Always refresh the shared queue before displaying it.
        Awaiting the Supabase read prevents a stale local recordFlags array
        from being rendered while the shared query is still in flight. */
+    if((tabName === "review" || tabName === "staff") && userRole === "staff") await loadSharedAudit();
     if(tabName === "review" && userRole === "staff") {
         await loadReviewQueueFromSupabase({silent: false});
     }
@@ -4169,10 +4175,7 @@ function saveData() {
     );
 
 
-    localStorage.setItem(
-        "vamAudit",
-        JSON.stringify(auditLog.slice(-40))
-    );
+
 
 
     localStorage.setItem(
@@ -5672,6 +5675,34 @@ function savePassportRobloxId(personID) {
 let pendingRankPromotion = null;
 
 
+function modalRankValid(current, target, promote) {
+    if(!target || !bulkRanks().includes(target)) return false;
+    if(!current || ["none","unranked"].includes(normalizeRobloxUsername(current))) return promote;
+    const a=bulkRankOrder(current), b=bulkRankOrder(target);
+    if(!a||!b) return false;
+    const diff=b[0]-a[0] || b[1]-a[1];
+    return promote ? diff<0 : diff>0;
+}
+function modalRankOptions(current,promote) {
+    return QUICK_RANKS.filter(r => (QUICK_APPOINTMENT_RANKS.includes(r) ? QUICK_SUBSTANTIVE_RANKS.map(x=>r+" - "+x) : [r]).some(t=>modalRankValid(current,t,promote)));
+}
+function syncModalActualRank(mode) {
+    const r=document.getElementById("rank"+mode+"Select").value;
+    const wrap=document.getElementById("rank"+mode+"ActualWrap"), select=document.getElementById("rank"+mode+"Actual");
+    const required=QUICK_APPOINTMENT_RANKS.includes(r);
+    wrap.classList.toggle("hidden",!required);
+    select.replaceChildren(new Option("Select Actual Rank", ""));
+    const pending=mode==="Promotion"?pendingRankPromotion:pendingRankDemotion;
+    if(required) QUICK_SUBSTANTIVE_RANKS.filter(x=>!pending||modalRankValid(pending.currentRank,r+" - "+x,mode==="Promotion")).forEach(x=>select.add(new Option(x,x)));
+}
+function modalSelectedRank(mode) {
+    const r=document.getElementById("rank"+mode+"Select").value;
+    if(!QUICK_APPOINTMENT_RANKS.includes(r)) return r;
+    const actual=document.getElementById("rank"+mode+"Actual").value;
+    if(!actual){deskAlert("Select the Actual Rank.");return "";}
+    return r+" - "+actual;
+}
+
 function promoteCurrentRank(personID) {
 
     if(userRole !== "staff" || staffRole !== "admin") {
@@ -5688,19 +5719,7 @@ function promoteCurrentRank(personID) {
         && normalizeRobloxUsername(currentRank) !== normalizeRobloxUsername("Unranked")
         && normalizeRobloxUsername(currentRank) !== normalizeRobloxUsername("None");
 
-    let higherRanks = [];
-    let currentIndex = -1;
-
-    if(hasCurrentRank) {
-        currentIndex = getRankHierarchyIndex(currentRank);
-        if(currentIndex === -1) {
-            deskAlert("The current rank is not part of the standard hierarchy, so a promotion cannot be calculated safely.");
-            return;
-        }
-        higherRanks = QUICK_RANKS.slice(0, currentIndex);
-    } else {
-        higherRanks = QUICK_RANKS.slice();
-    }
+    const higherRanks = modalRankOptions(currentRank, true);
 
     if(!higherRanks.length) {
         deskAlert("No higher rank is available for this user.");
@@ -5716,6 +5735,7 @@ function promoteCurrentRank(personID) {
         personID: personID,
         currentRank: hasCurrentRank ? currentRank : "Unranked"
     };
+    syncModalActualRank("Promotion");
 
     document.getElementById("rankPromotionDescription").textContent = hasCurrentRank
         ? "Choose a rank above " + currentRank + "."
@@ -5751,7 +5771,7 @@ function confirmRankPromotion() {
 
     ensureServiceCollections(person);
 
-    const selectedRank = document.getElementById("rankPromotionSelect").value;
+    const selectedRank = modalSelectedRank("Promotion");
     if(!selectedRank) return;
 
     const today = getTodayISO();
@@ -5764,11 +5784,7 @@ function confirmRankPromotion() {
     }
 
     const actualCurrentRank = String(person.rank || "").trim();
-    const currentIndex = getRankHierarchyIndex(actualCurrentRank);
-    const allowedRanks = (!actualCurrentRank || ["unranked", "none"].includes(normalizeRobloxUsername(actualCurrentRank)))
-        ? QUICK_RANKS
-        : (currentIndex < 0 ? [] : QUICK_RANKS.slice(0, currentIndex));
-    if(!allowedRanks.includes(selectedRank)) {
+    if(!modalRankValid(actualCurrentRank, selectedRank, true)) {
         deskAlert("The selected rank is no longer a valid promotion. Please reopen Promote.");
         cancelRankPromotion();
         return;
@@ -5930,16 +5946,7 @@ async function removeCurrentRank(personID) {
     getRankHierarchyIndex(currentRank);
 
 
-    let lowerRanks = [];
-
-
-    if(currentIndex !== -1) {
-
-        lowerRanks =
-        QUICK_RANKS.slice(currentIndex + 1);
-
-    }
-
+    const lowerRanks = modalRankOptions(currentRank, false);
 
     /*
        If an old/custom rank cannot be matched to the hierarchy,
@@ -5965,6 +5972,7 @@ async function removeCurrentRank(personID) {
         currentRank: currentRank,
         reason: reason.trim()
     };
+    syncModalActualRank("Demotion");
 
 
     const description =
@@ -6034,11 +6042,11 @@ function confirmRankDemotion() {
     }
 
 
-    const selectedRank =
-    document
-    .getElementById("rankDemotionSelect")
-    .value;
-
+    const selectedRank = modalSelectedRank("Demotion");
+    if(staffRole !== "admin" || !selectedRank || (selectedRank !== "None" && !modalRankValid(person.rank, selectedRank, false))) {
+        deskAlert("Choose a valid lower rank and actual rank where required."); return;
+    }
+    if(String(person.rank || "") !== pendingRankDemotion.currentRank) { cancelRankDemotion(); return; }
 
     const today =
     getTodayISO();
@@ -10722,88 +10730,34 @@ async function resolveRecordFlag(flagId,resolution){
    AUDIT LOG
    ========================================================= */
 
-function addAudit(action) {
-
-    auditLog.push({
-
-        staff:
-        staffName || "Unknown",
-
-        action:
-        action,
-
-        time:
-        new Date()
-        .toLocaleString()
-
-    });
-    // Retain only the 40 most recent actions, discarding the oldest first.
-    if(auditLog.length > 40) auditLog.splice(0, auditLog.length - 40);
-    localStorage.setItem("vamAudit", JSON.stringify(auditLog));
-
+async function loadSharedAudit() {
+    if(userRole!=="staff" || !currentStaffProfile) return;
+    const actor=currentStaffProfile.id;
+    const {data,error}=await supabaseClient.from("registry_shared_action_log").select("staff,action,created_at,id").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(40);
+    if(userRole!=="staff" || currentStaffProfile?.id!==actor) return;
+    auditError=error?"Shared Action Log unavailable: "+error.message:"";
+    if(!error) auditLog=(data||[]).map(x=>({staff:x.staff,action:x.action,time:new Date(x.created_at).toLocaleString()}));
+    renderAudit();
 }
-
-
-function renderAudit() {
-
-    const panel =
-    document
-    .getElementById("auditLog");
-
-
-    if(auditLog.length === 0) {
-
-        panel.innerHTML = `
-
-        <div class="person-meta">
-
-        No staff actions recorded.
-
-        </div>
-
-        `;
-
-        return;
-
+async function addAudit(action) {
+    if(userRole!=="staff" || !currentStaffProfile) return;
+    const actor=currentStaffProfile.id;
+    try {
+        const {error}=await supabaseClient.rpc("registry_append_shared_action",{p_action:String(action)});
+        if(error) throw error;
+        await loadSharedAudit();
+    } catch(e) {
+        if(currentStaffProfile?.id!==actor) return;
+        auditError="Action Log entry could not be saved: "+e.message;
+        renderAudit(); console.error(e);
+        deskAlert(auditError);
     }
-
-
-    panel.innerHTML =
-    [...auditLog]
-    .reverse()
-    .map(log => {
-
-        return `
-
-        <div class="audit-entry">
-
-        <strong>
-
-        ${escapeHTML(log.staff)}
-
-        </strong>
-
-        —
-
-        ${escapeHTML(log.action)}
-
-        <br>
-
-        <span class="person-meta">
-
-        ${escapeHTML(log.time)}
-
-        </span>
-
-        </div>
-
-        `;
-
-    })
-    .join("");
-
 }
-
+function renderAudit() {
+    const html=userRole!=="staff"?"":(auditError?`<p class="person-meta">${escapeHTML(auditError)}</p>`:"")+(auditLog.length?auditLog.map(log=>`<div class="audit-entry"><strong>${escapeHTML(log.staff)}</strong> — ${escapeHTML(log.action)}<br><span class="person-meta">${escapeHTML(log.time)}</span></div>`).join(""):'<div class="person-meta">No shared staff actions recorded.</div>');
+    for(const id of ["auditLog","sharedReviewAuditLog"]) {const panel=document.getElementById(id);if(panel)panel.innerHTML=html;}
+}
+setInterval(()=>{if(userRole==="staff" && document.visibilityState==="visible" && (document.getElementById("staffTab")?.classList.contains("active")||document.getElementById("reviewTab")?.classList.contains("active"))) loadSharedAudit().catch(console.error);},15000);
 
 /* =========================================================
    STAGE 2D — FOUNDER ACCOUNT MANAGEMENT (RPC ONLY)
