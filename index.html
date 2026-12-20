@@ -5692,8 +5692,7 @@ function syncModalActualRank(mode) {
     const required=QUICK_APPOINTMENT_RANKS.includes(r);
     wrap.classList.toggle("hidden",!required);
     select.replaceChildren(new Option("Select Actual Rank", ""));
-    const pending=mode==="Promotion"?pendingRankPromotion:pendingRankDemotion;
-    if(required) QUICK_SUBSTANTIVE_RANKS.filter(x=>!pending||modalRankValid(pending.currentRank,r+" - "+x,mode==="Promotion")).forEach(x=>select.add(new Option(x,x)));
+    if(required) QUICK_SUBSTANTIVE_RANKS.forEach(x=>select.add(new Option(x,x)));
 }
 function modalSelectedRank(mode) {
     const r=document.getElementById("rank"+mode+"Select").value;
