@@ -1,4 +1,16 @@
 <!DOCTYPE html>
+<!-- VAM SECTION INDEX
+VAM SOURCE MAP | V0.1.2 | Navigation only
+01–02 CSS: base and supplemental styles (original cascade retained).
+03 HTML: entry, login, registry tabs and dialogs (original markup retained).
+04 Flag storage, templates, SVG and editor.
+05 Core registry: authentication, permissions, sync, personnel, roster, staff desk, review, audit and updates.
+06 Bulk personnel import and receipts.
+07 Bulk campaign import and receipts.
+08 Interface sounds.
+09 Button styling and interface observers.
+Search VAM SECTION or existing section headings. Original source order is intentional.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,6 +19,7 @@
 <title>Victoria aut Mors | Imperial Russian Personnel Registry</title>
 
 <style>
+/* VAM SECTION 01 | Base styles and original cascade */
 
 /* =========================================================
    GENERAL
@@ -2134,12 +2147,14 @@ body button.vam-negative:hover:not(:disabled){background:linear-gradient(#963b48
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <style>
+/* VAM SECTION 02 | Supplemental interface styles */
 #flagWork{margin-top:20px;color:#efd39a}.flagtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flagtools button{margin:0!important}.flaggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}.flagitem{border:1px solid #a98743;padding:12px;background:#382419;overflow-wrap:anywhere}.flagitem svg{width:100%;height:150px}.flaglayout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;margin-top:15px}.flagcanvas{background:#20150e;padding:20px;display:grid;place-items:center;min-width:0}.flagcanvas svg{width:100%;max-width:650px;touch-action:none}.flagpanel{background:#382419;padding:12px;border:1px solid #a98743}.flagpanel label{margin:8px 0 0}.flagpanel input{margin:3px 0;padding:5px}.flagshapes{display:grid;grid-template-columns:1fr 1fr;gap:5px}.flagshapes button{font-size:12px!important;padding:5px!important;min-width:0!important}.oob-heading .flag-emblem{width:78px;height:78px;display:block;margin:auto;overflow:visible}.flagpick{position:fixed;inset:0;z-index:10001;background:#0009;display:grid;place-items:center;padding:20px}.flagpick>div{background:#382419;color:#efd39a;border:3px double #a98743;padding:24px;width:min(550px,100%);max-height:85vh;overflow:auto}@media(max-width:750px){.flaglayout{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 
+<!-- VAM SECTION 03 | HTML pages, tabs and dialogs -->
 <!-- =====================================================
      ENTRY PAGE
      ===================================================== -->
@@ -3307,6 +3322,7 @@ aria-hidden="true">
 
 
 <script>
+/* VAM SECTION 04 | Flag storage, templates, SVG and editor */
 let flagRecords=[],flagLinks=[],flagError='',flagDoc=null,flagSelected=-1,flagUndo=[],flagRedo=[],flagClip=null;
 let flagMulti=[];
 const flagAdmin=()=>userRole==='staff'&&staffRole==='admin';
@@ -3368,6 +3384,7 @@ function flagChoose(kind,id){if(!flagAdmin())return;const modal=document.createE
 document.addEventListener('keydown',e=>{if(!flagDoc||!flagAdmin()||!document.getElementById('coloursTab').classList.contains('active')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&['c','v','z','y'].includes(e.key.toLowerCase())){e.preventDefault();({c:flagCopy,v:flagPaste,z:()=>flagHistory(e.shiftKey),y:()=>flagHistory(true)})[e.key.toLowerCase()]();}else if(e.key==='Delete'){e.preventDefault();flagRemove();}});
 </script>
 <script>
+/* VAM SECTION 05 | Core registry, authentication and application logic */
 
 let deskDialogQueue=Promise.resolve();
 function deskDialog(kind,message,initial=''){
@@ -5675,6 +5692,7 @@ function savePassportRobloxId(personID) {
 let pendingRankPromotion = null;
 
 
+/* VAM SECTION 05.01 | Promotion and demotion: appointment and actual rank */
 function modalRankValid(current, target, promote) {
     if(!target || !bulkRanks().includes(target)) return false;
     if(!current || ["none","unranked"].includes(normalizeRobloxUsername(current))) return promote;
@@ -6124,6 +6142,7 @@ function confirmRankDemotion() {
 }
 
 
+/* VAM SECTION 05.02 | Title hierarchy and title changes */
 /* Title hierarchy follows the original Personnel Action Recorder order (highest first). */
 let pendingTitleChange = null;
 
@@ -6238,6 +6257,7 @@ function confirmTitleChange() {
     openPassport(personID);
 }
 
+/* VAM SECTION 05.03 | Decoration removal and service history */
 async function removeDecoration(personID, medalIndex) {
 
     if(userRole !== "staff" || staffRole !== "admin") {
@@ -6518,6 +6538,7 @@ function confirmServiceHistoryRemoval() {
 }
 
 
+/* VAM SECTION 05.04 | Personnel profile rendering */
 function openPassport(personID) {
 
     selectedPerson =
@@ -7336,6 +7357,7 @@ function serviceHistorySortValue(dateText) {
    REGIMENT / UNIT ROSTER
    ========================================================= */
 
+/* VAM SECTION 05.05 | Profile, spreadsheet and Order of Battle exports */
 /* Full-size PNG exports; clones never modify the live profile or spreadsheet. */
 function safeExportName(value){return String(value || "record").replace(/[^a-z0-9_-]+/gi,"_").slice(0,90);}
 async function exportRegistryElementPNG(element, name, {sheet = false} = {}){
@@ -7472,6 +7494,7 @@ const SPECIAL_RECORD_DATE_BEFORE_SEPTEMBER_2026 =
 "Before September 2026";
 
 
+/* VAM SECTION 05.06 | Formation dates and roster administration */
 function setSpecialRecordDate(inputID, label) {
 
     const input =
@@ -11600,6 +11623,7 @@ document.addEventListener("click", event => {
 
 
 
+/* VAM SECTION 06 | Bulk personnel import and receipts */
 /* Bulk personnel actions: validate literal cell values; write individual records only. */
 const bulkHeaders=['Roblox Username','Roblox ID','New Username','Newly Obtained Award','Promotion','Demotion','Inactivity','Enlistment','Rank','Regiment Transfer','Reason','Record Date'];
 const bulkReportHeaders=['Roblox Username','Roblox ID','Action Category','Input','Reason','Rank','Record Date'];
@@ -11687,6 +11711,7 @@ const campaignBulkCategories=['Campaign Record'];
 const campaignBulkReportHeaders=bulkReportHeaders;
 let campaignBulkRows=[],campaignBulkFileRows=[],campaignBulkBusy=false,campaignBulkReceiptData=null;
 const campaignHeaders=['Roblox Username','Roblox ID','Campaign Name','Date'];
+/* VAM SECTION 07 | Bulk campaign import and receipts */
 async function campaignBulkDownloadTemplate(){if(!bulkAllowed()||campaignBulkBusy||bulkBusy)return;campaignBulkLock(true);try{const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Campaign');ws.addRow(campaignHeaders);ws.columns.forEach((c,i)=>c.width=[26,24,48,22][i]);ws.getRow(1).font={bold:true};ws.views=[{state:'frozen',ySplit:1}];for(let i=2;i<=501;i++)for(let j=1;j<=4;j++){const c=ws.getCell(i,j);c.numFmt='@';c.protection={locked:false};}await ws.protect('VaM-template',{selectLockedCells:true,selectUnlockedCells:true});await bulkSaveWorkbook(wb,'VaM_Campaign_Import.xlsx');}catch(e){campaignBulkMessage(e.message);}finally{campaignBulkLock(false);}}
 function campaignBulkPlan(r,people,units){const x={...r,result:'Rejected',details:'',record:''},fail=t=>({...x,details:t}),norm=v=>String(v||'').trim().toLowerCase();if(r.invalid)return fail(r.invalid);if(!/^[A-Za-z0-9_]{3,20}$/.test(r.username)||r.robloxId&&!/^[1-9]\d*$/.test(r.robloxId))return fail('Invalid username or Roblox ID');const date=bulkDate(r.date);if(!date||date==='Before September 2026')return fail('Invalid Date: use DD/MM/YYYY');if(!r.input)return fail('Campaign Name required');const matches=people.filter(p=>norm(p.username)===norm(r.username)),ids=r.robloxId?people.filter(p=>String(p.robloxId||'')===r.robloxId):[];if(matches.length!==1)return fail('Existing username missing or ambiguous');const existing=matches[0];if(r.robloxId&&(ids.length!==1||ids[0].id!==existing.id))return fail('Conflicting existing identity');x.record=existing.id;const p=JSON.parse(JSON.stringify(existing));ensureServiceCollections(p);if(p.campaignHistory.some(e=>!p.hiddenServiceHistoryIds?.includes(e._serviceHistoryId)&&norm(e.campaign||e.name)===norm(r.input)))return fail('Campaign participation already recorded');p.campaignHistory.push({campaign:r.input,date,reason:''});return {...x,result:'Ready',details:'Record '+r.input,person:p};}
 async function campaignBulkVerifyFile(){if(!bulkAllowed()||campaignBulkBusy||bulkBusy)return;const file=document.getElementById('campaignBulkFile').files[0];if(!file)return campaignBulkMessage('Select an Excel file first.');campaignBulkLock(true);campaignBulkRows=[];campaignBulkFileRows=[];campaignBulkReceiptData=null;document.getElementById('campaignBulkResults').replaceChildren();try{if(file.size>10*1024*1024)throw Error('File exceeds 10 MB.');const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());const ws=wb.getWorksheet('Campaign');if(!ws||campaignHeaders.some((h,i)=>ws.getCell(1,i+1).text!==h))throw Error('Use the Campaign template with unchanged headings.');const rows=[];ws.eachRow((row,i)=>{if(i===1)return;const cells=campaignHeaders.map((_,j)=>row.getCell(j+1));const v=cells.map(c=>c.value instanceof Date?`${String(c.value.getUTCDate()).padStart(2,'0')}/${String(c.value.getUTCMonth()+1).padStart(2,'0')}/${c.value.getUTCFullYear()}`:String(c.text||'').trim());const invalid=cells.some(c=>c.type===ExcelJS.ValueType.Formula)?'Formulas are not accepted':'';if(invalid||v.some(Boolean))rows.push({row:i,username:v[0],robloxId:v[1],category:'Campaign Record',input:v[2],date:v[3],reason:'',regiment:'',invalid});});if(!rows.length||rows.length>500)throw Error('Enter 1–500 campaign records.');const people=await bulkFetch('registry_personnel');campaignBulkFileRows=rows;campaignBulkRows=campaignBulkClassify(rows,people,[]);campaignBulkRender();campaignBulkMessage('Verification complete. Review before confirming.');}catch(e){campaignBulkMessage('Verification failed: '+e.message);}finally{campaignBulkLock(false);}}
@@ -11733,6 +11758,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
 </dialog>
 <button type="button" id="soundToggle" aria-pressed="true">Sound: on</button>
 <script>
+/* VAM SECTION 08 | Interface sounds */
 // Mechanical sounds ported from Campaign V0.2.2.
 (() => {
     let enabled = true, ctx, lastHover = -Infinity;
@@ -11783,6 +11809,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
 })();
 </script>
 <script>
+/* VAM SECTION 09 | Button styling and interface observers */
 (()=>{
  const excluded='.person-card,.performance-toggle,.quick-id-toggle,.oob-toggle,.tab-button,.username-suggestion';
  const negative=/^(?:(?:confirm|permanently)\s+)?(?:cancel|discard|abort|close|disable|deactivate|remove|delete|demote|demotion|archive|revoke|reject|clear|reset|dissolve|terminate|sign out|log out|logout|unassign|unlink|withdraw|flag)\b/i;
