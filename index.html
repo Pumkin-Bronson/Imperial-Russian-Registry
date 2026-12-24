@@ -2150,6 +2150,43 @@ body button.vam-negative:hover:not(:disabled){background:linear-gradient(#963b48
 /* VAM SECTION 02 | Supplemental interface styles */
 #flagWork{margin-top:20px;color:#efd39a}.flagtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flagtools button{margin:0!important}.flaggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}.flagitem{border:1px solid #a98743;padding:12px;background:#382419;overflow-wrap:anywhere}.flagitem svg{width:100%;height:150px}.flaglayout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;margin-top:15px}.flagcanvas{background:#20150e;padding:20px;display:grid;place-items:center;min-width:0}.flagcanvas svg{width:100%;max-width:650px;touch-action:none}.flagpanel{background:#382419;padding:12px;border:1px solid #a98743}.flagpanel label{margin:8px 0 0}.flagpanel input{margin:3px 0;padding:5px}.flagshapes{display:grid;grid-template-columns:1fr 1fr;gap:5px}.flagshapes button{font-size:12px!important;padding:5px!important;min-width:0!important}.oob-heading .flag-emblem{width:78px;height:78px;display:block;margin:auto;overflow:visible}.flagpick{position:fixed;inset:0;z-index:10001;background:#0009;display:grid;place-items:center;padding:20px}.flagpick>div{background:#382419;color:#efd39a;border:3px double #a98743;padding:24px;width:min(550px,100%);max-height:85vh;overflow:auto}@media(max-width:750px){.flaglayout{grid-template-columns:1fr}}
 </style>
+<style>
+/* VAM SECTION 10 | Campaign Desk presentation */
+#registryPage .nav-tabs{display:none!important}
+#vamDeskHome{max-width:1050px;margin:24px auto 65px;padding:0 18px;text-align:center}
+#registryPage.vam-home main{display:none}
+#registryPage:not(.vam-home) #vamDeskHome{display:none}
+#registryPage.vam-home #vamReturnDesk{display:none}
+#vamDeskHome h2{font-size:24px;font-weight:normal;margin:14px 0 20px}
+.vam-bureau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:12px;padding:18px;border:5px double #b3945d;background:repeating-linear-gradient(3deg,#ffffff04 0 1px,transparent 1px 8px),linear-gradient(115deg,#795032,#4e301e);box-shadow:0 12px 25px #0007;isolation:isolate}
+.vam-drawer-bank{display:grid;grid-template-rows:100px repeat(3,minmax(76px,auto));gap:10px;min-width:0}
+.vam-pigeonholes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:hidden}
+.vam-pigeonholes span{background:linear-gradient(135deg,#24170f,#49301d);border:3px solid #9b7047;box-shadow:inset 0 -9px #805535,inset 5px 0 9px #0007}
+.vam-drawer-slot{position:relative;overflow:hidden;isolation:isolate;background:#24170f;border:2px solid #392217;padding:3px;display:flex;min-width:0}
+#vamDeskHome button.vam-compartment{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;margin:0!important;padding:8px!important;font:bold 13px/1.35 Georgia,serif!important;border:3px double #b18b55;border-radius:2px;background:repeating-linear-gradient(2deg,#ffffff05 0 1px,transparent 1px 7px),linear-gradient(#9a6b45,#694128);box-shadow:inset 0 0 0 3px #50321f;transition:transform .35s,filter .2s;overflow:hidden}
+#vamDeskHome button.vam-compartment:disabled{opacity:1;filter:brightness(.68);cursor:not-allowed}
+.vam-plate{display:block;max-width:100%;padding:5px 8px;background:linear-gradient(110deg,#a47c40,#e0c58c,#ad8648);color:#352417;border:1px solid #79562c;overflow-wrap:anywhere;text-align:center}
+.vam-knob{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d79e,#8d652c);box-shadow:1px 2px 3px #20150d;flex:none}
+#vamDeskHome .vam-compartment.vam-opening{transform:translateY(12px)}
+#vamDeskHome .vam-cupboard{height:100%;min-height:100%;border:5px double #b18b55!important}
+#vamDeskHome .vam-cupboard.vam-opening{transform:scaleX(.55);transform-origin:left center}
+.vam-writing-edge{height:65px;background:linear-gradient(#3c5b40,#2a4531);border:12px solid #68432b;outline:1px solid #b3945d;box-shadow:inset 0 0 0 2px #b3945d}
+.vam-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;padding:35px;background:radial-gradient(ellipse,#49694b,#263e2d);border:10px solid #765034;box-shadow:inset 0 0 0 2px #b3945d}
+#vamDeskHome button.vam-book{min-height:150px!important;aspect-ratio:1.65;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;border:5px double #b3945d;border-left:13px solid #352017;background:linear-gradient(120deg,#583624,#805438,#4c2c20);box-shadow:3px 5px #d5c3a0,5px 9px #9c8968,7px 12px 12px #14271e99;font:bold 13px/1.35 Georgia,serif!important;transition:transform .35s}
+#vamDeskHome button.vam-book:nth-child(2){background:linear-gradient(120deg,#542c27,#784139,#47211e)}
+#vamDeskHome button.vam-book.vam-opening{transform:scale(1.04)}
+.vam-book strong{font-size:18px;font-weight:normal}.vam-book span{font-size:13px}
+#registryPage:not(.vam-home) main{max-width:1800px;width:calc(100% - 24px);margin:12px auto 60px;padding:clamp(12px,2vw,28px);background:#eee0c3;border:8px solid #69432b;box-shadow:0 0 0 2px #b3945d,0 0 0 10px #36563d;min-height:85dvh;color:#503725;--text:#503725;--muted:#796348;--red:#761c25;--gold:#a98743;--border:#b9a47c;--cream:#eee0c3;--light-cream:#fffaf0}
+#registryPage main .section-header{color:#503725}
+#registryPage main .section-header h2{font-size:24px}
+#registryPage main .personnel-rank-breakdown{color:#796348}
+#registryPage main :is(.admin-card,.quick-recorder,.unit-recorder,.unit-transfer-registry,.campaign-record-registry,.unit-membership-transfer-registry,.review-queue,.account-management,.update-board,.update-admin-editor,.audit-card,.review-card,.account-row,.quick-note-box,.quick-unit-assignment-box,.person-card,.username-suggestion,.unit-roster-section-header){--text:#e6c995;--muted:#c0a47b;--red:#e1bc78;--cream:#39251a;--light-cream:#422c20;--border:#80603b;color:#e6c995}
+#registryPage main.vam-arrive{animation:vam-arrive .65s ease-out both}@keyframes vam-arrive{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}
+body button.vam-action:not(.vam-compartment,.vam-book){font-size:13px!important}
+#registryPage .header-right{gap:8px}
+@media(max-width:650px){.vam-bureau{gap:5px;padding:7px}.vam-drawer-bank{grid-template-rows:60px repeat(3,minmax(85px,auto));gap:5px}.vam-plate{padding:3px;font-size:12px}.vam-books{gap:15px;padding:18px;grid-template-columns:1fr}.vam-writing-edge{height:35px}}
+@media(prefers-reduced-motion:reduce){#vamDeskHome *,#registryPage main.vam-arrive{animation:none!important;transition:none!important}}
+</style>
 </head>
 
 <body>
@@ -2184,11 +2221,10 @@ titles, decorations and service records.
 
 <div class="entry-icon"><svg viewBox="0 0 48 48" width="48" height="48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="14" r="9"/><path d="M5 43v-5a19 19 0 0 1 38 0v5Z"/></svg></div>
 
-<h2>Enter as Guest</h2>
+<h2>Guest Entry</h2>
 
 <p>
-Browse public personnel records,
-ranks, titles and decorations.
+Browse personnel records, Order of Battle and regiment details.
 </p>
 
 </button>
@@ -2198,7 +2234,7 @@ ranks, titles and decorations.
 
 <div class="entry-icon"><svg viewBox="0 0 48 48" width="48" height="48" fill="currentColor" aria-hidden="true"><path d="M10 22h28v22H10zM15 22V13a9 9 0 0 1 18 0v9h-5V13a4 4 0 0 0-8 0v9z"/><circle cx="24" cy="31" r="3" fill="#39251a"/></svg></div>
 
-<h2>Staff Login</h2>
+<h2>Staff Entry</h2>
 
 <p>
 Access registry administration
@@ -2300,6 +2336,7 @@ Imperial Personnel Registry
 </div>
 
 <div class="header-right">
+<button type="button" id="vamReturnDesk" onclick="vamDeskHome()">File &amp; Return</button>
 <button type="button" class="secondary-btn section-refresh-btn" onclick="refreshRegistrySection()">Refresh Page</button>
 
 <span id="roleBadge" class="role-badge">
@@ -2351,6 +2388,7 @@ Staff Desk
 
 
 </nav>
+<section id="vamDeskHome" aria-label="Registry navigation"><h2 id="vamDeskTitle">Imperial Campaign Desk</h2><div id="vamDeskStaff"><div class="vam-bureau"><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Personnel</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Regiment / Unit Roster</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span><span class="vam-knob" aria-hidden="true"></span></button></div></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment vam-cupboard" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Accounts</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="staff" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Desk</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="review" onclick="vamDeskSelect(this)"><span class="vam-plate">Review Queue</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Updates</span><span class="vam-knob" aria-hidden="true"></span></button></div></div></div><div class="vam-writing-edge" aria-hidden="true"></div></div><div id="vamDeskGuest" class="hidden"><div class="vam-books"><button type="button" class="vam-book" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span>IMPERIAL RUSSIAN ARMY</span><strong>Personnel Register</strong><span>PUBLIC RECORDS</span></button><button type="button" class="vam-book" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span>IMPERIAL RUSSIAN ARMY</span><strong>Regiment / Unit Register</strong><span>ORDER OF BATTLE</span></button></div><button type="button" data-vam-tab="updates" onclick="vamDeskSelect(this)" style="margin-top:18px">Official Updates</button></div><p id="vamDeskNotice" role="status">Select a compartment.</p></section>
 
 
 <main>
@@ -3565,7 +3603,30 @@ localStorage.getItem("vamSiteVersion")
    PAGE FUNCTIONS
    ========================================================= */
 
+
+let vamDeskToken=0, vamDeskBusy=false;
+function vamOriginalTab(name){return [...document.querySelectorAll('.nav-tabs .tab-button')].find(b=>b.getAttribute('onclick')===`openTab('${name}',this)`);}
+function vamDeskHome(){
+ vamDeskToken++;vamDeskBusy=false;
+ const page=document.getElementById('registryPage');page.classList.add('vam-home');
+ document.getElementById('vamDeskStaff').classList.toggle('hidden',userRole!=='staff');
+ document.getElementById('vamDeskGuest').classList.toggle('hidden',userRole!=='guest');
+ document.getElementById('vamDeskTitle').textContent=userRole==='guest'?'Public Military Registers':'Imperial Campaign Desk';
+ document.querySelectorAll('#vamDeskHome [data-vam-tab]').forEach(b=>{b.classList.remove('vam-opening');const old=vamOriginalTab(b.dataset.vamTab);b.disabled=!old||old.classList.contains('hidden');b.title=b.disabled?'Restricted access':'';});
+ document.getElementById('vamDeskNotice').textContent=userRole==='guest'?'Select a register to consult its records.':'Select an authorised compartment.';
+ window.scrollTo(0,0);
+}
+async function vamDeskSelect(b){
+ if(vamDeskBusy||b.disabled)return;const old=vamOriginalTab(b.dataset.vamTab);if(!old||old.classList.contains('hidden'))return;
+ const token=++vamDeskToken;vamDeskBusy=true;b.classList.add('vam-opening');document.getElementById('vamDeskNotice').textContent='Retrieving register…';
+ try{await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:350));if(token!==vamDeskToken||!document.getElementById('registryPage').classList.contains('active'))return;await openTab(b.dataset.vamTab,old);if(token===vamDeskToken&&document.getElementById('registryPage').classList.contains('vam-home'))document.getElementById('vamDeskNotice').textContent='Access unavailable.';}
+ catch(e){console.error(e);document.getElementById('vamDeskNotice').textContent='Unable to open register. Please try again.';}
+ finally{if(token===vamDeskToken){vamDeskBusy=false;b.classList.remove('vam-opening');}}
+}
+function vamDeskWork(){const page=document.getElementById('registryPage');if(!page.classList.contains('active'))return;page.classList.remove('vam-home');const main=page.querySelector('main');main.classList.remove('vam-arrive');void main.offsetWidth;main.classList.add('vam-arrive');window.scrollTo(0,0);}
+
 function showPage(pageID) {
+    vamDeskToken++; vamDeskBusy=false;
 
     document
     .querySelectorAll(".page")
@@ -3578,6 +3639,7 @@ function showPage(pageID) {
     document
     .getElementById(pageID)
     .classList.add("active");
+    if(pageID === "registryPage") vamDeskHome();
 
 }
 
@@ -4110,7 +4172,7 @@ async function refreshRegistrySection() {
     }
     sessionStorage.setItem("vam-explicit-refresh", JSON.stringify({
         role: userRole, id: currentStaffProfile?.id || null,
-        tab: document.querySelector(".tab-content.active")?.id || "personnelTab",
+        tab: document.getElementById("registryPage").classList.contains("vam-home") ? "home" : (document.querySelector(".tab-content.active")?.id || "personnelTab"),
         view: personnelViewMode, person: selectedPerson, at: Date.now()
     }));
     const url = new URL(window.location.href);
@@ -4119,6 +4181,9 @@ async function refreshRegistrySection() {
 }
 
 async function openTab(tabName,button) {
+    if(userRole !== "staff" && userRole !== "guest") return;
+    if(userRole === "guest" && !["personnel","ranks","updates"].includes(tabName)) return;
+    const vamRoleAtOpen=userRole, vamTokenAtOpen=vamDeskToken;
  if(tabName==="colours"){if(!flagAdmin())return; await flagLoad(); flagStorage();}
     if(tabName === "founderAccounts") {
         if(!founderAccountsAuthorized()) return;
@@ -4150,6 +4215,7 @@ async function openTab(tabName,button) {
         await loadReviewQueueFromSupabase({silent: false});
     }
 
+    if(userRole!==vamRoleAtOpen || vamTokenAtOpen!==vamDeskToken) return;
     document
     .querySelectorAll(".tab-content")
     .forEach(tab => {
@@ -4174,6 +4240,7 @@ async function openTab(tabName,button) {
 
 
     button.classList.add("active");
+    vamDeskWork();
 
 }
 
@@ -11770,25 +11837,26 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
         if (!enabled) return;
         try { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; ctx ||= new Audio({latencyHint:"interactive"}); if(ctx.state==='closed')ctx=new Audio({latencyHint:'interactive'}); if(ctx.state!=='running') ctx.resume().catch(()=>{}); } catch (_) {}
     }
-    function play(click){
+    function play(click, material="paper"){
         if (!enabled || !ctx || ctx.state !== 'running') return;
         try {
-            const t=ctx.currentTime, duration=click ? .045 : .032;
+            const t=ctx.currentTime, duration=material==="wood" ? (click?.12:.055) : (click?.16:.075);
             const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate), data=buffer.getChannelData(0);
             for(let i=0;i<data.length;i++){
                 const x=i/ctx.sampleRate;
-                data[i]=(Math.random()*2-1)*Math.exp(-x/(click ? .007 : .005));
+                data[i]=(Math.random()*2-1)*Math.exp(-x/(material==="wood"?.022:.045))*(material==="paper"?(0.55+0.45*Math.sin(x*210)**2):1);
             }
             const noise=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
-            noise.buffer=buffer;filter.type='bandpass';filter.frequency.value=2400;filter.Q.value=click ? .55 : .85;gain.gain.value=click ? .24 : .065;
+            noise.buffer=buffer;filter.type='bandpass';filter.frequency.value=material==="wood"?950:3200;filter.Q.value=.7;gain.gain.value=click?.19:.055;
             noise.connect(filter).connect(gain).connect(ctx.destination);noise.start(t);
-            if(click){
+            if(click && material==="wood"){
                 const body=ctx.createBufferSource(), low=ctx.createBiquadFilter(), weight=ctx.createGain();
-                body.buffer=buffer;low.type='lowpass';low.frequency.value=720;low.Q.value=.5;weight.gain.value=.65;
+                body.buffer=buffer;low.type='lowpass';low.frequency.value=720;low.Q.value=.5;weight.gain.value=.35;
                 body.connect(low).connect(weight).connect(ctx.destination);body.start(t);
             }
         } catch (_) {}
     }
+    const material = b => b.closest(".vam-compartment,.entry-card,#vamReturnDesk") ? "wood" : "paper";
     const control = target => target instanceof Element ? target.closest('button,input[type=file],.entry-card,[role=button]') : null;
     document.addEventListener('pointerdown',unlock,true);
     document.addEventListener('keydown',unlock,true);
@@ -11797,11 +11865,11 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx)unlock();});
     document.addEventListener('pointerover',e=>{
         const b=control(e.target);if(!b||b.disabled||e.pointerType==='touch'||(e.relatedTarget instanceof Node&&b.contains(e.relatedTarget)))return;
-        const now=performance.now();if(now-lastHover<25)return;lastHover=now;if(ctx&&ctx.state!=='running')unlock();play(false);
+        const now=performance.now();if(now-lastHover<25)return;lastHover=now;if(ctx&&ctx.state!=='running')unlock();play(false,material(b));
     });
     function pressSound(e){
         const b=control(e.target);if(!b||b.disabled||b===toggle||!e.isTrusted)return;
-        unlock();if(ctx?.state==='running')play(true);else if(ctx)ctx.resume().then(()=>play(true)).catch(()=>{});
+        unlock();if(ctx?.state==='running')play(true,material(b));else if(ctx)ctx.resume().then(()=>play(true,material(b))).catch(()=>{});
     }
     document.addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary)pressSound(e);},true);
     document.addEventListener('click',e=>{if(e.detail===0)pressSound(e);},true);
@@ -11811,7 +11879,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
 <script>
 /* VAM SECTION 09 | Button styling and interface observers */
 (()=>{
- const excluded='.person-card,.performance-toggle,.quick-id-toggle,.oob-toggle,.tab-button,.username-suggestion';
+ const excluded='.vam-compartment,.vam-book,.person-card,.performance-toggle,.quick-id-toggle,.oob-toggle,.tab-button,.username-suggestion';
  const negative=/^(?:(?:confirm|permanently)\s+)?(?:cancel|discard|abort|close|disable|deactivate|remove|delete|demote|demotion|archive|revoke|reject|clear|reset|dissolve|terminate|sign out|log out|logout|unassign|unlink|withdraw|flag)\b/i;
  function mark(){document.querySelectorAll('button').forEach(b=>{
   const label=b.textContent.trim(), description=[b.title,b.getAttribute('aria-label')||''].join(' ').trim();
