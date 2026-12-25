@@ -2233,6 +2233,12 @@ body button.vam-action:not(.vam-compartment,.vam-book){font-size:13px!important}
 #vamDeskHome #vamDeskGuest .vam-official-updates{display:block;position:static;margin:44px auto 0!important;min-height:42px;padding:10px 24px;}
 img,svg,canvas,#vamDeskGuest .vam-books{-webkit-touch-callout:none;-webkit-user-drag:none;}
 </style>
+<style>
+/* Protected registry artwork: CSS backgrounds rather than draggable images. */
+.protected-registry-art { display:block; background-repeat:no-repeat; background-position:center; background-size:contain; -webkit-user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.protected-monogram { width:128px; height:128px; background-image:url('./Monogram_Black.png'); }
+.service-certificate-seal.protected-registry-art { background-image:url('./stampzio.png'); }
+</style>
 </head>
 
 <body>
@@ -5319,7 +5325,7 @@ function renderPersonnel() {
    ========================================================= */
 
 function imperialEagleSVG() {
-    return `<img src="./Monogram_Black.png" alt="Imperial Russian Monogram" width="128" height="128">`;
+    return `<span class="protected-monogram protected-registry-art" role="img" aria-label="Imperial Russian Monogram"></span>`;
 }
 
 
@@ -7470,7 +7476,7 @@ function serviceHistorySortValue(dateText) {
             <div class="service-certificate-authentication">BY IMPERIAL AUTHORITY</div>
             <div class="service-certificate-imperial-title">Holy Emperor of all Russias, King of Poland, Grand Duke of The Duchy of Finland</div>
         </div>
-        <img class="service-certificate-seal" src="./stampzio.png" alt="Ministry of War seal" width="150" height="150">
+        <span class="service-certificate-seal protected-registry-art" role="img" aria-label="Ministry of War seal"></span>
     </footer>
     ${personnelEditorStamp(person)}
 
@@ -11983,9 +11989,10 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
 </script><script>
 /* Discourage casual image saving without disabling ordinary text or explicit exports. */
 (function(){
- const artwork='img,svg,canvas,image,#vamDeskGuest .vam-books';
+ const artwork='img,svg,canvas,image,.protected-registry-art,#vamDeskGuest .vam-books';
  function isArtwork(e){return e.target instanceof Element && !!e.target.closest(artwork);}
  for(const type of ['contextmenu','dragstart']) document.addEventListener(type,function(e){if(isArtwork(e))e.preventDefault();},true);
+ for(const type of ['dblclick','selectstart']) document.addEventListener(type,function(e){if(e.target instanceof Element && e.target.closest('.protected-registry-art'))e.preventDefault();},true);
 })();
 </script>
 </body>
