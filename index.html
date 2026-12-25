@@ -2205,7 +2205,7 @@ body button.vam-action:not(.vam-compartment,.vam-book){font-size:13px!important}
 </style>
 <style>
 /* Guest artwork: original PNG assets, scoped to guest desk only. */
-#vamDeskHome #vamDeskGuest .vam-books{display:block;position:relative;isolation:isolate;aspect-ratio:820/576;width:100%;min-height:0;padding:0;border:0;border-radius:1%;overflow:visible;background: url("assets/desk.png") center/100% 100% no-repeat;box-shadow:0 12px 22px #0006;perspective:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+#vamDeskHome #vamDeskGuest .vam-books{display:block;position:relative;isolation:isolate;aspect-ratio:16/9;width:100%;min-height:0;padding:0;border:0;border-radius:1%;overflow:visible;background: url("assets/desk.png") center/100% 100% no-repeat;box-shadow:0 12px 22px #0006;perspective:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 #vamDeskGuest .vam-guest-glow{position:absolute;inset:2%;border-radius:2%;z-index:4;background:radial-gradient(ellipse at 79% 21%,rgba(255,226,151,.32),rgba(255,193,99,.13) 22%,transparent 58%);mix-blend-mode:screen;pointer-events:none;}
 #vamDeskGuest .vam-lamp-assembly{position:absolute;left:69%;top:6%;width:20%;aspect-ratio:1;z-index:5;pointer-events:none;}
 .vam-lamp-stand,.vam-lamp-top,.vam-lamp-light{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;}
@@ -2219,6 +2219,19 @@ body button.vam-action:not(.vam-compartment,.vam-book){font-size:13px!important}
 #vamDeskHome #vamDeskGuest button.vam-book.vam-opening{transform:scale(1.035)!important;}
 #vamDeskHome #vamDeskGuest button.vam-book:focus-visible{outline:2px solid #ffe3a0;outline-offset:4px;}
 #vamDeskHome #vamDeskGuest button.vam-book:disabled{filter:brightness(.55);cursor:not-allowed;}
+</style>
+
+<style>
+/* Guest desk revision: 16:9 artwork and independent updates control. */
+#vamDeskGuest .vam-guest-map-art{position:absolute;left:10%;top:9%;width:25%;aspect-ratio:802/726;background:url("assets/Map.png") center/contain no-repeat;transform:rotate(-7deg);filter:drop-shadow(3px 5px 4px #0008);z-index:2;pointer-events:none;}
+#vamDeskHome #vamDeskGuest button.vam-book{left:32%;top:40%;width:21%;}
+#vamDeskHome #vamDeskGuest button.vam-book[data-vam-tab="ranks"]{left:58%;top:39%;width:21%;}
+#vamDeskGuest .vam-lamp-assembly{left:79%;top:10%;width:7%;}
+#vamDeskGuest .vam-guest-glow{inset:0;background:radial-gradient(ellipse 13% 23% at 82.5% 16.22%,rgba(255,226,151,.22),rgba(255,193,99,.08) 45%,transparent 100%);}
+#vamDeskGuest .vam-lamp-light{box-shadow:0 0 8px #ffce7955;}
+#vamDeskGuest .vam-lamp-top{filter:drop-shadow(0 0 3px #fff1a9);}
+#vamDeskHome #vamDeskGuest .vam-official-updates{display:block;position:static;margin:44px auto 0!important;min-height:42px;padding:10px 24px;}
+img,svg,canvas,#vamDeskGuest .vam-books{-webkit-touch-callout:none;-webkit-user-drag:none;}
 </style>
 </head>
 
@@ -2421,12 +2434,13 @@ Staff Desk
 
 
 </nav>
-<section id="vamDeskHome" aria-label="Registry navigation"><h2 id="vamDeskTitle">Imperial Campaign Desk</h2><div id="vamDeskStaff"><div class="vam-bureau"><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Personnel</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Regiment / Unit Roster</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span><span class="vam-knob" aria-hidden="true"></span></button></div></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment vam-cupboard" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Accounts</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="staff" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Desk</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="review" onclick="vamDeskSelect(this)"><span class="vam-plate">Review Queue</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Updates</span><span class="vam-knob" aria-hidden="true"></span></button></div></div></div><div class="vam-writing-edge" aria-hidden="true"></div></div><div id="vamDeskGuest" class="hidden"><div class="vam-books" aria-label="Public military registers on a writing desk">
+<section id="vamDeskHome" aria-label="Registry navigation"><h2 id="vamDeskTitle">Imperial Campaign Desk</h2><div id="vamDeskStaff"><div class="vam-bureau"><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Personnel</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Regiment / Unit Roster</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span><span class="vam-knob" aria-hidden="true"></span></button></div></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment vam-cupboard" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Accounts</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="staff" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Desk</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="review" onclick="vamDeskSelect(this)"><span class="vam-plate">Review Queue</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Updates</span><span class="vam-knob" aria-hidden="true"></span></button></div></div></div><div class="vam-writing-edge" aria-hidden="true"></div></div><div id="vamDeskGuest" class="hidden"><div class="vam-books" aria-label="Public records access on a writing desk">
+<div class="vam-guest-map-art" role="img" aria-label="Military campaign map"></div>
 <div class="vam-guest-glow" aria-hidden="true"></div>
 <div class="vam-lamp-assembly" aria-hidden="true"><div class="vam-lamp-stand"></div><div class="vam-lamp-light"></div><div class="vam-lamp-top"></div></div>
 <button type="button" class="vam-book" data-vam-tab="personnel" aria-label="The Imperial Military Service Registry" onclick="vamDeskSelect(this)"></button>
 <button type="button" class="vam-book" data-vam-tab="ranks" aria-label="The Imperial Military Establishment" onclick="vamDeskSelect(this)"></button>
-</div><button type="button" data-vam-tab="updates" onclick="vamDeskSelect(this)" style="margin-top:32px">Official Updates</button></div><p id="vamDeskNotice" role="status">Select a compartment.</p></section>
+</div><button type="button" data-vam-tab="updates" onclick="vamDeskSelect(this)" class="vam-official-updates">Official Updates</button></div><p id="vamDeskNotice" role="status">Select a compartment.</p></section>
 
 
 <main>
@@ -3650,7 +3664,7 @@ function vamDeskHome(){
  const page=document.getElementById('registryPage');page.classList.add('vam-home');page.querySelector('main').classList.remove('vam-arrive','vam-depart');
  document.getElementById('vamDeskStaff').classList.toggle('hidden',userRole!=='staff');
  document.getElementById('vamDeskGuest').classList.toggle('hidden',userRole!=='guest');
- document.getElementById('vamDeskTitle').textContent=userRole==='guest'?'Public Military Registers':'Imperial Campaign Desk';
+ document.getElementById('vamDeskTitle').textContent=userRole==='guest'?'Public Records Access':'Imperial Campaign Desk';
  document.querySelectorAll('#vamDeskHome [data-vam-tab]').forEach(b=>{b.classList.remove('vam-opening');const old=vamOriginalTab(b.dataset.vamTab);b.disabled=!old||old.classList.contains('hidden');b.title=b.disabled?'Restricted access':'';});
  document.getElementById('vamDeskNotice').textContent=userRole==='guest'?'Select a register to consult its records.':'Select an authorised compartment.';
  window.scrollTo(0,0);
@@ -11966,5 +11980,13 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
  }
  mark();schedule();new MutationObserver(()=>{mark();schedule();}).observe(document.body,{childList:true,subtree:true,characterData:true});window.addEventListener('resize',schedule);
 })();
-</script></body>
+</script><script>
+/* Discourage casual image saving without disabling ordinary text or explicit exports. */
+(function(){
+ const artwork='img,svg,canvas,image,#vamDeskGuest .vam-books';
+ function isArtwork(e){return e.target instanceof Element && !!e.target.closest(artwork);}
+ for(const type of ['contextmenu','dragstart']) document.addEventListener(type,function(e){if(isArtwork(e))e.preventDefault();},true);
+})();
+</script>
+</body>
 </html>
