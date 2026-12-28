@@ -5,7 +5,7 @@ VAM SOURCE MAP | V0.1.2 | Navigation only
 03 HTML: entry, login, registry tabs and dialogs (original markup retained).
 04 Flag storage, templates, SVG and editor.
 05 Core registry: authentication, permissions, sync, personnel, roster, staff desk, review, audit and updates.
-05A Roblox group configuration and regiment links (V0.3.2.1).
+05A Roblox group configuration and regiment links (V0.3.3).
 06 Bulk personnel import and receipts.
 07 Bulk campaign import and receipts.
 08 Interface sounds.
@@ -2606,10 +2606,14 @@ Commander of the Unit
     placeholder="Commander name or Roblox username">
 </label>
 
-<label>
-Roblox Group Link
+<div>
+<label>Roblox Group Link
 <input id="unitRosterRobloxLink" type="url" autocomplete="off" placeholder="https://www.roblox.com/communities/…">
 </label>
+<label style="margin-top:12px">Minimum Numerical Rank for Authorisation
+<input id="unitRosterRobloxThreshold" type="number" min="1" max="254" step="1" value="2">
+</label>
+</div>
 
 <label>
 Record Date
@@ -2730,6 +2734,15 @@ Enter
     <div id="unitInfoCommanderMessage" class="quick-feedback" aria-live="polite"></div>
   </div>
 
+  <div class="unit-info-date-section">
+    <strong>Roblox Group Configuration</strong>
+    <div class="unit-info-date-grid">
+      <div><label>Roblox Group Link<input id="unitInfoRobloxLink" type="url" disabled></label>
+      <label style="margin-top:12px">Minimum Numerical Rank for Authorisation<input id="unitInfoRobloxThreshold" type="number" min="1" max="254" step="1" value="2" disabled></label></div>
+      <button id="unitInfoRobloxSave" class="primary-btn unit-enter-btn" type="button" disabled onclick="submitUnitInfoRobloxEditor()">Save Group Configuration</button>
+    </div>
+    <div id="unitInfoRobloxMessage" class="quick-feedback" aria-live="polite"></div>
+  </div>
   <div id="unitTitleEditorMessage" class="quick-feedback" aria-live="polite"></div>
 </div>
 
@@ -3494,12 +3507,14 @@ document.addEventListener('keydown',e=>{if(!flagDoc||!flagAdmin()||!document.get
 <script>
 /* VAM SECTION 05 | Core registry, authentication and application logic */
 
-/* VAM SECTION 05A | ROBLOX GROUP CONFIGURATION — V0.3.2.1 */
+/* VAM SECTION 05A | ROBLOX GROUP CONFIGURATION — V0.3.3 */
 const ROBLOX_GROUP_CONFIG = Object.freeze({
     mainGroupUrl: "https://www.roblox.com/communities/10789997/Russkaya-Imperat-rsk-Armi#!/about",
     verificationEnabled: false,
-    mainOfficerThreshold: null,
-    regimentOfficerThreshold: null
+    mainOfficerThreshold: 8,
+    regimentOfficerThreshold: 2,
+    mainExcludedRanks: Object.freeze([15,255]),
+    regimentExcludedRanks: Object.freeze([255])
 });
 function parseRegimentRobloxLink(value) {
     const raw = String(value || "").trim();
@@ -3518,7 +3533,34 @@ function regimentRobloxLinkDisplay(unit) {
     try { link = parseRegimentRobloxLink(unit.robloxGroupLink).robloxGroupLink; } catch {}
     if (link) { const a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "View Link"; item.append(a); }
     else { const span = document.createElement("span"); span.textContent = "Roblox Group Link Unavailable"; item.append(span); }
+    const threshold = document.createElement("div"); threshold.textContent = "Minimum rank: " + regimentOfficerThreshold(unit); item.append(threshold);
     return item;
+}
+function parseRegimentOfficerThreshold(value) {
+    const raw = String(value ?? "").trim();
+    const n = Number(raw);
+    if (!/^\d+$/.test(raw) || !Number.isInteger(n) || n < 1 || n > 254) throw Error("Enter a whole numerical rank from 1 to 254.");
+    return n;
+}
+function regimentOfficerThreshold(unit) {
+    try { return parseRegimentOfficerThreshold(unit?.robloxOfficerThreshold); }
+    catch { return ROBLOX_GROUP_CONFIG.regimentOfficerThreshold; }
+}
+function resetUnitInfoRobloxEditor() {
+    const unit = unitRoster.find(u => String(u.id) === document.getElementById("unitTitleEditorSelect").value);
+    const link = document.getElementById("unitInfoRobloxLink"), rank = document.getElementById("unitInfoRobloxThreshold"), save = document.getElementById("unitInfoRobloxSave");
+    link.value = unit?.robloxGroupLink || ""; rank.value = regimentOfficerThreshold(unit);
+    link.disabled = rank.disabled = save.disabled = !unit || staffRole !== "admin" || userRole !== "staff";
+    document.getElementById("unitInfoRobloxMessage").textContent = "";
+}
+async function submitUnitInfoRobloxEditor() {
+    const id = document.getElementById("unitTitleEditorSelect").value;
+    const message = document.getElementById("unitInfoRobloxMessage");
+    try {
+        if (!await saveRegimentRobloxConfiguration(id, document.getElementById("unitInfoRobloxLink").value, document.getElementById("unitInfoRobloxThreshold").value)) return;
+        resetUnitInfoRobloxEditor();
+        message.className = "quick-feedback success"; message.textContent = "Roblox group configuration saved.";
+    } catch (error) { message.className = "quick-feedback warning"; message.textContent = error.message || String(error); }
 }
 let regimentLinkSaving = false;
 async function editRegimentRobloxLink(unitID) {
@@ -3527,9 +3569,17 @@ async function editRegimentRobloxLink(unitID) {
     closeAllUnitActionMenus();
     const raw = await deskPrompt("Roblox Group Link — " + unit.title + " (leave blank to remove)", unit.robloxGroupLink || "");
     if (raw === null || regimentLinkSaving || userRole !== "staff" || staffRole !== "admin") return;
+    const rank = await deskPrompt("Minimum Numerical Rank for Authorisation — " + unit.title, String(regimentOfficerThreshold(unit)));
+    if (rank === null) return;
+    try { if (await saveRegimentRobloxConfiguration(unitID, raw, rank)) { resetUnitInfoRobloxEditor(); await deskAlert("Roblox group configuration saved."); } }
+    catch (error) { await deskAlert("Could not save Roblox group configuration: " + (error.message || error)); }
+}
+async function saveRegimentRobloxConfiguration(unitID, raw, rank) {
+    if (userRole !== "staff" || staffRole !== "admin" || regimentLinkSaving || !unitID) return false;
+    const unit = unitRoster.find(u => String(u.id) === String(unitID)); if (!unit) return false;
     regimentLinkSaving = true;
     try {
-        const fields = parseRegimentRobloxLink(raw);
+        const fields = {...parseRegimentRobloxLink(raw), robloxOfficerThreshold: parseRegimentOfficerThreshold(rank)};
         if (!await getAuthenticatedRegistryUser()) throw Error("Administrator session unavailable.");
         await new Promise(resolve => setTimeout(resolve, 350));
         await registryCoreSyncPromise;
@@ -3541,10 +3591,10 @@ async function editRegimentRobloxLink(unitID) {
         const local = unitRoster.find(u => String(u.id) === String(unitID));
         if (local) Object.assign(local, fields);
         cacheRegistryCoreData();
-        addAudit((fields.robloxGroupId ? "Updated" : "Removed") + " Roblox group link for " + unit.title);
+        addAudit("Updated Roblox group configuration for " + unit.title + ": link " + (fields.robloxGroupId || "removed") + "; minimum rank " + regimentOfficerThreshold(row.data) + " → " + fields.robloxOfficerThreshold);
         renderEverything();
-        await deskAlert("Roblox group link saved.");
-    } catch (error) { await deskAlert("Could not save Roblox group link: " + (error.message || error)); }
+        return true;
+    }
     finally { regimentLinkSaving = false; }
 }
 
@@ -7865,9 +7915,9 @@ function createUnitRosterRecord() {
 
 
     let robloxFields;
-    try { robloxFields = parseRegimentRobloxLink(document.getElementById("unitRosterRobloxLink").value); }
+    try { robloxFields = {...parseRegimentRobloxLink(document.getElementById("unitRosterRobloxLink").value), robloxOfficerThreshold: parseRegimentOfficerThreshold(document.getElementById("unitRosterRobloxThreshold").value)}; }
     catch (error) { message.className = "quick-feedback warning"; message.textContent = error.message; return; }
-    if (robloxFields.robloxGroupId && staffRole !== "admin") { message.className = "quick-feedback warning"; message.textContent = "Administrator authority is required to establish a Roblox group link."; return; }
+    if ((robloxFields.robloxGroupId || robloxFields.robloxOfficerThreshold !== ROBLOX_GROUP_CONFIG.regimentOfficerThreshold) && staffRole !== "admin") { message.className = "quick-feedback warning"; message.textContent = "Administrator authority is required to establish a Roblox group link."; return; }
     unitRoster.push({
         ...robloxFields,
 
@@ -7926,6 +7976,7 @@ function createUnitRosterRecord() {
 
     document.getElementById("unitRosterType").value = UNIT_TYPES[0];
     document.getElementById("unitRosterRobloxLink").value = "";
+    document.getElementById("unitRosterRobloxThreshold").value = ROBLOX_GROUP_CONFIG.regimentOfficerThreshold;
 
     clearSpecialRecordDate("unitRosterDate");
 
@@ -8465,7 +8516,7 @@ function renderUnitRoster() {
                                 </button>
 
                                 ${staffRole === "admin" ? `<button type="button" onclick="openFormationDateEditor('unit','${escapeJS(unit.id)}')">Edit Creation Date</button>` : ""}
-                                ${staffRole === "admin" ? `<button type="button" onclick="editRegimentRobloxLink('${escapeJS(unit.id)}')">Edit Link</button>` : ""}
+                                ${staffRole === "admin" ? `<button type="button" onclick="editRegimentRobloxLink('${escapeJS(unit.id)}')">Edit Group Configuration</button>` : ""}
                                 <button type="button" onclick="toggleUnitTypeAction('${escapeJS(unit.id)}')">Unit Type</button>
                                 <div id="unitTypeAction-${escapeHTML(unit.id)}" class="hidden">
                                   <select id="unitTypeChoice-${escapeHTML(unit.id)}">${unitTypeOptions(unit.unitType)}</select>
@@ -11660,6 +11711,7 @@ function updateUnitTitleEditorSelection() {
     message.className = "quick-feedback";
     resetUnitInfoDateEditor();
     resetUnitInfoCommanderEditor();
+    resetUnitInfoRobloxEditor();
     const typeSelect = document.getElementById("unitInfoTypeSelect");
     if(typeSelect) typeSelect.value = unit && UNIT_TYPES.includes(unit.unitType) ? unit.unitType : UNIT_TYPES[0];
     const typeMessage = document.getElementById("unitInfoTypeMessage");
