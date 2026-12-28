@@ -5,6 +5,7 @@ VAM SOURCE MAP | V0.1.2 | Navigation only
 03 HTML: entry, login, registry tabs and dialogs (original markup retained).
 04 Flag storage, templates, SVG and editor.
 05 Core registry: authentication, permissions, sync, personnel, roster, staff desk, review, audit and updates.
+05A Roblox group configuration and regiment links (V0.3.2).
 06 Bulk personnel import and receipts.
 07 Bulk campaign import and receipts.
 08 Interface sounds.
@@ -20,6 +21,9 @@ Search VAM SECTION or existing section headings. Original source order is intent
 
 <style>
 /* VAM SECTION 01 | Base styles and original cascade */
+.unit-recorder-grid:has(#unitRosterRobloxLink){grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));}
+.oob-meta a {color:inherit;text-decoration:underline;overflow-wrap:anywhere;}
+
 
 /* =========================================================
    GENERAL
@@ -2603,6 +2607,11 @@ Commander of the Unit
 </label>
 
 <label>
+Roblox Group Link
+<input id="unitRosterRobloxLink" type="url" autocomplete="off" placeholder="https://www.roblox.com/communities/…">
+</label>
+
+<label>
 Record Date
 <input
     id="unitRosterDate"
@@ -3484,6 +3493,61 @@ document.addEventListener('keydown',e=>{if(!flagDoc||!flagAdmin()||!document.get
 </script>
 <script>
 /* VAM SECTION 05 | Core registry, authentication and application logic */
+
+/* VAM SECTION 05A | ROBLOX GROUP CONFIGURATION — V0.3.2 */
+const ROBLOX_GROUP_CONFIG = Object.freeze({
+    mainGroupUrl: "https://www.roblox.com/communities/10789997/Russkaya-Imperat-rsk-Armi#!/about",
+    verificationEnabled: false,
+    mainOfficerThreshold: null,
+    regimentOfficerThreshold: null
+});
+function parseRegimentRobloxLink(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return {robloxGroupLink: "", robloxGroupId: ""};
+    let url;
+    try { url = new URL(raw); } catch { throw Error("Enter a valid Roblox group link."); }
+    const match = url.pathname.match(/^\/(?:communities|groups)\/([1-9][0-9]*)(?:\/[^/]+)?\/?$/i);
+    if (url.protocol !== "https:" || !["www.roblox.com", "roblox.com"].includes(url.hostname) || url.port || url.username || url.password || !match) throw Error("Enter an HTTPS Roblox communities or groups link.");
+    return {robloxGroupLink: "https://www.roblox.com/communities/" + match[1] + "/", robloxGroupId: match[1]};
+}
+const MAIN_ROBLOX_GROUP_ID = parseRegimentRobloxLink(ROBLOX_GROUP_CONFIG.mainGroupUrl).robloxGroupId;
+function regimentRobloxLinkDisplay(unit) {
+    const item = document.createElement("div");
+    const caption = document.createElement("small"); caption.textContent = "Roblox Group Link"; item.append(caption);
+    let link = "";
+    try { link = parseRegimentRobloxLink(unit.robloxGroupLink).robloxGroupLink; } catch {}
+    if (link) { const a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "View Link"; item.append(a); }
+    else { const span = document.createElement("span"); span.textContent = "Roblox Group Link Unavailable"; item.append(span); }
+    return item;
+}
+let regimentLinkSaving = false;
+async function editRegimentRobloxLink(unitID) {
+    if (userRole !== "staff" || staffRole !== "admin" || regimentLinkSaving) return;
+    const unit = unitRoster.find(u => String(u.id) === String(unitID)); if (!unit) return;
+    closeAllUnitActionMenus();
+    const raw = await deskPrompt("Roblox Group Link — " + unit.title + " (leave blank to remove)", unit.robloxGroupLink || "");
+    if (raw === null || regimentLinkSaving || userRole !== "staff" || staffRole !== "admin") return;
+    regimentLinkSaving = true;
+    try {
+        const fields = parseRegimentRobloxLink(raw);
+        if (!await getAuthenticatedRegistryUser()) throw Error("Administrator session unavailable.");
+        await new Promise(resolve => setTimeout(resolve, 350));
+        await registryCoreSyncPromise;
+        const {data: row, error: readError} = await supabaseClient.from("registry_units").select("id,data,updated_at").eq("id",unitID).single();
+        if (readError) throw readError;
+        const updated = {...row.data, ...fields};
+        const {data: saved, error} = await supabaseClient.from("registry_units").update({data:updated,updated_at:new Date().toISOString()}).eq("id",unitID).eq("updated_at",row.updated_at).select("id").single();
+        if (error || !saved) throw error || Error("Record changed; refresh and retry.");
+        const local = unitRoster.find(u => String(u.id) === String(unitID));
+        if (local) Object.assign(local, fields);
+        cacheRegistryCoreData();
+        addAudit((fields.robloxGroupId ? "Updated" : "Removed") + " Roblox group link for " + unit.title);
+        renderEverything();
+        await deskAlert("Roblox group link saved.");
+    } catch (error) { await deskAlert("Could not save Roblox group link: " + (error.message || error)); }
+    finally { regimentLinkSaving = false; }
+}
+
 
 let deskDialogQueue=Promise.resolve();
 function deskDialog(kind,message,initial=''){
@@ -7800,7 +7864,12 @@ function createUnitRosterRecord() {
     }
 
 
+    let robloxFields;
+    try { robloxFields = parseRegimentRobloxLink(document.getElementById("unitRosterRobloxLink").value); }
+    catch (error) { message.className = "quick-feedback warning"; message.textContent = error.message; return; }
+    if (robloxFields.robloxGroupId && staffRole !== "admin") { message.className = "quick-feedback warning"; message.textContent = "Administrator authority is required to establish a Roblox group link."; return; }
     unitRoster.push({
+        ...robloxFields,
 
         id:
         "UNIT-"
@@ -7856,6 +7925,7 @@ function createUnitRosterRecord() {
     .value = "";
 
     document.getElementById("unitRosterType").value = UNIT_TYPES[0];
+    document.getElementById("unitRosterRobloxLink").value = "";
 
     clearSpecialRecordDate("unitRosterDate");
 
@@ -8395,6 +8465,7 @@ function renderUnitRoster() {
                                 </button>
 
                                 ${staffRole === "admin" ? `<button type="button" onclick="openFormationDateEditor('unit','${escapeJS(unit.id)}')">Edit Creation Date</button>` : ""}
+                                ${staffRole === "admin" ? `<button type="button" onclick="editRegimentRobloxLink('${escapeJS(unit.id)}')">Edit Link</button>` : ""}
                                 <button type="button" onclick="toggleUnitTypeAction('${escapeJS(unit.id)}')">Unit Type</button>
                                 <div id="unitTypeAction-${escapeHTML(unit.id)}" class="hidden">
                                   <select id="unitTypeChoice-${escapeHTML(unit.id)}">${unitTypeOptions(unit.unitType)}</select>
@@ -8526,7 +8597,7 @@ function renderOrderOfBattle(){
  const archive=u=>u.status==='Archived'||norm(u.unitType)==='archive'||norm(u.title)==='archive';
  const priority=(t,a)=>a?3:/general staff/i.test(t)?0:/guard/i.test(t)?1:2;
  const symbol=(type,corps,arch)=>{const t=norm(type), cavalry=!arch&&/cavalry|lancer/.test(t), staff=!arch&&/general staff/.test(t), combined=!arch&&t==='combine';return `<svg class="oob-symbol" viewBox="0 0 84 60" role="img" aria-label="${escapeHTML(arch?'Archive infantry':type||'Infantry')} ${corps?'Korps':'regiment'}"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="19" width="66" height="34"/>${corps?'<path d="M24 4l10 10m0-10L24 14M37 4l10 10m0-10L37 14M50 4l10 10m0-10L50 14"/>':'<path d="M32 5v10m10-10v10m10-10v10"/>'}${staff?'<path d="M42 19v34M9 36h66"/>':cavalry?'<path d="M9 53L75 19"/>':combined?'<path d="M9 19L75 53M9 53L75 19M42 19v34"/>':'<path d="M9 19L75 53M9 53L75 19"/>'}</g></svg>`};
- const make=(row,record,corps)=>{const card=document.createElement('article');card.className='oob-card';const cells=[...row.cells];const head=document.createElement('div');head.className='oob-heading';head.innerHTML=symbol(corps?record.unit_type:record.unitType,corps,!corps&&archive(record));const title=document.createElement('div');title.className='oob-title';const name=document.createElement('strong');name.textContent=record.title;title.append(name);const detail=document.createElement('div');detail.className='oob-detail';detail.hidden=true;const toggle=document.createElement('button');toggle.type='button';toggle.className='oob-toggle';toggle.textContent='›';toggle.setAttribute('aria-label','Show details for '+record.title);toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{detail.hidden=!detail.hidden;toggle.textContent=detail.hidden?'›':'⌄';toggle.setAttribute('aria-expanded',String(!detail.hidden));toggle.setAttribute('aria-label',(detail.hidden?'Show':'Hide')+' details for '+record.title);};title.append(toggle);head.append(title);card.append(head,detail);flagRoster(head,detail,record,corps);const meta=document.createElement('div');meta.className='oob-meta';const labels=corps?['Commander','Record Date','Regiments','Members','Unit Type','Status']:['Commander','Record Date','Members','Unit Type','Status'];labels.forEach((label,i)=>{const cell=cells[i+1];if(!cell)return;const item=document.createElement('div');const caption=document.createElement('small');caption.textContent=label;item.append(caption);while(cell.firstChild)item.append(cell.firstChild);meta.append(item);});detail.append(meta);if(corps){const add=cells[0].querySelector('button[title="Add regiment"]');if(add)detail.append(add);}if(cells.length>labels.length+1){const actions=document.createElement('div');actions.className='oob-actions';const cell=cells.at(-1);while(cell.firstChild)actions.append(cell.firstChild);detail.append(actions);}return card;};
+ const make=(row,record,corps)=>{const card=document.createElement('article');card.className='oob-card';const cells=[...row.cells];const head=document.createElement('div');head.className='oob-heading';head.innerHTML=symbol(corps?record.unit_type:record.unitType,corps,!corps&&archive(record));const title=document.createElement('div');title.className='oob-title';const name=document.createElement('strong');name.textContent=record.title;title.append(name);const detail=document.createElement('div');detail.className='oob-detail';detail.hidden=true;const toggle=document.createElement('button');toggle.type='button';toggle.className='oob-toggle';toggle.textContent='›';toggle.setAttribute('aria-label','Show details for '+record.title);toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{detail.hidden=!detail.hidden;toggle.textContent=detail.hidden?'›':'⌄';toggle.setAttribute('aria-expanded',String(!detail.hidden));toggle.setAttribute('aria-label',(detail.hidden?'Show':'Hide')+' details for '+record.title);};title.append(toggle);head.append(title);card.append(head,detail);flagRoster(head,detail,record,corps);const meta=document.createElement('div');meta.className='oob-meta';const labels=corps?['Commander','Record Date','Regiments','Members','Unit Type','Status']:['Commander','Record Date','Members','Unit Type','Status'];labels.forEach((label,i)=>{const cell=cells[i+1];if(!cell)return;const item=document.createElement('div');const caption=document.createElement('small');caption.textContent=label;item.append(caption);while(cell.firstChild)item.append(cell.firstChild);meta.append(item);if(!corps&&label==='Unit Type')meta.append(regimentRobloxLinkDisplay(record));});detail.append(meta);if(corps){const add=cells[0].querySelector('button[title="Add regiment"]');if(add)detail.append(add);}if(cells.length>labels.length+1){const actions=document.createElement('div');actions.className='oob-actions';const cell=cells.at(-1);while(cell.firstChild)actions.append(cell.firstChild);detail.append(actions);}return card;};
  const unitCards=new Map();for(const row of ur){const u=unitRoster.find(u=>norm(u.title)===norm(row.cells[0]?.textContent));if(u)unitCards.set(String(u.id),make(row,u,false));}
  const groups=[[],[],[],[]], attached=new Set();let current=null;
  for(const row of kr){if(row.classList.contains('korps-child')){if(current&&row.querySelector('select')){const add=document.createElement('div');add.className='oob-add';while(row.cells[0].firstChild)add.append(row.cells[0].firstChild);current.card.querySelector(".oob-detail").append(add);current.card.querySelector(".oob-toggle").click();}continue;}
