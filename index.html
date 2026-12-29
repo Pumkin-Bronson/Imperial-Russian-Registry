@@ -5,7 +5,7 @@ VAM SOURCE MAP | V0.1.2 | Navigation only
 03 HTML: entry, login, registry tabs and dialogs (original markup retained).
 04 Flag storage, templates, SVG and editor.
 05 Core registry: authentication, permissions, sync, personnel, roster, staff desk, review, audit and updates.
-05A Roblox group configuration and regiment links (V0.3.3).
+05A Roblox group configuration and regiment links (V0.3.4).
 06 Bulk personnel import and receipts.
 07 Bulk campaign import and receipts.
 08 Interface sounds.
@@ -22,7 +22,7 @@ Search VAM SECTION or existing section headings. Original source order is intent
 <style>
 /* VAM SECTION 01 | Base styles and original cascade */
 .unit-recorder-grid:has(#unitRosterRobloxLink){grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));}
-.oob-meta a {color:inherit;text-decoration:underline;overflow-wrap:anywhere;}
+.oob-meta a {color:#0000ee;text-decoration:underline;overflow-wrap:anywhere;}
 
 
 /* =========================================================
@@ -3507,7 +3507,7 @@ document.addEventListener('keydown',e=>{if(!flagDoc||!flagAdmin()||!document.get
 <script>
 /* VAM SECTION 05 | Core registry, authentication and application logic */
 
-/* VAM SECTION 05A | ROBLOX GROUP CONFIGURATION — V0.3.3 */
+/* VAM SECTION 05A | ROBLOX GROUP CONFIGURATION — V0.3.4 */
 const ROBLOX_GROUP_CONFIG = Object.freeze({
     mainGroupUrl: "https://www.roblox.com/communities/10789997/Russkaya-Imperat-rsk-Armi#!/about",
     verificationEnabled: false,
@@ -7487,11 +7487,7 @@ function serviceHistorySortValue(dateText) {
                         <small>Permission Holder in Roblox Group</small>
                         <div class="roblox-permission-controls">
                             <strong aria-label="${isRobloxGroupPermissionHolder(person) ? "Authorised" : "Not Authorised"}">${isRobloxGroupPermissionHolder(person) ? "✓ Authorised" : "✕ Not Authorised"}</strong>
-                            ${isAbovePraporschik(person.rank) && userRole === "staff" ? `
-                            <button class="secondary-btn service-save-id" type="button"
-                                onclick="toggleRobloxGroupPermission('${escapeJS(person.id)}')">
-                                ${isRobloxGroupPermissionHolder(person) ? "Disable Permission" : "Enable Permission"}
-                            </button>` : ""}
+                            <small>Managed by automatic Roblox verification.</small>
                         </div>
                     </div>
                 </div>
@@ -8680,19 +8676,7 @@ function isAbovePraporschik(rank) {
 }
 
 function isRobloxGroupPermissionHolder(person) {
-    return !!person && isAbovePraporschik(person.rank) && person.robloxGroupPermission === true;
-}
-
-function toggleRobloxGroupPermission(personID) {
-    if(userRole !== "staff") return;
-    const person = personnel.find(item => String(item.id) === String(personID));
-    if(!person || !isAbovePraporschik(person.rank)) return;
-    person.robloxGroupPermission = !isRobloxGroupPermissionHolder(person);
-    addAudit((person.robloxGroupPermission ? "Enabled" : "Disabled") +
-        " Roblox Group Permission for " + person.username);
-    saveData();
-    openPassport(personID);
-    updatePersonnelSearchControls();
+    return !!person && person.robloxGroupPermission === true;
 }
 
 const QUICK_RANKS = [
