@@ -7487,7 +7487,7 @@ function serviceHistorySortValue(dateText) {
                         <small>Permission Holder in Roblox Group</small>
                         <div class="roblox-permission-controls">
                             <strong aria-label="${isRobloxGroupPermissionHolder(person) ? "Authorised" : "Not Authorised"}">${isRobloxGroupPermissionHolder(person) ? "✓ Authorised" : "✕ Not Authorised"}</strong>
-                            <small>Managed by automatic Roblox verification.</small>
+                            <small>${escapeHTML(robloxCommissionDescription(person))}</small>
                         </div>
                     </div>
                 </div>
@@ -8673,6 +8673,26 @@ function isAbovePraporschik(rank) {
     const current = getRankHierarchyIndex(rank);
     const threshold = QUICK_RANKS.indexOf("Praporschik");
     return current >= 0 && threshold >= 0 && current <= threshold;
+}
+
+function robloxCommissionDescription(person) {
+    const v = person?.robloxCommissionVerification;
+    if (!v) return "Awaiting Initial Verification.";
+    if (String(v.robloxId ?? "") !== String(person.robloxId ?? "") || String(v.unit ?? "") !== String(person.unit ?? "")) return "Awaiting Updated Verification.";
+    const matches = unitRoster.filter(u => u.title === person.unit);
+    if (v.regimentId != null) {
+        const u = matches.length === 1 ? matches[0] : null;
+        if (!u || u.id !== v.regimentId || String(u.robloxVerificationRevision ?? "") !== String(v.revision ?? "") || String(u.robloxGroupId ?? "") !== String(v.groupId ?? "") || String(u.robloxOfficerThreshold ?? 2) !== String(v.threshold ?? 2)) return "Awaiting Updated Verification.";
+    } else if (matches.length === 1 && matches[0].robloxGroupId && person.robloxId) return "Awaiting Updated Verification.";
+    return ({
+        "Authorised": "Main and Regimental Commissions Confirmed.",
+        "Not Authorised": "Main and Regimental Commissions Unconfirmed.",
+        "Regimental Commission Unconfirmed": "Regimental Commission Unconfirmed.",
+        "Main Group Commission Unconfirmed": "Main Group Commission Unconfirmed.",
+        "Manual Review Required": "Manual Review Required.",
+        "Verification Incomplete": "Verification Incomplete.",
+        "Verification Pending": "Verification Pending."
+    })[v.status] || "Awaiting Initial Verification.";
 }
 
 function isRobloxGroupPermissionHolder(person) {
