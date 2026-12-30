@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Imperial Russian Personnel Registry V0.4.0 Administrative Foundation -->
+<!-- Imperial Russian Personnel Registry V0.4.0.1 Administrative Foundation -->
 <!-- VAM SECTION INDEX
 VAM SOURCE MAP | V0.1.2 | Navigation only
 01–02 CSS: base and supplemental styles (original cascade retained).
@@ -2212,7 +2212,27 @@ body button.vam-negative:hover:not(:disabled){background:linear-gradient(#963b48
 #registryPage main.vam-arrive{animation:vam-arrive .65s ease-out both}@keyframes vam-arrive{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}
 #registryPage main.vam-depart{animation:vam-arrive .65s ease-in reverse both;pointer-events:none}
 body button.vam-action:not(.vam-compartment,.vam-book){font-size:13px!important}
-#registryPage .header-right{gap:8px}
+#registryPage .header-right { gap: 8px; align-items: center; }
+#registryPage .header-right > .secondary-btn { margin: 0; }
+#registryPage .header-right .role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: 7px;
+    box-sizing: border-box;
+    min-height: 38px;
+    max-width: 100%;
+    padding: 4px 12px;
+    line-height: 1.25;
+    text-align: center;
+}
+#roleBadgeLabel { min-width: 0; overflow-wrap: anywhere; }
+#registryPage .header-right .role-badge-edit {
+    min-height: 25px;
+    padding: 2px 7px;
+    font: bold 11px/1.2 Arial,sans-serif;
+}
 @media(max-width:650px){.vam-bureau{gap:5px;padding:7px}.vam-drawer-bank{grid-template-rows:60px repeat(3,minmax(85px,auto));gap:5px}.vam-plate{padding:3px;font-size:12px}.vam-books{gap:15px;padding:18px;grid-template-columns:1fr}.vam-writing-edge{height:35px}}
 @media(prefers-reduced-motion:reduce){#vamDeskHome *,#registryPage main.vam-arrive,#registryPage main.vam-depart{animation:none!important;transition:none!important}}
 
@@ -2420,7 +2440,9 @@ Imperial Personnel Registry
 <button type="button" class="secondary-btn section-refresh-btn" onclick="refreshRegistrySection()">Refresh Page</button>
 
 <span id="roleBadge" class="role-badge">
-Guest
+    <span id="roleBadgeLabel" aria-live="polite">Guest</span>
+    <button id="registryEditOwnUsername" class="role-badge-edit hidden" type="button" aria-label="Change your registry username"
+        onclick="openAccountEdit('username', currentStaffProfile)">Edit</button>
 </span>
 
 <button class="secondary-btn" onclick="exitRegistry()">
@@ -2437,7 +2459,7 @@ Exit
 <!-- NAVIGATION -->
 
 <nav class="nav-tabs">
-<button class="tab-button staff-only hidden" onclick="openTab('colours',this)">Flag Storage</button>
+<button class="tab-button supreme-only hidden" onclick="openTab('colours',this)">Flag Storage</button>
 
 <button
 class="tab-button active"
@@ -2471,7 +2493,7 @@ Staff Desk
 
 
 </nav>
-<section id="vamDeskHome" aria-label="Registry navigation"><h2 id="vamDeskTitle">Imperial Campaign Desk</h2><div id="vamAdminDesk" class="hidden"><iframe id="vamAdminFrame" title="Administrative writing desk"></iframe><button id="vamAdminFallback" type="button" onclick="vamAdminClassic()">Registry navigation</button></div><div id="vamDeskStaff"><div class="vam-bureau"><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Personnel</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Regiment / Unit Roster</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span><span class="vam-knob" aria-hidden="true"></span></button></div></div><div id="vamJurisdictionCompartment" class="vam-drawer-slot hidden"><button type="button" class="vam-compartment" data-vam-tab="jurisdiction" onclick="vamDeskSelect(this)"><span class="vam-plate">Roster &amp; Template Drawer</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment vam-cupboard" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Account Administration Registry</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="staff" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Desk</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="review" onclick="vamDeskSelect(this)"><span class="vam-plate">Review Queue</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Updates</span><span class="vam-knob" aria-hidden="true"></span></button></div></div></div><div class="vam-writing-edge" aria-hidden="true"></div></div><div id="vamDeskGuest" class="hidden"><iframe id="vamGuestFrame" title="Public records 3D desk" data-src="guest-engine.html?v=0.2.2" style="width:100%;height:100%;min-height:0;border:0;display:block" ></iframe></div><p id="vamDeskNotice" role="status">Select a compartment.</p></section>
+<section id="vamDeskHome" aria-label="Registry navigation"><h2 id="vamDeskTitle">Imperial Campaign Desk</h2><div id="vamAdminDesk" class="hidden"><iframe id="vamAdminFrame" title="Administrative writing desk"></iframe><button id="vamAdminFallback" type="button" onclick="vamAdminClassic()">Registry navigation</button></div><div id="vamDeskStaff"><div class="vam-bureau"><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Personnel</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Regiment / Unit Roster</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot supreme-only hidden"><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span><span class="vam-knob" aria-hidden="true"></span></button></div></div><div id="vamJurisdictionCompartment" class="vam-drawer-slot hidden"><button type="button" class="vam-compartment" data-vam-tab="jurisdiction" onclick="vamDeskSelect(this)"><span class="vam-plate">Roster &amp; Template Drawer</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment vam-cupboard" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Account Administration Registry</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="staff" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Desk</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="review" onclick="vamDeskSelect(this)"><span class="vam-plate">Review Queue</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Updates</span><span class="vam-knob" aria-hidden="true"></span></button></div></div></div><div class="vam-writing-edge" aria-hidden="true"></div></div><div id="vamDeskGuest" class="hidden"><iframe id="vamGuestFrame" title="Public records 3D desk" data-src="guest-engine.html?v=0.2.2" style="width:100%;height:100%;min-height:0;border:0;display:block" ></iframe></div><p id="vamDeskNotice" role="status">Select a compartment.</p></section>
 
 
 <main>
@@ -2776,7 +2798,7 @@ Enter
      UPDATES TAB — PUBLIC / ADMIN EDITABLE
      ===================================================== -->
 
-<section id="coloursTab" class="tab-content"><h2>Regimental Colours &amp; Standards</h2><div id="flagHome" class="flagtools"><button onclick="flagStorage()">Flag Storage</button><button onclick="flagTemplates()">Flag Customisation</button></div><div id="flagWork"></div></section>
+<section id="coloursTab" class="tab-content supreme-only hidden"><h2>Regimental Colours &amp; Standards</h2><div id="flagHome" class="flagtools"><button onclick="flagStorage()">Flag Storage</button><button onclick="flagTemplates()">Flag Customisation</button></div><div id="flagWork"></div></section>
 <section id="updatesTab" class="tab-content">
 
 <div class="section-header">
@@ -3260,7 +3282,7 @@ The selected date and note will be stored with the rank, medal or title record.
 </dialog>
 </main>
 
-<div id="siteVersionBadge" class="site-version" title="Administrative Foundation build 0.4.0">Version 0.4.0</div>
+<div id="siteVersionBadge" class="site-version" title="Administrative Foundation build 0.4.0.1">Version 0.4.0.1</div>
 
 </section>
 
@@ -3509,7 +3531,10 @@ aria-hidden="true">
 /* VAM SECTION 04 | Flag storage, templates, SVG and editor */
 let flagRecords=[],flagLinks=[],flagError='',flagDoc=null,flagSelected=-1,flagUndo=[],flagRedo=[],flagClip=null;
 let flagMulti=[];
-const flagAdmin=()=>userRole==='staff'&&staffRole==='admin';
+let formationFlags = new Map();
+let formationFlagRequest = 0;
+let flagStorageRequest = 0;
+const flagAdmin = () => canImplementPersonnel();
 const flagClone=x=>JSON.parse(JSON.stringify(x));
 const flagShapes={'Sample IV Laurel':'<path d="M-49 -2H49V2H-49Z"/><path d="M-36 0Q-45 -8 -45 -45Q-34 -36 -36 0M-36 0Q-45 8 -45 45Q-34 36 -36 0Z"/><path d="M-28 0Q-37 -8 -37 -45Q-26 -36 -28 0M-28 0Q-37 8 -37 45Q-26 36 -28 0Z"/><path d="M-20 0Q-29 -8 -29 -45Q-18 -36 -20 0M-20 0Q-29 8 -29 45Q-18 36 -20 0Z"/><path d="M-12 0Q-21 -8 -21 -45Q-10 -36 -12 0M-12 0Q-21 8 -21 45Q-10 36 -12 0Z"/><path d="M-4 0Q-13 -8 -13 -45Q-2 -36 -4 0M-4 0Q-13 8 -13 45Q-2 36 -4 0Z"/><path d="M4 0Q-5 -8 -5 -45Q6 -36 4 0M4 0Q-5 8 -5 45Q6 36 4 0Z"/><path d="M12 0Q3 -8 3 -45Q14 -36 12 0M12 0Q3 8 3 45Q14 36 12 0Z"/><path d="M20 0Q11 -8 11 -45Q22 -36 20 0M20 0Q11 8 11 45Q22 36 20 0Z"/><path d="M28 0Q19 -8 19 -45Q30 -36 28 0M28 0Q19 8 19 45Q30 36 28 0Z"/><path d="M36 0Q27 -8 27 -45Q38 -36 36 0M36 0Q27 8 27 45Q38 36 36 0Z"/><path d="M44 0Q35 -8 35 -45Q46 -36 44 0M44 0Q35 8 35 45Q46 36 44 0Z"/>',Circle:'<circle cx="0" cy="0" r="48"/>',Ellipse:'<ellipse rx="48" ry="32"/>',Rectangle:'<rect x="-50" y="-50" width="100" height="100"/>',Triangle:'<path d="M0 -50L50 50H-50Z"/>',Diamond:'<path d="M0 -50L50 0L0 50L-50 0Z"/>',Line:'<path d="M-50 0H50" fill="none"/>',Frame:'<rect x="-48" y="-48" width="96" height="96" fill="none"/>',Cross:'<path d="M-15 -50H15V-15H50V15H15V50H-15V15H-50V-15H-15Z"/>',Saltire:'<path d="M-50 -50H-30L0 -20L30 -50H50V-30L20 0L50 30V50H30L0 20L-30 50H-50V30L-20 0L-50 -30Z"/>',Star:'<path d="M0 -50L12 -15L48 -15L19 7L30 45L0 23L-30 45L-19 7L-48 -15L-12 -15Z"/>',Shield:'<path d="M-40 -45H40V10Q35 35 0 50Q-35 35 -40 10Z"/>',Crown:'<path d="M-45 25L-50 -30L-20 -5L0 -45L20 -5L50 -30L45 25Z"/>',Eagle:'<g><path d="M-8 8 C-20 3 -32 -5 -40 -23 Q-48 -35 -47 -43 Q-38 -38 -30 -24 Q-39 -40 -34 -46 Q-25 -39 -21 -24 Q-26 -40 -19 -43 Q-12 -35 -10 -17 Q-4 -8 -8 8Z"/><path d="M-9 -5 Q-27 -1 -48 -18 Q-51 -1 -19 7 L-8 4Z"/><path d="M-9 3 Q-27 7 -46 -10 Q-49 7 -19 15 L-8 12Z"/><path d="M-9 11 Q-27 15 -40 -2 Q-43 15 -19 23 L-8 20Z"/><path d="M-9 19 Q-27 23 -32 6 Q-35 23 -19 31 L-8 28Z"/><path d="M-5 5Q-16 -8 -13 -20Q-12 -27 -21 -28L-29 -24L-25 -31L-30 -33L-20 -35Q-8 -37 -6 -23L0 -10Z"/><path d="M-25 -38L-27 -46L-22 -43L-19 -49L-16 -43L-11 -46L-13 -38Z"/></g><g transform="scale(-1 1)"><path d="M-8 8 C-20 3 -32 -5 -40 -23 Q-48 -35 -47 -43 Q-38 -38 -30 -24 Q-39 -40 -34 -46 Q-25 -39 -21 -24 Q-26 -40 -19 -43 Q-12 -35 -10 -17 Q-4 -8 -8 8Z"/><path d="M-9 -5 Q-27 -1 -48 -18 Q-51 -1 -19 7 L-8 4Z"/><path d="M-9 3 Q-27 7 -46 -10 Q-49 7 -19 15 L-8 12Z"/><path d="M-9 11 Q-27 15 -40 -2 Q-43 15 -19 23 L-8 20Z"/><path d="M-9 19 Q-27 23 -32 6 Q-35 23 -19 31 L-8 28Z"/><path d="M-5 5Q-16 -8 -13 -20Q-12 -27 -21 -28L-29 -24L-25 -31L-30 -33L-20 -35Q-8 -37 -6 -23L0 -10Z"/><path d="M-25 -38L-27 -46L-22 -43L-19 -49L-16 -43L-11 -46L-13 -38Z"/></g><path d="M-8 -12Q0 -18 8 -12L12 20L7 28L20 43L10 40L5 49L0 41L-5 49L-10 40L-20 43L-7 28L-12 20Z"/><path d="M-12 -39L-15 -49L-7 -45L0 -53L7 -45L15 -49L12 -39Z M-9 -36H9Z"/><path d="M-9 20L-22 32L-32 30L-25 35L-32 39L-20 37L-8 27M9 20L22 32L32 30L25 35L32 39L20 37L8 27Z"/>',Laurel:'<g transform="scale(-1 1)"><path d="M0 47Q49 36 46 -7Q44 -27 27 -39" fill="none" stroke="currentColor" stroke-width="0"/><path d="M0 48Q53 34 46 -9Q43 -28 27 -40L29 -37Q43 -23 43 -6Q49 32 0 45Z"/><path transform="translate(8.06 44.27) rotate(-10.31) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(8.06 44.27) rotate(-10.31) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(18.55 41.00) rotate(-24.35) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(18.55 41.00) rotate(-24.35) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(27.94 35.27) rotate(-38.39) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(27.94 35.27) rotate(-38.39) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(35.67 27.44) rotate(-52.43) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(35.67 27.44) rotate(-52.43) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(41.26 17.97) rotate(-66.46) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(41.26 17.97) rotate(-66.46) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.38 7.43) rotate(-80.50) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.38 7.43) rotate(-80.50) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.86 -3.56) rotate(-94.54) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.86 -3.56) rotate(-94.54) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(42.66 -14.33) rotate(-108.58) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(42.66 -14.33) rotate(-108.58) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(37.90 -24.25) rotate(-122.61) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(37.90 -24.25) rotate(-122.61) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/></g><g transform="scale(1 1)"><path d="M0 47Q49 36 46 -7Q44 -27 27 -39" fill="none" stroke="currentColor" stroke-width="0"/><path d="M0 48Q53 34 46 -9Q43 -28 27 -40L29 -37Q43 -23 43 -6Q49 32 0 45Z"/><path transform="translate(8.06 44.27) rotate(-10.31) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(8.06 44.27) rotate(-10.31) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(18.55 41.00) rotate(-24.35) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(18.55 41.00) rotate(-24.35) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(27.94 35.27) rotate(-38.39) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(27.94 35.27) rotate(-38.39) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(35.67 27.44) rotate(-52.43) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(35.67 27.44) rotate(-52.43) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(41.26 17.97) rotate(-66.46) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(41.26 17.97) rotate(-66.46) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.38 7.43) rotate(-80.50) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.38 7.43) rotate(-80.50) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.86 -3.56) rotate(-94.54) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(44.86 -3.56) rotate(-94.54) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(42.66 -14.33) rotate(-108.58) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(42.66 -14.33) rotate(-108.58) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(37.90 -24.25) rotate(-122.61) scale(-1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/><path transform="translate(37.90 -24.25) rotate(-122.61) scale(1 1)" d="M0 2Q-2 -8 10 -15Q14 -3 0 2Z"/></g>',Monogram:'<path d="M-25 -25L-30 -42L-17 -34L0 -49L17 -34L30 -42L25 -25Z"/><path d="M-24 -20H24V-15H-24Z M-23 28L-4 -12H4L23 28H13L7 13H-7L-13 28Z M-4 7H4L0 -3Z" fill-rule="evenodd"/><path d="M-30 34Q-48 15 -35 -9L-31 -5Q-39 15 -26 31L0 43L26 31Q39 15 31 -5L35 -9Q48 15 30 34L0 48Z"/>',TaperedCross:'<path d="M-50 -50H-22L0 -9L22 -50H50V-22L9 0L50 22V50H22L0 9L-22 50H-50V22L-9 0L-50 -22Z"/>',BroadTaperedCross:'<path d="M-36 -50H36L10 -10L50 -36V36L10 10L36 50H-36L-10 10L-50 36V-36L-10 -10Z"/>',Branch:'<path d="M-45 40L45 -40M-30 25Q-55 -5 -20 10Q-10 -20 -5 0Q0 -35 15 -20Q20 -50 40 -35" fill="none"/>',Ribbon:'<path d="M-50 -20H50L35 0L50 20H-50L-35 0Z"/>',Orb:'<circle r="30"/><path d="M0 -50V-30M-12 -40H12"/>',Swords:'<path d="M-45 -45L45 45M45 -45L-45 45M-40 20L-20 40M20 40L40 20" fill="none"/>',Sun:'<circle r="25"/>'+Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M-5 -30L0 -50L5 -30Z"/>`).join(''),Hexagon:'<path d="M-25 -45H25L50 0L25 45H-25L-50 0Z"/>',Rosette:'<circle r="12"/>'+Array.from({length:8},(_,i)=>`<ellipse transform="rotate(${i*45})" cy="-28" rx="12" ry="20"/>`).join(''),Text:''};
 // Equal alternating radial sectors, with exact square-edge intersections.
@@ -3531,14 +3556,64 @@ flagShapes['Sample VII Stripe']='<path d="M-40.3225806452 -50H50V50H-50Z"/>';
 const fc=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#000000'; const fn=(v,d=0)=>Number.isFinite(Number(v))?Math.max(-3000,Math.min(3000,Number(v))):d;
 let flagClipSerial=0;
 function flagSVG(d,editing=false){if(!d||!Array.isArray(d.objects))return '';const clip='flag-clip-'+(++flagClipSerial);return `<svg xmlns="http://www.w3.org/2000/svg" ${editing?'id="flagCanvas"':'class="flag-emblem"'} viewBox="0 0 ${Math.max(1,fn(d.w,500))} ${Math.max(1,fn(d.h,500))}"><defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse"><rect width="${Math.max(1,fn(d.w,500))}" height="${Math.max(1,fn(d.h,500))}"/></clipPath></defs><g clip-path="url(#${clip})"><rect width="100%" height="100%" fill="${d.transparentBackground===true?'none':fc(d.bg)}"/>${d.objects.slice(0,500).map((o,i)=>`<g ${editing?`data-object="${i}"`:''} transform="translate(${fn(o.x)} ${fn(o.y)}) rotate(${fn(o.r)}) scale(${fn(o.w)/100} ${fn(o.h)/100})" fill="${fc(o.fill)}" stroke="${fc(o.stroke)}" stroke-width="${Math.max(0,fn(o.sw))}" opacity="${Math.max(0,Math.min(1,fn(o.opacity,1)))}">${o.type==='Text'?`<text text-anchor="middle" dominant-baseline="middle" font-size="20">${escapeHTML(String(o.text||''))}</text>`:Object.hasOwn(flagShapes,o.type)?flagShapes[o.type]:''}</g>`).join('')}</g></svg>`;}
-async function flagLoad(){try{const [a,b]=await Promise.all([supabaseClient.from('registry_colours').select('*'),supabaseClient.from('registry_colour_assignments').select('*')]);if(a.error||b.error)throw a.error||b.error;flagRecords=a.data||[];flagLinks=b.data||[];flagError='';}catch(e){flagRecords=[];flagLinks=[];flagError='Flag storage unavailable: '+e.message;}}
+function clearFlagStorage() {
+    flagStorageRequest += 1;
+    flagRecords = [];
+    flagLinks = [];
+    flagError = "";
+    flagDoc = null;
+    flagSelected = -1;
+    flagMulti = [];
+    flagUndo = [];
+    flagRedo = [];
+    flagClip = null;
+    document.getElementById("flagWork").replaceChildren();
+    document.querySelector(".flagpick")?.remove();
+}
+
+async function loadFormationFlags() {
+    const epoch = coreEpoch;
+    const request = ++formationFlagRequest;
+    try {
+        const {data, error} = await supabaseClient.rpc("registry_formation_flags");
+        if(error) throw error;
+        if(epoch !== coreEpoch || request !== formationFlagRequest) return;
+        formationFlags = new Map((data || []).map(row => [row.kind + ":" + row.formation_id, row.design]));
+    } catch(error) {
+        console.error("Could not load published formation flags:", error);
+    }
+}
+
+async function flagLoad() {
+    if(!flagAdmin()) return false;
+    const epoch = coreEpoch;
+    const request = ++flagStorageRequest;
+    try {
+        const [records, links] = await Promise.all([
+            supabaseClient.from("registry_colours").select("id,name,design").order("name").order("id"),
+            supabaseClient.from("registry_colour_assignments").select("kind,formation_id,flag_id"),
+        ]);
+        if(epoch !== coreEpoch || request !== flagStorageRequest || !flagAdmin()) return false;
+        if(records.error || links.error) throw records.error || links.error;
+        flagRecords = records.data || [];
+        flagLinks = links.data || [];
+        flagError = "";
+    } catch(error) {
+        if(epoch !== coreEpoch || request !== flagStorageRequest || !flagAdmin()) return false;
+        flagRecords = [];
+        flagLinks = [];
+        flagError = "Flag Storage could not be loaded.";
+        console.error(flagError, error);
+    }
+    return true;
+}
 function flagObj(type,x=250,y=250,w=100,h=w,fill='#a98743',stroke='#a98743',sw=0,r=0){return {type,x,y,w,h,fill,stroke,sw,r,opacity:1,text:'Imperial Colours'};}
 function flagPreset(i){let d={w:500,h:500,bg:['#292929','#eeeae2','#194b78','#e9e4d8','#292929','#194b78','#6b1244','#e9e4d8'][i],objects:[]};let a=d.objects,p=(...v)=>a.push(flagObj(...v));if(i===0)p('TaperedCross',250,250,500,500,'#761c25');if(i===1){for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(let j=0;j<4;j++){const lo=Math.min(j*125,250),hi=Math.max((j+1)*125,250),x=(lo+hi)/2-250,y=-125;p('Sample II Sector '+(j+1),250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),hi-lo,250,j%2===0?'#eeeae2':'#761c25',j%2===0?'#eeeae2':'#761c25',0,r);}}}if(i===2){d.bg='#dfae32';for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(const [name,w,h,color] of [['A',250,227.5,'#eeeae2'],['B',227.5,250,'#194b78']]){const x=w/2-250,y=h/2-250;p('Sample III Corner '+name,250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),w,h,color,color,0,r);}}}if(i<3){p('Circle',250,250,215,215,'#e69825','#a98743',1);p('Laurel',250,250,240,240,'#31583c');p('Eagle',250,247,155,155,'#242019');for(let x of [50,450])for(let y of [50,450])p('Monogram',x,y,47,47,'#a98743');}if(i===3){p('Frame',250,250,480,480,'#e9e4d8','#a7824c',1);p('Frame',250,250,310,310,'#e9e4d8','#a7824c',1);for(let r=0;r<360;r+=90){p('Sample IV Laurel',250+Math.sin(r*Math.PI/180)*200,250-Math.cos(r*Math.PI/180)*200,280,40,'#a7824c','#a7824c',0,r);}for(let x of [50,450])for(let y of [50,450])p('Rosette',x,y,55,55,'#31583c','#a7824c',2);p('Eagle',250,250,220,220,'#a7824c');p('Shield',250,260,40,50,'#8b3028');}if(i===4){for(let r=0;r<360;r+=90){const rad=r*Math.PI/180;for(const [x,c] of [[-62.5,'#00613d'],[62.5,'#b84d79']]){const y=-125; p(x<0?'Sample V Ray Left':'Sample V Ray Right',250+x*Math.cos(rad)-y*Math.sin(rad),250+x*Math.sin(rad)+y*Math.cos(rad),125,250,c,c,0,r);}}p('Circle',250,270,215,215,'#e69825');p('Laurel',250,270,240,240,'#31583c');p('Eagle',250,267,155,155,'#242019');p('Crown',250,135,100,75,'#a98743');}if(i===5){d.transparentBackground=true;p('Sample VI Upper',250,125,500,250,'#123c60');p('Sample VI Lower',250,375,500,250,'#eeeae2');p('Rectangle',411.5,167,177,31,'#eeeae2');}if(i===6){d.transparentBackground=true;p('Sample VI Upper',250,125,500,250,'#6b1244');p('Sample VI Lower',250,375,500,250,'#e1e0dd');p('Sample VII Band',295,300,410,100,'#6b1244');p('Sample VII Stripe',306.25,281.25,387.5,62.5,'#e1e0dd');}return d;}
 function flagStorage(){if(!flagAdmin())return;flagDoc=null;document.getElementById('flagWork').innerHTML=`<h3>Flag Storage</h3><p>${escapeHTML(flagError)}</p><div class="flaggrid">${flagRecords.map((f,i)=>`<div class="flagitem">${flagSVG(f.design)}<h3>${escapeHTML(f.name)}</h3><p>${flagLinks.filter(l=>l.flag_id===f.id).length} assignment(s)</p><div class="flagtools"><button onclick="flagEdit(${i})">Edit</button><button onclick="flagEdit(${i},true)">Duplicate</button><button onclick="flagDelete(${i})">Delete</button></div></div>`).join('')||'No flags stored.'}</div>`;}
 function flagTemplates(){if(!flagAdmin())return;flagDoc=null;document.getElementById('flagWork').innerHTML='<div class="flaggrid">'+['Sample I','Sample II','Sample III','Sample IV','Sample V','Sample VI','Sample VII','Custom Flag'].map((n,i)=>`<div class="flagitem flagtemplate">${flagSVG(flagPreset(i))}<button onclick="flagStart(${i})">${n}</button></div>`).join('')+'</div>';}
-function flagStart(i){flagDoc={id:null,name:'',design:flagPreset(i)};flagSelected=-1;flagMulti=[];flagUndo=[];flagRedo=[];flagEditor();}function flagEdit(i,duplicate=false){flagDoc=flagClone(flagRecords[i]);if(duplicate){flagDoc.id=null;flagDoc.name+=' copy';}flagSelected=-1;flagMulti=[];flagUndo=[];flagRedo=[];flagEditor();}
+function flagStart(i){if(!flagAdmin()||!Number.isInteger(i)||i<0||i>7)return;flagDoc={id:null,name:'',design:flagPreset(i)};flagSelected=-1;flagMulti=[];flagUndo=[];flagRedo=[];flagEditor();}function flagEdit(i,duplicate=false){if(!flagAdmin()||!flagRecords[i])return;flagDoc=flagClone(flagRecords[i]);if(duplicate){flagDoc.id=null;flagDoc.name+=' copy';}flagSelected=-1;flagMulti=[];flagUndo=[];flagRedo=[];flagEditor();}
 function flagCheckpoint(){flagUndo.push(flagClone(flagDoc.design));if(flagUndo.length>100)flagUndo.shift();flagRedo=[];}function flagHistory(redo){const a=redo?flagRedo:flagUndo,b=redo?flagUndo:flagRedo;if(!a.length)return;b.push(flagClone(flagDoc.design));flagDoc.design=a.pop();flagSelected=-1;flagMulti=[];flagDraw();}
-function flagEditor(){document.getElementById('flagWork').innerHTML=`<div class="flagtools"><input id="flagName" style="flex:1;min-width:180px" placeholder="Flag name" value="${escapeHTML(flagDoc.name)}" oninput="flagDoc.name=this.value"><button onclick="flagSave()">Submit Flag</button><button onclick="flagStorage()">Cancel</button></div><div class="flagtools">${[['Undo','flagHistory(false)'],['Redo','flagHistory(true)'],['Copy','flagCopy()'],['Paste','flagPaste()'],['Centre horizontally',"flagAlign('x')"],['Centre vertically',"flagAlign('y')"],['Bring forward','flagLayer(1)'],['Send backward','flagLayer(-1)'],['Delete shape','flagRemove()'],['Lock selection','flagLock()'],['Align left',"flagBetween('l')"],['Align right',"flagBetween('r')"],['Align top',"flagBetween('t')"],['Align bottom',"flagBetween('b')"],['Align centres X',"flagBetween('x')"],['Align centres Y',"flagBetween('y')"]].map(([n,f])=>`<button onclick="${f}">${n}</button>`).join('')}</div><div class="flaglayout"><div class="flagcanvas" id="flagDrawing"></div><aside class="flagpanel"><h3>Shape Library</h3><div class="flagshapes">${Object.keys(flagShapes).map(t=>`<button draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${t}')" onclick="flagAdd('${t}')">${t}</button>`).join('')}</div><h3>Layers</h3><div id="flagLayers"></div><div id="flagProperties"></div></aside></div><p id="flagMessage"></p>`;flagDraw();}
+function flagEditor(){if(!flagAdmin()||!flagDoc)return;document.getElementById('flagWork').innerHTML=`<div class="flagtools"><input id="flagName" style="flex:1;min-width:180px" placeholder="Flag name" value="${escapeHTML(flagDoc.name)}" oninput="flagDoc.name=this.value"><button onclick="flagSave()">Submit Flag</button><button onclick="flagStorage()">Cancel</button></div><div class="flagtools">${[['Undo','flagHistory(false)'],['Redo','flagHistory(true)'],['Copy','flagCopy()'],['Paste','flagPaste()'],['Centre horizontally',"flagAlign('x')"],['Centre vertically',"flagAlign('y')"],['Bring forward','flagLayer(1)'],['Send backward','flagLayer(-1)'],['Delete shape','flagRemove()'],['Lock selection','flagLock()'],['Align left',"flagBetween('l')"],['Align right',"flagBetween('r')"],['Align top',"flagBetween('t')"],['Align bottom',"flagBetween('b')"],['Align centres X',"flagBetween('x')"],['Align centres Y',"flagBetween('y')"]].map(([n,f])=>`<button onclick="${f}">${n}</button>`).join('')}</div><div class="flaglayout"><div class="flagcanvas" id="flagDrawing"></div><aside class="flagpanel"><h3>Shape Library</h3><div class="flagshapes">${Object.keys(flagShapes).map(t=>`<button draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${t}')" onclick="flagAdd('${t}')">${t}</button>`).join('')}</div><h3>Layers</h3><div id="flagLayers"></div><div id="flagProperties"></div></aside></div><p id="flagMessage"></p>`;flagDraw();}
 function flagIndices(){return (flagMulti.length?flagMulti:[flagSelected]).filter(i=>flagDoc.design.objects[i]&&!flagDoc.design.objects[i].locked);}
 function flagSelect(ids){flagMulti=ids;flagSelected=ids.length?ids[ids.length-1]:-1;}
 function flagBounds(o){const r=o.r*Math.PI/180,w=Math.abs(Math.cos(r))*o.w/2+Math.abs(Math.sin(r))*o.h/2,h=Math.abs(Math.sin(r))*o.w/2+Math.abs(Math.cos(r))*o.h/2;return {l:o.x-w,r:o.x+w,t:o.y-h,b:o.y+h,x:o.x,y:o.y};}
@@ -3562,9 +3637,106 @@ const layers=document.getElementById('flagLayers'),scroll=layers.scrollTop;layer
 const d=flagDoc.design,selected=flagIndices().map(i=>d.objects[i]),o=selected.length===1?selected[0]:null;document.getElementById('flagProperties').innerHTML=`${d.transparentBackground===true?'<p>Transparent background — recolour the fabric layers directly.</p>':flagColourControl('bg',d.bg,true)}${['w','h'].map(k=>`<label>Canvas ${k==='w'?'width':'height'}<input type="number" min="100" max="2000" value="${d[k]}" onchange="flagSet('${k}',this.value,true)"></label>`).join('')}${o?`<h3>${escapeHTML(o.type)}</h3>${['fill','stroke'].map(k=>flagColourControl(k,o[k])).join('')}${[['x','X'],['y','Y'],['w','Width'],['h','Height'],['r','Rotation'],['sw','Outline thickness'],['opacity','Opacity (0–1)']].map(([k,n])=>`<label>${n}<input type="number" step="${k==='opacity'?'.1':'1'}" value="${fn(o[k])}" onchange="flagSet('${k}',this.value)"></label>`).join('')}${o.type==='Text'?`<label>Text<input value="${escapeHTML(o.text)}" onchange="flagSet('text',this.value)"></label>`:''}`:selected.length>1?`<h3>${selected.length} shapes selected</h3>${['fill','stroke'].map(k=>flagColourControl(k,selected[0][k],false,selected.some(a=>fc(a[k]).toLowerCase()!==fc(selected[0][k]).toLowerCase()))).join('')}`:'<p>Select a shape to edit its colours and dimensions.</p>'}`;window.scrollTo(sx,sy);}
 function flagSet(k,v,canvas=false){if(!canvas&&['fill','stroke'].includes(k)){const ids=flagIndices();if(!ids.length)return;flagCheckpoint();ids.forEach(i=>flagDoc.design.objects[i][k]=fc(v));flagDraw();return;}flagCheckpoint();const o=canvas?flagDoc.design:flagIndices().length===1?flagDoc.design.objects[flagSelected]:null;if(!o)return;o[k]=['fill','stroke','bg'].includes(k)?fc(v):k==='text'?String(v).slice(0,100):k==='w'||k==='h'?Math.max(canvas?100:1,Math.min(2000,fn(v))):k==='opacity'?Math.max(0,Math.min(1,fn(v))):fn(v);flagDraw();}
 function flagAdd(t,x=flagDoc.design.w/2,y=flagDoc.design.h/2){if(!Object.hasOwn(flagShapes,t)||flagDoc.design.objects.length>=500)return;flagCheckpoint();flagDoc.design.objects.push(flagObj(t,x,y,100,100,'#a98743','#a98743',t==='Line'||t==='Frame'||t==='Branch'||t==='Swords'?2:0));flagSelect([flagDoc.design.objects.length-1]);flagDraw();}function flagCopy(){const ids=flagIndices();if(ids.length)flagClip=flagClone(ids.map(i=>flagDoc.design.objects[i]));}function flagPaste(){if(!flagClip||flagDoc.design.objects.length+flagClip.length>500)return;flagCheckpoint();const a=flagDoc.design.objects,start=a.length;a.push(...flagClip.map(o=>({...flagClone(o),x:o.x+10,y:o.y+10,locked:false})));flagSelect(a.slice(start).map((o,i)=>start+i));flagDraw();}function flagAlign(k){const ids=flagIndices();if(!ids.length)return;const os=ids.map(i=>flagDoc.design.objects[i]),box=flagBox(os),delta=flagDoc.design[k==='x'?'w':'h']/2-box[k];flagCheckpoint();os.forEach(o=>o[k]+=delta);flagDraw();}function flagLayer(n){const a=flagDoc.design.objects,ids=flagIndices();if(ids.length!==1)return;const i=ids[0],j=i+n;if(j<0||j>=a.length)return;flagCheckpoint();[a[i],a[j]]=[a[j],a[i]];flagSelect([j]);flagDraw();}function flagRemove(){const ids=flagIndices();if(!ids.length)return;flagCheckpoint();ids.sort((a,b)=>b-a).forEach(i=>flagDoc.design.objects.splice(i,1));flagSelect([]);flagDraw();}
-async function flagSave(){if(!flagAdmin()||!flagDoc)return;const name=flagDoc.name.trim();if(!name||name.length>120)return deskAlert('Enter a flag name of 1–120 characters.');const row={name,design:flagDoc.design};const q=flagDoc.id?supabaseClient.from('registry_colours').update(row).eq('id',flagDoc.id):supabaseClient.from('registry_colours').insert(row);const {error}=await q.select('id').single();if(error)return deskAlert(error.message);await flagLoad();renderUnitRoster();flagStorage();}async function flagDelete(i){if(!flagAdmin())return;const f=flagRecords[i];if(!f||!await deskConfirm('Delete '+f.name+'? Assigned formations will return to military symbols.'))return;const {error}=await supabaseClient.from('registry_colours').delete().eq('id',f.id).select('id').single();if(error)return deskAlert(error.message);await flagLoad();renderUnitRoster();flagStorage();}
-function flagRoster(head,detail,record,corps){const kind=corps?'korps':'regiment',id=String(record.id),link=flagLinks.find(l=>l.kind===kind&&l.formation_id===id),f=flagRecords.find(f=>f.id===link?.flag_id);if(f)head.firstElementChild.outerHTML=flagSVG(f.design);if(!flagAdmin())return;const b=document.createElement('button');b.textContent=f?'Change Flag':'Add Flag';b.onclick=()=>flagChoose(kind,id);detail.append(b);if(f){const r=document.createElement('button');r.textContent='Remove Flag';r.onclick=async()=>{if(!await deskConfirm('Remove this flag assignment?'))return;const {error}=await supabaseClient.from('registry_colour_assignments').delete().eq('kind',kind).eq('formation_id',id);if(error)return deskAlert(error.message);await flagLoad();renderUnitRoster();};detail.append(r);}}
-function flagChoose(kind,id){if(!flagAdmin())return;const modal=document.createElement('div');modal.className='flagpick';const panel=document.createElement('div');panel.innerHTML='<h2>Select Flag</h2><p>'+escapeHTML(flagError)+'</p>';const grid=document.createElement('div');grid.className='flaggrid';for(const f of flagRecords){const b=document.createElement('button');b.innerHTML=flagSVG(f.design)+'<span>'+escapeHTML(f.name)+'</span>';b.onclick=async()=>{if(!flagAdmin())return;const {error}=await supabaseClient.from('registry_colour_assignments').upsert({kind,formation_id:id,flag_id:f.id});if(error)return deskAlert(error.message);modal.remove();await flagLoad();renderUnitRoster();};grid.append(b);}panel.append(grid);const c=document.createElement('button');c.textContent='Cancel';c.onclick=()=>modal.remove();panel.append(c);modal.append(panel);document.body.append(modal);}
+async function refreshEditedFlags() {
+    const epoch = coreEpoch;
+    const [loaded] = await Promise.all([flagLoad(), loadFormationFlags()]);
+    if(epoch !== coreEpoch || !flagAdmin()) return;
+    renderUnitRoster();
+    if(loaded && document.getElementById("coloursTab").classList.contains("active")) flagStorage();
+}
+
+async function flagSave() {
+    if(!flagAdmin() || !flagDoc) return;
+    const name = flagDoc.name.trim();
+    if(!name || name.length > 120) return deskAlert("Enter a flag name of 1–120 characters.");
+    const row = {name, design:flagDoc.design};
+    const query = flagDoc.id ? supabaseClient.from("registry_colours").update(row).eq("id",flagDoc.id)
+        : supabaseClient.from("registry_colours").insert(row);
+    const {error} = await query.select("id").single();
+    if(error) return deskAlert(error.message);
+    await refreshEditedFlags();
+}
+
+async function flagDelete(index) {
+    if(!flagAdmin()) return;
+    const flag = flagRecords[index];
+    if(!flag || !await deskConfirm("Delete " + flag.name + "? Assigned formations will return to military symbols.")) return;
+    if(!flagAdmin()) return;
+    const {error} = await supabaseClient.from("registry_colours").delete().eq("id",flag.id).select("id").single();
+    if(error) return deskAlert(error.message);
+    await refreshEditedFlags();
+}
+
+function flagRoster(head, detail, record, corps) {
+    const kind = corps ? "korps" : "regiment";
+    const id = String(record.id);
+    const design = formationFlags.get(kind + ":" + id);
+    const graphic = design && flagSVG(design);
+    if(graphic) head.firstElementChild.outerHTML = graphic;
+    if(!flagAdmin()) return;
+
+    const choose = document.createElement("button");
+    choose.type = "button";
+    choose.textContent = design ? "Change Flag" : "Add Flag";
+    choose.onclick = () => flagChoose(kind, id);
+    detail.append(choose);
+    if(design) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove Flag";
+        remove.onclick = async () => {
+            if(!flagAdmin() || !await deskConfirm("Remove this flag assignment?") || !flagAdmin()) return;
+            const {error} = await supabaseClient.from("registry_colour_assignments").delete()
+                .eq("kind",kind).eq("formation_id",id).select("formation_id").single();
+            if(error) return deskAlert(error.message);
+            await refreshEditedFlags();
+        };
+        detail.append(remove);
+    }
+}
+
+async function flagChoose(kind, id) {
+    if(!flagAdmin() || !await flagLoad() || !flagAdmin()) return;
+    document.querySelector(".flagpick")?.remove();
+    const modal = document.createElement("div");
+    modal.className = "flagpick";
+    const panel = document.createElement("div");
+    const title = document.createElement("h2");
+    title.textContent = "Select Flag";
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.textContent = flagError || (flagRecords.length ? "" : "No flags stored.");
+    const grid = document.createElement("div");
+    grid.className = "flaggrid";
+    for(const flag of flagRecords) {
+        const picked = document.createElement("button");
+        picked.type = "button";
+        picked.innerHTML = flagSVG(flag.design) + "<span>" + escapeHTML(flag.name) + "</span>";
+        picked.onclick = async () => {
+            if(!flagAdmin()) return;
+            const buttons = [...grid.querySelectorAll("button")];
+            buttons.forEach(button => { button.disabled = true; });
+            const {error} = await supabaseClient.from("registry_colour_assignments")
+                .upsert({kind, formation_id:id, flag_id:flag.id}, {onConflict:"kind,formation_id"})
+                .select("formation_id").single();
+            if(error) {
+                status.textContent = error.message;
+                buttons.forEach(button => { button.disabled = false; });
+                return;
+            }
+            modal.remove();
+            await refreshEditedFlags();
+        };
+        grid.append(picked);
+    }
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "Cancel";
+    cancel.onclick = () => modal.remove();
+    panel.append(title, status, grid, cancel);
+    modal.append(panel);
+    document.body.append(modal);
+}
 document.addEventListener('keydown',e=>{if(!flagDoc||!flagAdmin()||!document.getElementById('coloursTab').classList.contains('active')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&['c','v','z','y'].includes(e.key.toLowerCase())){e.preventDefault();({c:flagCopy,v:flagPaste,z:()=>flagHistory(e.shiftKey),y:()=>flagHistory(true)})[e.key.toLowerCase()]();}else if(e.key==='Delete'){e.preventDefault();flagRemove();}});
 </script>
 <script>
@@ -3720,7 +3892,7 @@ supabase.createClient(
 /* The authenticated user's staff profile from staff_profiles */
 
 let currentStaffProfile = null;
-const REGISTRY_BUILD_VERSION = "0.4.0";
+const REGISTRY_BUILD_VERSION = "0.4.0.1";
 const STAFF_PROFILE_FIELDS = "id, account_name, display_name, role, active, is_founder, administrative_classification, jurisdiction_regiment_id, jurisdiction_korps_id, account_revision";
 
 function isRegistryStaff() {
@@ -4005,6 +4177,20 @@ function clearStaffSessionUI(message = "") {
     document.getElementById("loginMessage").textContent = message;
 }
 
+function applyStaffProfileUpdate(profile) {
+    const accessChanged = ["administrative_classification","role","active","is_founder",
+        "jurisdiction_regiment_id","jurisdiction_korps_id"].some(field => profile[field] !== currentStaffProfile[field]);
+    currentStaffProfile = profile;
+    staffName = profile.account_name;
+    staffRole = profile.role;
+    if(accessChanged) clearFoundationPanels();
+    configurePermissions();
+    if(accessChanged) {
+        renderEverything();
+        vamDeskHome();
+    }
+}
+
 async function checkActiveStaffSession() {
     if(staffSessionCheckBusy || userRole !== "staff" || !currentStaffProfile) return;
     staffSessionCheckBusy = true;
@@ -4026,23 +4212,17 @@ async function checkActiveStaffSession() {
             clearStaffSessionUI("Unable to verify staff access. Please sign in again.");
             await supabaseClient.auth.signOut({scope:"local"});
         } else {
+            const revisionAtRead = currentStaffProfile.account_revision;
             const {data: profile, error: profileError} = await supabaseClient
                 .from("staff_profiles").select(STAFF_PROFILE_FIELDS).eq("id", expectedId).maybeSingle();
-            if(userRole !== "staff" || currentStaffProfile?.id !== expectedId) return;
+            if(userRole !== "staff" || currentStaffProfile?.id !== expectedId
+                || currentStaffProfile.account_revision !== revisionAtRead) return;
             if(profileError || !profile?.active) {
                 clearStaffSessionUI("Your staff access could not be confirmed. Please sign in again.");
                 await supabaseClient.auth.signOut({scope:"local"});
                 return;
             }
-            if(profile.account_revision !== currentStaffProfile.account_revision) {
-                currentStaffProfile = profile;
-                staffName = profile.account_name;
-                staffRole = profile.role;
-                clearFoundationPanels();
-                configurePermissions();
-                renderEverything();
-                vamDeskHome();
-            }
+            if(profile.account_revision !== currentStaffProfile.account_revision) applyStaffProfileUpdate(profile);
         }
     } catch(error) {
         console.error("Staff session verification failed", error);
@@ -4310,9 +4490,11 @@ function configurePermissions() {
     document.getElementById("vamJurisdictionCompartment").classList.toggle("hidden", !hasAssignedOffice());
     document.getElementById("founderAccountsTabButton").classList.toggle("hidden", !founderAccountsAuthorized());
     document.getElementById("registryImportAuthority").classList.toggle("hidden", !manager || supreme);
-    const badge = document.getElementById("roleBadge");
-    badge.textContent = staff ? currentStaffProfile.administrative_classification + " • "
-        + (currentStaffProfile.display_name || currentStaffProfile.account_name) : "Guest";
+    document.getElementById("registryEditOwnUsername").classList.toggle("hidden",
+        !staff || currentStaffProfile.administrative_classification !== "Founder");
+    document.getElementById("roleBadgeLabel").textContent = staff
+        ? currentStaffProfile.administrative_classification + " • " + currentStaffProfile.account_name
+        : "Guest";
 }
 
 /* =========================================================
@@ -4380,7 +4562,14 @@ async function openTab(tabName,button) {
     if(button !== vamOriginalTab(tabName) || !button || button.classList.contains("hidden")) return;
     const vamRoleAtOpen=userRole, vamTokenAtOpen=vamDeskToken;
     if(tabName === "jurisdiction") await renderAssignedRoster();
- if(tabName==="colours"){if(!flagAdmin())return; await flagLoad(); flagStorage();}
+    if(tabName === "colours") {
+        if(!flagAdmin() || !await flagLoad() || !flagAdmin()) return;
+        flagStorage();
+    }
+    if(tabName === "ranks") {
+        await loadFormationFlags();
+        if(userRole === vamRoleAtOpen && vamTokenAtOpen === vamDeskToken) renderUnitRoster();
+    }
     if(tabName === "founderAccounts") {
         if(!founderAccountsAuthorized()) return;
         const {data: allowed, error: accessError} = await supabaseClient.rpc("registry_mfa_access_ok");
@@ -4587,6 +4776,7 @@ function coreFeedback(message = "") {
 
 function resetCoreSession() {
     coreEpoch += 1;
+    formationFlags.clear();
     coreReady = false;
     coreBaseline.personnel.clear();
     coreBaseline.units.clear();
@@ -4692,7 +4882,7 @@ async function loadRegistryCoreDataFromSupabase() {
     const epoch = coreEpoch;
     coreReady = false;
     try {
-        const [loaded] = await Promise.all([loadCoreRows(), loadKorpsData(), flagLoad()]);
+        const [loaded] = await Promise.all([loadCoreRows(), loadKorpsData(), loadFormationFlags()]);
         return loaded;
     } catch(error) {
         if(epoch === coreEpoch) {
@@ -11062,6 +11252,7 @@ function hasAssignedOffice() {
 }
 
 function clearFoundationPanels() {
+    clearFlagStorage();
     registryAccountRowsVersion += 1;
     assignedRosterVersion += 1;
     registryAccountEdit = null;
@@ -11090,7 +11281,7 @@ async function accountRequest(body) {
 
 function setAccountWorking(value) {
     registryAccountWorking = value;
-    document.querySelectorAll("#registryAccountForm button, #registryAccountEditForm button, #registryAccountsRefresh, #founderAccountsList button")
+    document.querySelectorAll("#registryAccountForm button, #registryAccountEditForm button, #registryAccountsRefresh, #founderAccountsList button, #registryEditOwnUsername")
         .forEach(button => { button.disabled = value; });
 }
 
@@ -11194,10 +11385,10 @@ async function renderFounderAccounts(notice = "") {
                     }
                 }
                 if(founder) {
-                    addAction("Change Registry Username", () => openAccountEdit("username", account));
                     addAction(account.credentials_pending ? "Set Initial Password" : "Change Password", () => openAccountEdit("password", account));
                 }
             }
+            if(founder) addAction("Change Registry Username", () => openAccountEdit("username", account));
             row.append(details,actions);
             panel.append(row);
         }
@@ -11209,7 +11400,8 @@ async function renderFounderAccounts(notice = "") {
 }
 
 function openAccountEdit(action, account) {
-    if(registryAccountWorking || !founderAccountsAuthorized()) return;
+    if(registryAccountWorking || !founderAccountsAuthorized() || !account) return;
+    if(action === "username" && currentStaffProfile.administrative_classification !== "Founder") return;
     const dialog = document.getElementById("registryAccountDialog");
     const fields = document.getElementById("registryAccountDialogFields");
     const titles = {appointment:"Edit Appointment",username:"Change Registry Username",password:"Set Password"};
@@ -11293,6 +11485,8 @@ document.getElementById("registryAccountEditForm").addEventListener("submit", as
     event.preventDefault();
     if(registryAccountWorking || !founderAccountsAuthorized() || !registryAccountEdit) return;
     const {action, account} = registryAccountEdit;
+    const actor = currentStaffProfile.id;
+    const epoch = coreEpoch;
     const form = event.currentTarget;
     const body = {action, id:account.id, revision:account.account_revision};
     if(action === "appointment") Object.assign(body, appointmentPayload(form));
@@ -11305,9 +11499,22 @@ document.getElementById("registryAccountEditForm").addEventListener("submit", as
     setAccountWorking(true);
     try {
         await accountRequest(body);
+        if(epoch !== coreEpoch || currentStaffProfile?.id !== actor) return;
         document.getElementById("registryAccountDialog").close();
         const messages = {appointment:"Appointment saved.",username:"Registry username changed.",password:"Password changed."};
-        await renderFounderAccounts(messages[action]);
+        if(action === "username" && account.id === actor) {
+            const {data: profile, error} = await supabaseClient.from("staff_profiles")
+                .select(STAFF_PROFILE_FIELDS).eq("id", actor).maybeSingle();
+            if(epoch !== coreEpoch || currentStaffProfile?.id !== actor) return;
+            if(!error && profile?.active && profile.account_name === body.username) {
+                applyStaffProfileUpdate(profile);
+            } else {
+                coreFeedback("Registry username saved. Use Refresh Page to load it.");
+            }
+        }
+        if(document.getElementById("founderAccountsTab").classList.contains("active")) {
+            await renderFounderAccounts(messages[action]);
+        }
     } catch(error) {
         if(founderAccountsAuthorized()) document.getElementById("registryAccountDialogStatus").textContent = error.message;
     } finally {
@@ -12358,7 +12565,7 @@ function campaignBulkDownloadReceipt(){if(!bulkAllowed()||!campaignBulkReceiptDa
 <script>
 /* VAM SECTION 09 | Button styling and interface observers */
 (()=>{
- const excluded='.vam-compartment,.vam-book,.person-card,.performance-toggle,.quick-id-toggle,.oob-toggle,.tab-button,.username-suggestion';
+ const excluded='.vam-compartment,.vam-book,.person-card,.performance-toggle,.quick-id-toggle,.oob-toggle,.tab-button,.username-suggestion,.role-badge-edit';
  const negative=/^(?:(?:confirm|permanently)\s+)?(?:cancel|discard|abort|close|disable|deactivate|remove|delete|demote|demotion|archive|revoke|reject|clear|reset|dissolve|terminate|sign out|log out|logout|unassign|unlink|withdraw|flag)\b/i;
  function mark(){document.querySelectorAll('button').forEach(b=>{
   const label=b.textContent.trim(), description=[b.title,b.getAttribute('aria-label')||''].join(' ').trim();
