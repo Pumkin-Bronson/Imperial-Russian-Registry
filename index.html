@@ -2287,7 +2287,48 @@ img,svg,canvas,#vamDeskGuest .vam-books{-webkit-touch-callout:none;-webkit-user-
 .protected-monogram { width:128px; height:128px; background-image:url('./Monogram_Black.png'); }
 .service-certificate-seal.protected-registry-art { background-image:url('./stampzio.png'); }
 </style>
-<style>#vamAdminDesk{position:relative;width:100%;height:100%;min-height:0}#vamAdminFrame{width:100%;height:100%;border:0;display:block}#registryPage.vam-admin-3d.vam-home.active{display:flex;flex-direction:column;height:100dvh;overflow:hidden}#registryPage.vam-admin-3d.vam-home #vamDeskHome{flex:1;min-height:0;width:100%;max-width:none;padding:0;margin:0;overflow:hidden}#registryPage.vam-admin-3d.vam-home #vamDeskTitle,#registryPage.vam-admin-3d.vam-home #vamDeskNotice{display:none}#vamAdminFallback{position:absolute;right:12px;bottom:12px;z-index:2}#vamAdminDesk.hidden{position:fixed!important;left:-200vw;top:0;width:100vw;height:100vh;display:block!important;visibility:hidden;pointer-events:none}</style></head>
+<style>#vamAdminDesk{position:relative;width:100%;height:100%;min-height:0}#vamAdminFrame{width:100%;height:100%;border:0;display:block}#registryPage.vam-admin-3d.vam-home.active{display:flex;flex-direction:column;height:100dvh;overflow:hidden}#registryPage.vam-admin-3d.vam-home #vamDeskHome{flex:1;min-height:0;width:100%;max-width:none;padding:0;margin:0;overflow:hidden}#registryPage.vam-admin-3d.vam-home #vamDeskTitle,#registryPage.vam-admin-3d.vam-home #vamDeskNotice{display:none}#vamAdminFallback{position:absolute;right:12px;bottom:12px;z-index:2}#vamAdminDesk.hidden{position:fixed!important;left:-200vw;top:0;width:100vw;height:100vh;display:block!important;visibility:hidden;pointer-events:none}</style><style>
+.desk-tab-row {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.desk-tab-row [aria-pressed=true] {background:#662c28;color:#fff5de;border-color:#662c28}
+.desk-work-panel {margin:0 0 24px}
+.desk-work-panel :is(button,input,select,textarea) {max-width:100%}
+.desk-work-panel [hidden],#deskFormationAdmin[hidden],#deskDocumentPicker[hidden],.desk-select-item[hidden],#deskOtherCompartments[hidden],#deskBookTabs[hidden] {display:none!important}
+.desk-card {background:#f7eed8;border:1px solid #b59a65;box-shadow:0 2px 8px #633e201a;padding:clamp(12px,2vw,22px);margin:12px 0}
+.desk-card summary,.desk-card h2 {font-weight:bold;color:#46281c}
+.desk-card summary {cursor:pointer}
+.desk-editor {display:grid;gap:11px}
+.desk-editor label {display:grid;gap:4px;min-width:0}
+.desk-work-panel input[type=checkbox] {width:auto;margin:0}
+.desk-editor textarea {min-height:85px;resize:vertical}
+.desk-question {border:1px solid #bca276;padding:12px;margin:10px 0;min-width:0}
+.desk-question legend {font-weight:bold;padding:0 6px}
+.desk-question label {margin:8px 0}
+.desk-recipient-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:5px;max-height:245px;overflow:auto;padding:6px;border:1px solid #ad966b}
+.desk-recipient-list label {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:5px}
+.desk-card button,.desk-work-panel button {margin:4px}
+.desk-notice {padding:8px 11px;border-left:3px solid #a08044;color:#524533;background:#efdfbb;margin:8px 0}
+.desk-error {color:#8b201f;font-weight:bold}
+.desk-multiline {white-space:pre-wrap;overflow-wrap:anywhere}
+.desk-selected-document {outline:2px solid #9a723a}
+.desk-table-scroll {overflow:auto;margin:9px 0}
+.desk-table-scroll table {width:100%;border-collapse:collapse}
+.desk-table-scroll td,.desk-table-scroll th {padding:8px;border-bottom:1px solid #c5ab77;text-align:left;vertical-align:top}
+.desk-table-scroll th {background:#e7d4ac}
+#deskOtherCompartments {position:absolute;z-index:2;right:12px;top:10px;display:flex;gap:7px}
+#deskDocumentPicker {position:absolute;z-index:5;top:10%;right:16px;width:min(360px,calc(100% - 32px));max-height:75%;overflow:auto;background:#f1e3c6;color:#332216;border:4px double #876636;box-shadow:0 12px 36px #0008;padding:16px}
+#deskDocumentPicker h2 {margin:0 0 13px}
+#deskDocumentPicker button {display:block;margin:7px 0;max-width:100%;text-align:left}
+#deskClassicShelves {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;max-width:980px;margin:auto;padding:10px}
+#deskClassicShelves .desk-select-item button {width:100%;min-height:47px}
+#deskClassicShelves .desk-book {min-height:90px;color:#f7eac9;border:4px double #ba9856;border-left-width:13px}
+#deskClassicShelves .desk-red {background:#6e2525}
+#deskClassicShelves .desk-blue {background:#233e5c}
+#deskArchivePassport {width:min(1100px,94vw);max-height:90dvh;overflow:auto;background:#eee0c3;border:4px double #8c693b;color:#39291e;padding:14px}
+#deskArchivePassport::backdrop {background:#231811ad}
+#deskArchivePassport form {display:flex;justify-content:flex-end;margin-bottom:10px}
+
+</style>
+</head>
 
 <body>
 
@@ -2419,6 +2460,8 @@ Use the email address and password registered in Supabase.
      MAIN REGISTRY
      ===================================================== -->
 
+<dialog id="deskArchivePassport" aria-label="Service record" onclose="deskRestoreReadOnlyPassport()">
+<form method="dialog"><button class="secondary-btn">Close Service Record</button></form><div id="deskArchivePassportBody"></div></dialog>
 <section id="registryPage" class="page">
 
 <header class="top-header">
@@ -2458,46 +2501,57 @@ Exit
 
 <!-- NAVIGATION -->
 
-<nav class="nav-tabs">
-<button class="tab-button supreme-only hidden" onclick="openTab('colours',this)">Flag Storage</button>
-
-<button
-class="tab-button active"
-onclick="openTab('personnel',this)">
-Personnel
-</button>
-
-<button
-id="unitRosterTabButton"
-class="tab-button"
-onclick="openTab('ranks',this)">
-Regiment / Unit Roster
-</button>
-
-<button
-class="tab-button"
-onclick="openTab('updates',this)">
-Updates
-</button>
-
-<button
-id="staffTabButton"
-class="tab-button staff-only hidden"
-onclick="openTab('staff',this)">
-Staff Desk
-</button>
-
-<button id="reviewTabButton" class="tab-button staff-review-only hidden" onclick="openTab('review',this)">Review Queue</button>
-<button id="jurisdictionTabButton" class="tab-button hidden" onclick="openTab('jurisdiction',this)">Roster &amp; Template Drawer</button>
-<button id="founderAccountsTabButton" class="tab-button hidden" onclick="openTab('founderAccounts',this)">Account Administration Registry</button>
-
-
+<nav class="nav-tabs" aria-hidden="true">
+<button type="button" class="tab-button" data-registry-route="personnel">Personnel</button>
+<button type="button" class="tab-button" id="unitRosterTabButton" data-registry-route="ranks">Order of Battle</button>
+<button type="button" class="tab-button" id="staffTabButton" data-registry-route="staff">Staff Desk</button>
+<button type="button" class="tab-button" data-registry-route="updates">Official Updates</button>
+<button type="button" class="tab-button" data-registry-route="colours">Flag Storage</button>
+<button type="button" class="tab-button" id="founderAccountsTabButton" data-registry-route="founderAccounts">Staff Accounts</button>
+<button type="button" class="tab-button" id="jurisdictionTabButton" data-registry-route="jurisdiction">Roster &amp; Template</button>
+<button type="button" class="tab-button" data-registry-route="archive">Service Archive</button>
+<button type="button" class="tab-button" data-registry-route="manuals">Manuals</button>
+<button type="button" class="tab-button" data-registry-route="commission">Commission &amp; Rank</button>
+<button type="button" class="tab-button" data-registry-route="receipt">Commission Receipt</button>
+<button type="button" class="tab-button" data-registry-route="departure">Discharge &amp; Resignation</button>
+<button type="button" class="tab-button" data-registry-route="pending">Pending Authorisation</button>
+<button type="button" class="tab-button" data-registry-route="forms">Forms &amp; Circulars</button>
+<button type="button" class="tab-button" data-registry-route="dispatch">Dispatch Box</button>
+<button type="button" class="tab-button" data-registry-route="documents">Document Box</button>
+<button class="tab-button hidden" id="reviewTabButton" type="button">Review Queue</button>
 </nav>
-<section id="vamDeskHome" aria-label="Registry navigation"><h2 id="vamDeskTitle">Imperial Campaign Desk</h2><div id="vamAdminDesk" class="hidden"><iframe id="vamAdminFrame" title="Administrative writing desk"></iframe><button id="vamAdminFallback" type="button" onclick="vamAdminClassic()">Registry navigation</button></div><div id="vamDeskStaff"><div class="vam-bureau"><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Personnel</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Regiment / Unit Roster</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot supreme-only hidden"><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span><span class="vam-knob" aria-hidden="true"></span></button></div></div><div id="vamJurisdictionCompartment" class="vam-drawer-slot hidden"><button type="button" class="vam-compartment" data-vam-tab="jurisdiction" onclick="vamDeskSelect(this)"><span class="vam-plate">Roster &amp; Template Drawer</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment vam-cupboard" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Account Administration Registry</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-bank"><div class="vam-pigeonholes" aria-hidden="true"><span></span><span></span><span></span></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="staff" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Desk</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="review" onclick="vamDeskSelect(this)"><span class="vam-plate">Review Queue</span><span class="vam-knob" aria-hidden="true"></span></button></div><div class="vam-drawer-slot"><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Updates</span><span class="vam-knob" aria-hidden="true"></span></button></div></div></div><div class="vam-writing-edge" aria-hidden="true"></div></div><div id="vamDeskGuest" class="hidden"><iframe id="vamGuestFrame" title="Public records 3D desk" data-src="guest-engine.html?v=0.2.2" style="width:100%;height:100%;min-height:0;border:0;display:block" ></iframe></div><p id="vamDeskNotice" role="status">Select a compartment.</p></section>
-
+<section id="vamDeskHome" aria-label="Registry navigation">
+<h2 id="vamDeskTitle">Imperial Campaign Desk</h2>
+<div id="vamAdminDesk" class="hidden">
+<iframe id="vamAdminFrame" title="Campaign writing desk"></iframe>
+<button id="vamAdminFallback" type="button" onclick="vamAdminClassic()">Desk navigation</button>
+<div id="deskOtherCompartments" hidden><button type="button" class="secondary-btn" onclick="deskOpenCompartment('colours')">Flag Storage</button></div>
+<section id="deskDocumentPicker" aria-label="Documents in the selected compartment" hidden></section>
+</div>
+<div id="vamDeskStaff"><div id="deskClassicShelves">
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment desk-book desk-red" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Red Book · Personnel</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment desk-book desk-blue" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Blue Book · Order of Battle</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Official Updates</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Accounts</span></button></div>
+<div class="desk-select-item" id="vamJurisdictionCompartment" hidden><button type="button" class="vam-compartment" data-vam-tab="jurisdiction" onclick="vamDeskSelect(this)"><span class="vam-plate">Roster &amp; Template</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="archive" onclick="vamDeskSelect(this)"><span class="vam-plate">Service Archive</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="manuals" onclick="vamDeskSelect(this)"><span class="vam-plate">Manuals</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="commission" onclick="vamDeskSelect(this)"><span class="vam-plate">Commission &amp; Rank</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="receipt" onclick="vamDeskSelect(this)"><span class="vam-plate">Commission Receipt</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="departure" onclick="vamDeskSelect(this)"><span class="vam-plate">Discharge &amp; Resignation</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="pending" onclick="vamDeskSelect(this)"><span class="vam-plate">Pending Authorisation</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="forms" onclick="vamDeskSelect(this)"><span class="vam-plate">Forms &amp; Circulars</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="dispatch" onclick="vamDeskSelect(this)"><span class="vam-plate">Dispatch Box</span></button></div>
+<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="documents" onclick="vamDeskSelect(this)"><span class="vam-plate">Document Box</span></button></div>
+</div></div>
+<div id="vamDeskGuest" class="hidden"><iframe id="vamGuestFrame" title="Public records desk" data-src="guest-engine.html?v=0.2.2" style="width:100%;height:100%;min-height:0;border:0;display:block"></iframe></div>
+<p id="vamDeskNotice" role="status">Select a book or compartment.</p>
+</section>
 
 <main>
 <button type="button" id="vamReturnDesk" aria-label="Return to desk" title="Return to desk" onclick="vamDeskClose()">×</button>
+<nav id="deskBookTabs" class="desk-tab-row" aria-label="Book sections" hidden></nav>
 
 <!-- =====================================================
      PERSONNEL TAB
@@ -2571,7 +2625,7 @@ oninput="renderPersonnel()">
 </div>
 
 
-<div id="passportPanel" class="passport">
+<span id="deskPassportAnchor" hidden></span><div id="passportPanel" class="passport">
 
 <div class="empty-message">
 Select a personnel record to open the service passport.
@@ -2603,7 +2657,7 @@ Select a personnel record to open the service passport.
 IMPERIAL FORMATIONS
 </div>
 
-<h2>Regiment / Unit Roster</h2>
+<h2 id="deskFormationTitle">Order of Battle</h2>
 
 </div>
 
@@ -2611,6 +2665,7 @@ IMPERIAL FORMATIONS
 </div>
 
 
+<div id="deskFormationAdmin" hidden>
 <!-- STAFF-ONLY UNIT CREATION RECORDER -->
 
 <div class="unit-recorder staff-only hidden">
@@ -2787,6 +2842,7 @@ Enter
   <div id="unitTitleEditorMessage" class="quick-feedback" aria-live="polite"></div>
 </div>
 
+</div>
 <div id="korpsRosterTable" class="unit-roster-section"></div>
 <div id="unitRosterTable">
 </div>
@@ -2804,14 +2860,14 @@ Enter
 <div class="section-header">
 <div>
 <div class="small-title">IMPERIAL REGISTRY BULLETIN</div>
-<h2>Updates</h2>
+<h2>Official Updates</h2>
 </div>
 </div>
 
-<div id="updateAdminEditor" class="update-admin-editor admin-only hidden">
-<div class="small-title">ADMINISTRATOR PUBLISHING</div>
+<div id="updateAdminEditor" class="update-admin-editor supreme-only hidden">
+<div class="small-title">CHANCELLERY PUBLISHING</div>
 <h2>Publish Registry Update</h2>
-<p class="quick-recorder-help">Administrators may edit the public update content and set the current website version displayed at the bottom-right of the registry.</p>
+<p class="quick-recorder-help">The Founder and Tsar can publish updates and set the displayed website version.</p>
 <div class="update-editor-grid">
 <label>Update Title
 <input id="updateTitleInput" type="text" placeholder="e.g. Registry Update">
@@ -3231,7 +3287,7 @@ The selected date and note will be stored with the rank, medal or title record.
 
 
 <!-- Administrative Foundation V0.4.0 -->
-<section id="jurisdictionTab" class="tab-content">
+<section id="jurisdictionTab" class="tab-content desk-work-panel">
     <div class="section-header"><div><div class="small-title">ASSIGNED JURISDICTION</div><h2>Roster &amp; Template Drawer</h2></div></div>
     <div class="account-management">
         <p id="jurisdictionStatus" role="status" aria-live="polite"></p>
@@ -3240,11 +3296,21 @@ The selected date and note will be stored with the rank, medal or title record.
             <button id="jurisdictionExport" class="secondary-btn" type="button" onclick="downloadAssignedRoster()" disabled>Download Roster (Excel)</button>
         </div>
         <div id="jurisdictionRoster"></div>
+        <p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div>
     </div>
 </section>
 
+<section id="archiveTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Service Archive</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="manualsTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Manuals</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="commissionTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Commission &amp; Rank</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="receiptTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Commission Receipt</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="departureTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Discharge &amp; Resignation</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="pendingTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Pending Authorisation</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="formsTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Forms &amp; Circulars</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="dispatchTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Dispatch Box</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
+<section id="documentsTab" class="tab-content desk-work-panel"><div class="section-header"><h2>Document Box</h2></div><p data-desk-status role="status" aria-live="polite"></p><div data-desk-content></div></section>
 <section id="founderAccountsTab" class="tab-content">
-    <div class="section-header"><div><div class="small-title">IMPERIAL ADMINISTRATION</div><h2>Account Administration Registry</h2></div></div>
+    <div class="section-header"><div><div class="small-title">IMPERIAL ADMINISTRATION</div><h2>Staff Accounts</h2></div></div>
     <div class="account-management">
         <details id="registryAccountCreate">
             <summary>Establish an Account</summary>
@@ -3768,7 +3834,7 @@ function regimentRobloxLinkDisplay(unit) {
     try { link = parseRegimentRobloxLink(unit.robloxGroupLink).robloxGroupLink; } catch {}
     if (link) { const a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "View Link"; a.style.setProperty("color", "#0000ee", "important"); item.append(a); }
     else { const span = document.createElement("span"); span.textContent = "Roblox Group Link Unavailable"; item.append(span); }
-    const threshold = document.createElement("div"); threshold.textContent = "Minimum rank: " + regimentOfficerThreshold(unit); item.append(threshold);
+    if(canManageRegistry()) { const threshold = document.createElement("div"); threshold.textContent = "Minimum rank: " + regimentOfficerThreshold(unit); item.append(threshold); }
     return item;
 }
 function parseRegimentOfficerThreshold(value) {
@@ -3892,7 +3958,7 @@ supabase.createClient(
 /* The authenticated user's staff profile from staff_profiles */
 
 let currentStaffProfile = null;
-const REGISTRY_BUILD_VERSION = "0.4.0.1";
+const REGISTRY_BUILD_VERSION = "0.5.0";
 const STAFF_PROFILE_FIELDS = "id, account_name, display_name, role, active, is_founder, administrative_classification, jurisdiction_regiment_id, jurisdiction_korps_id, account_revision";
 
 function isRegistryStaff() {
@@ -3971,7 +4037,18 @@ function personnelEditorStamp(person){
    LOAD DATA
    ========================================================= */
 
-let personnel = JSON.parse(localStorage.getItem("vamPersonnel")) || defaultPersonnel;
+function publicCoreCacheRows(rows) {
+    return (Array.isArray(rows) ? rows : []).map(row => {
+        const safe = {...row};
+        delete safe.robloxOfficerThreshold;
+        if(safe.robloxCommissionVerification) {
+            safe.robloxCommissionVerification = {...safe.robloxCommissionVerification};
+            delete safe.robloxCommissionVerification.threshold;
+        }
+        return safe;
+    });
+}
+let personnel = publicCoreCacheRows(JSON.parse(localStorage.getItem("vamPersonnel")) || defaultPersonnel);
 
 let auditLog = [];
 let auditError = "";
@@ -3982,7 +4059,7 @@ function compareUnitsByType(a,b) { return unitTypeRank(a) - unitTypeRank(b) || S
 function unitTypeOptions(selected) { return UNIT_TYPES.map(type => `<option value="${type}" ${type === selected ? "selected" : ""}>${type}</option>`).join(""); }
 
 let unitRoster =
-JSON.parse(localStorage.getItem("vamUnitRoster"))
+publicCoreCacheRows(JSON.parse(localStorage.getItem("vamUnitRoster")))
 || [];
 
 let recordFlags =
@@ -4003,53 +4080,1139 @@ localStorage.getItem("vamSiteVersion")
    ========================================================= */
 
 
-let vamDeskToken=0, vamDeskBusy=false;
-// Warm the public guest engine after the entrance page has loaded.
-function vamPreloadGuest(){const f=document.getElementById('vamGuestFrame');if(!f||f.getAttribute('src')||navigator.connection?.saveData||document.hidden||/^(2g|slow-2g)$/.test(navigator.connection?.effectiveType||''))return;f.src=f.dataset.src;}
-window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestIdleCallback(vamPreloadGuest,{timeout:1800});else setTimeout(vamPreloadGuest,350);},{once:true});
+cacheRegistryCoreData();
+let vamDeskToken = 0, vamDeskBusy = false;
+let vamGuestReady = false, vamGuestFailure = null, vamGuestPending = false;
+let vamAdminReady = false, vamAdminClassicMode = false, vamAdminTimer = null;
+let deskOpenRoute = '', deskBook = '', deskFormationMode = 'battle';
+let deskPicker = null, deskPrepared = null;
+const deskRoutes = {
+    personnel: 'Personnel', ranks: 'Order of Battle', staff: 'Staff Desk',
+    updates: 'Official Updates', colours: 'Flag Storage', founderAccounts: 'Staff Accounts',
+    jurisdiction: 'Roster & Template', archive: 'Service Archive', manuals: 'Manuals',
+    commission: 'Commission & Rank', receipt: 'Commission Receipt',
+    departure: 'Discharge & Resignation', pending: 'Pending Authorisation',
+    forms: 'Forms & Circulars', dispatch: 'Dispatch Box', documents: 'Document Box'
+};
+const deskObjects = {
+    13:'personnel', 29:'ranks', 47:'receipt', 48:'commission', 49:'departure',
+    50:'pending', 76:'updates', 77:'jurisdiction', 79:'archive', 80:'forms',
+    82:'manuals', 103:'dispatch', 105:'founderAccounts', 137:'documents'
+};
+const deskPickerRoutes = new Set(['forms','pending','dispatch']);
 
-let vamGuestReady=false, vamGuestFailure=null, vamGuestPending=false;
-window.addEventListener('message',e=>{const f=document.getElementById('vamGuestFrame');if(e.origin!==location.origin||e.source!==f?.contentWindow)return;if(e.data?.vamGuest==='ready'){vamGuestReady=true;vamGuestFailure=null;}else if(e.data?.vamGuest==='failed'){vamGuestFailure=e.data.message||'Guest desk unavailable';}});
-async function vamAwaitGuest(){const f=document.getElementById('vamGuestFrame');if(vamGuestFailure){vamGuestFailure=null;vamGuestReady=false;f.src=f.dataset.src;}else if(!f.getAttribute('src'))f.src=f.dataset.src;const start=Date.now(),token=vamDeskToken;while(!vamGuestReady){if(token!==vamDeskToken)return false;if(vamGuestFailure||Date.now()-start>120000)throw Error(vamGuestFailure||'Guest desk preparation timed out');await new Promise(resolve=>setTimeout(resolve,80));}return token===vamDeskToken;}
-function vamOriginalTab(name){return [...document.querySelectorAll('.nav-tabs .tab-button')].find(b=>b.getAttribute('onclick')===`openTab('${name}',this)`);}
-
-let vamAdminReady=false,vamAdminClassicMode=false,vamAdminTimer=null;
-function vamAdminEligible(){return canManageRegistry();}
-function vamAdminPermissions(){return ['personnel','ranks','staff','review','founderAccounts','colours','updates'].filter(t=>{const b=vamOriginalTab(t);return b&&!b.classList.contains('hidden')&&(t!=='founderAccounts'||founderAccountsAuthorized());});}
-function vamAdminClassic(){vamAdminClassicMode=true;document.getElementById('registryPage').classList.remove('vam-admin-3d');document.getElementById('vamAdminDesk').classList.add('hidden');document.getElementById('vamDeskStaff').classList.remove('hidden');}
-function vamAdminHome(){const f=document.getElementById('vamAdminFrame'),p=document.getElementById('registryPage');if(!vamAdminEligible()||vamAdminClassicMode){p.classList.remove('vam-admin-3d');document.getElementById('vamAdminDesk').classList.add('hidden');return;}if(!f.getAttribute('src')){f.src='./admin-engine.html?v=0.3.0';clearTimeout(vamAdminTimer);vamAdminTimer=setTimeout(()=>{if(!vamAdminReady&&vamAdminEligible())vamAdminClassic();},180000);}if(vamAdminReady){p.classList.add('vam-admin-3d');document.getElementById('vamAdminDesk').classList.remove('hidden');document.getElementById('vamDeskStaff').classList.add('hidden');f.contentWindow.postMessage({vamAdmin:'permissions',tabs:vamAdminPermissions()},location.origin);f.contentWindow.postMessage({vamAdmin:'close'},location.origin);}}
-window.addEventListener('message',async e=>{const f=document.getElementById('vamAdminFrame'),p=document.getElementById('registryPage');if(e.origin!==location.origin||e.source!==f.contentWindow||!vamAdminEligible()||!p.classList.contains('active'))return;if(e.data?.vamAdmin==='ready'){vamAdminReady=true;clearTimeout(vamAdminTimer);if(p.classList.contains('vam-home'))vamAdminHome();}else if(e.data?.vamAdmin==='failed'){console.error(e.data.message);vamAdminClassic();}else if(e.data?.vamAdmin==='open'&&p.classList.contains('vam-home')&&!vamAdminClassicMode){const t=e.data.tab;if(!vamAdminPermissions().includes(t))return;try{await openTab(t,vamOriginalTab(t));if(t==='staff'&&e.data.id===77)document.getElementById('bulkPersonnelImport')?.scrollIntoView();}catch(err){console.error(err);f.contentWindow.postMessage({vamAdmin:'close'},location.origin);}}});
-
-function vamDeskHome(){
- vamDeskToken++;vamDeskBusy=false;
- const page=document.getElementById('registryPage');page.classList.add('vam-home');page.classList.toggle('vam-guest-role',userRole==='guest');page.querySelector('main').classList.remove('vam-arrive','vam-depart');
- document.getElementById('vamDeskStaff').classList.toggle('hidden',userRole!=='staff');
- document.getElementById('vamDeskGuest').classList.toggle('hidden',userRole!=='guest');
- document.getElementById('vamDeskTitle').textContent=userRole==='guest'?'Public Records Access':'Imperial Campaign Desk';
- document.querySelectorAll('#vamDeskHome [data-vam-tab]').forEach(b=>{b.classList.remove('vam-opening');const old=vamOriginalTab(b.dataset.vamTab);b.disabled=!old||old.classList.contains('hidden');b.title=b.disabled?'Restricted access':'';});
- document.getElementById('vamDeskNotice').textContent=userRole==='guest'?'Select a register to consult its records.':'Select an authorised compartment.';
- if(userRole==='guest'){const f=document.getElementById('vamGuestFrame');if(!f.getAttribute('src'))f.src=f.dataset.src;else f.contentWindow.postMessage({vamGuest:'close'},location.origin);}
- vamAdminHome();
- window.scrollTo(0,0);
+function vamOriginalTab(name) {
+    return document.querySelector('.nav-tabs [data-registry-route="' + (Object.hasOwn(deskRoutes,name) ? name : 'invalid') + '"]');
 }
-async function vamDeskSelect(b){
- if(vamDeskBusy||b.disabled)return;const old=vamOriginalTab(b.dataset.vamTab);if(!old||old.classList.contains('hidden'))return;
- const token=++vamDeskToken;vamDeskBusy=true;b.classList.add('vam-opening');document.getElementById('vamDeskNotice').textContent='Retrieving register…';
- try{await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:350));if(token!==vamDeskToken||!document.getElementById('registryPage').classList.contains('active'))return;await openTab(b.dataset.vamTab,old);if(token===vamDeskToken&&document.getElementById('registryPage').classList.contains('vam-home'))document.getElementById('vamDeskNotice').textContent='Access unavailable.';}
- catch(e){console.error(e);document.getElementById('vamDeskNotice').textContent='Unable to open register. Please try again.';}
- finally{if(token===vamDeskToken){vamDeskBusy=false;b.classList.remove('vam-opening');}}
+function deskOffice() {
+    return isRegistryStaff() ? currentStaffProfile.administrative_classification : '';
 }
-window.addEventListener('message',async e=>{const f=document.getElementById('vamGuestFrame');if(e.origin!==location.origin||e.source!==f.contentWindow||e.data?.vamGuest!=='open'||userRole!=='guest'||!document.getElementById('registryPage').classList.contains('active')||!document.getElementById('registryPage').classList.contains('vam-home'))return;const tab=e.data.tab;if(!['personnel','ranks','updates'].includes(tab))return;const b=vamOriginalTab(tab);if(!b||b.classList.contains('hidden'))return;try{await openTab(tab,b)}catch(err){console.error(err);f.contentWindow.postMessage({vamGuest:'close'},location.origin)}});
-function vamDeskWork(){const page=document.getElementById('registryPage');if(!page.classList.contains('active'))return;page.classList.remove('vam-home');const main=page.querySelector('main');main.classList.remove('vam-arrive','vam-depart');void main.offsetWidth;main.classList.add('vam-arrive');window.scrollTo(0,0);}
+function deskCanOpen(route) {
+    if(userRole !== 'guest' && !isRegistryStaff()) return false;
+    if(['personnel','ranks','updates'].includes(route)) return true;
+    if(userRole === 'guest') return false;
+    const office = deskOffice();
+    if(route === 'staff') return canManageRegistry();
+    if(['colours','founderAccounts','pending','forms'].includes(route)) return canImplementPersonnel();
+    if(['receipt','jurisdiction','departure'].includes(route)) return hasAssignedOffice();
+    if(route === 'commission') return office === 'Officer';
+    if(route === 'archive') return true;
+    if(['manuals','dispatch'].includes(route)) return ['Founder','Tsar','Administrator','Officer','Adjutant'].includes(office);
+    if(route === 'documents') return canImplementPersonnel() || hasAssignedOffice() || office === 'Administrator';
+    return false;
+}
+function vamAdminEligible() {
+    return ['Founder','Tsar','Administrator','Officer','Adjutant'].includes(deskOffice());
+}
+function vamAdminPermissions() {
+    return Object.keys(deskRoutes).filter(deskCanOpen);
+}
+function deskEngine(payload) {
+    if(!vamAdminReady || vamAdminClassicMode || !vamAdminEligible()) return;
+    document.getElementById('vamAdminFrame').contentWindow?.postMessage(payload,location.origin);
+}
+function deskResetPicker() {
+    deskPicker = null;
+    const panel = document.getElementById('deskDocumentPicker');
+    panel.hidden = true;
+    panel.replaceChildren();
+}
+function deskRefreshEntries() {
+    document.querySelectorAll('#vamDeskHome [data-vam-tab]').forEach(button => {
+        const allowed = deskCanOpen(button.dataset.vamTab);
+        button.disabled = !allowed;
+        button.closest('.desk-select-item').hidden = !allowed;
+    });
+    document.getElementById('deskOtherCompartments').hidden = !canImplementPersonnel();
+}
+function vamAdminClassic() {
+    vamAdminClassicMode = true;
+    deskResetPicker();
+    document.getElementById('registryPage').classList.remove('vam-admin-3d');
+    document.getElementById('vamAdminDesk').classList.add('hidden');
+    document.getElementById('vamDeskStaff').classList.remove('hidden');
+}
+function vamAdminHome() {
+    const frame = document.getElementById('vamAdminFrame');
+    const page = document.getElementById('registryPage');
+    if(!vamAdminEligible() || vamAdminClassicMode) {
+        page.classList.remove('vam-admin-3d');
+        document.getElementById('vamAdminDesk').classList.add('hidden');
+        return;
+    }
+    const layout = hasAssignedOffice() ? 'field' : 'headquarters';
+    const source = './admin-engine.html?v=0.5.0&layout='+layout;
+    if(frame.getAttribute('src')!==source) {
+        vamAdminReady = false;
+        page.classList.remove('vam-admin-3d');
+        document.getElementById('vamAdminDesk').classList.add('hidden');
+        frame.src = source;
+        clearTimeout(vamAdminTimer);
+        vamAdminTimer = setTimeout(() => { if(!vamAdminReady && vamAdminEligible()) vamAdminClassic(); }, 45000);
+    }
+    if(vamAdminReady) {
+        page.classList.add('vam-admin-3d');
+        document.getElementById('vamAdminDesk').classList.remove('hidden');
+        document.getElementById('vamDeskStaff').classList.add('hidden');
+        deskEngine({vamAdmin:'permissions',tabs:vamAdminPermissions()});
+        deskEngine({vamAdmin:'visibility',visible:true});
+    }
+}
+function vamDeskHome() {
+    vamDeskToken++;
+    vamDeskBusy = false;
+    deskBook = '';
+    deskOpenRoute = '';
+    deskResetPicker();
+    const page = document.getElementById('registryPage');
+    page.classList.add('vam-home');
+    page.classList.toggle('vam-guest-role',userRole==='guest'&&vamGuestReady);
+    page.querySelector('main').classList.remove('vam-arrive','vam-depart');
+    document.getElementById('vamDeskStaff').classList.toggle('hidden',userRole==='guest'&&vamGuestReady);
+    document.getElementById('vamDeskGuest').classList.toggle('hidden',userRole!=='guest'||!vamGuestReady);
+    document.getElementById('vamDeskTitle').textContent = userRole==='guest' ? 'Public Records Access' : 'Imperial Campaign Desk';
+    document.getElementById('vamDeskNotice').textContent = 'Select a book or compartment.';
+    deskRefreshEntries();
+    if(userRole==='guest'&&vamGuestReady) document.getElementById('vamGuestFrame').contentWindow?.postMessage({vamGuest:'close'},location.origin);
+    vamAdminHome();
+    window.scrollTo(0,0);
+}
+async function vamAwaitGuest() {
+    const frame = document.getElementById('vamGuestFrame');
+    if(vamGuestFailure || !frame.getAttribute('src')) {
+        vamGuestFailure = null;
+        vamGuestReady = false;
+        frame.src = frame.dataset.src;
+    }
+    const started = performance.now();
+    while(!vamGuestReady && !vamGuestFailure && performance.now()-started<12000) {
+        await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    return true;
+}
+function deskWorkButtons() {
+    const wrapper = document.getElementById('deskBookTabs');
+    wrapper.replaceChildren();
+    wrapper.hidden = !deskBook;
+    const add = (label,active,click) => {
+        const button = document.createElement('button');
+        button.type='button';button.textContent=label;button.className='secondary-btn';
+        button.setAttribute('aria-pressed',String(active));
+        button.onclick=click;wrapper.append(button);
+    };
+    if(deskBook==='red') {
+        add('Personnel',deskOpenRoute==='personnel',()=>openTab('personnel',vamOriginalTab('personnel')));
+        if(deskCanOpen('staff')) add('Staff Desk',deskOpenRoute==='staff',()=>openTab('staff',vamOriginalTab('staff')));
+    }
+    if(deskBook==='blue') {
+        add('Order of Battle',deskFormationMode==='battle',()=>deskShowFormation('battle'));
+        if(canManageRegistry()) add('Regiment / Unit Administration',deskFormationMode==='administration',()=>deskShowFormation('administration'));
+    }
+}
+function deskShowFormation(mode) {
+    if(deskBook!=='blue' || (mode==='administration' && !canManageRegistry())) return;
+    deskFormationMode = mode;
+    document.getElementById('deskFormationAdmin').hidden = mode!=='administration';
+    document.getElementById('deskFormationTitle').hidden = mode!=='administration';
+    document.getElementById('deskFormationTitle').textContent = 'Regiment / Unit Administration';
+    renderUnitRoster();
+    deskWorkButtons();
+}
+async function vamDeskSelect(button) {
+    if(vamDeskBusy || button.disabled) return;
+    const route = button.dataset.vamTab;
+    const token = ++vamDeskToken;
+    vamDeskBusy = true;
+    button.classList.add('vam-opening');
+    try {
+        await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260));
+        if(token===vamDeskToken) await deskOpenCompartment(route);
+    } finally {
+        button.classList.remove('vam-opening');
+        if(token===vamDeskToken) vamDeskBusy=false;
+    }
+}
+async function deskOpenCompartment(route) {
+    if(!deskCanOpen(route)) return false;
+    deskBook = route==='personnel' ? 'red' : route==='ranks' ? 'blue' : '';
+    if(deskBook==='blue') deskFormationMode='battle';
+    return openTab(route,vamOriginalTab(route));
+}
+function vamDeskWork() {
+    const page = document.getElementById('registryPage');
+    if(!page.classList.contains('active')) return;
+    page.classList.remove('vam-home');
+    page.querySelector('main').classList.remove('vam-depart');
+    deskEngine({vamAdmin:'visibility',visible:false});
+    window.scrollTo(0,0);
+}
+async function vamDeskClose() {
+    if(!document.getElementById('registryPage').classList.contains('active')) return;
+    deskResetPicker();
+    deskEngine({vamAdmin:'visibility',visible:true});
+    deskEngine({vamAdmin:'close'});
+    vamDeskHome();
+}
+async function openTab(name,button) {
+    if(!deskCanOpen(name) || button!==vamOriginalTab(name) || !button) return false;
+    if(['personnel','staff'].includes(name) && deskBook!=='red') return false;
+    if(name==='ranks' && deskBook!=='blue') return false;
+    if(!['personnel','staff','ranks'].includes(name)) deskBook='';
+    const identity = currentStaffProfile?.id || userRole;
+    const token = ++vamDeskToken;
+    try {
+        if(name==='colours') {
+            if(!flagAdmin() || !await flagLoad() || !flagAdmin()) return false;
+            flagStorage();
+        }
+        if(name==='ranks') await loadFormationFlags();
+        if(name==='personnel' && hasAssignedOffice()) await deskRequireWorkState();
+        if(name==='founderAccounts') {
+            const check = await supabaseClient.rpc('registry_mfa_access_ok');
+            if(check.error || check.data!==true || !founderAccountsAuthorized()) return false;
+        }
+        if(token!==vamDeskToken || identity!==(currentStaffProfile?.id || userRole) || !deskCanOpen(name)) return false;
+        deskOpenRoute = name;
+        document.querySelectorAll('main > .tab-content').forEach(tab => tab.classList.toggle('active',tab.id===name+'Tab'));
+        document.querySelectorAll('.nav-tabs .tab-button').forEach(tab => tab.classList.toggle('active',tab===button));
+        if(name==='ranks') deskShowFormation(deskFormationMode);
+        if(name==='updates') renderRegistryUpdates();
+        deskWorkButtons();
+        vamDeskWork();
+        if(name==='founderAccounts') await renderFounderAccounts();
+        if(name==='staff') await loadSharedAudit();
+        if(name==='jurisdiction') await renderAssignedRoster();
+        if(deskPanelRenderers[name] && deskOpenRoute===name) await deskRenderPanel(name);
+        return true;
+    } catch(error) {
+        if(token===vamDeskToken) {
+            const status = document.getElementById('vamDeskNotice');
+            status.textContent=error?.message || 'The compartment could not be opened.';
+            deskEngine({vamAdmin:'close'});
+        }
+        return false;
+    } finally {
+        vamDeskBusy=false;
+    }
+}
 
-async function vamDeskClose(){
- const page=document.getElementById('registryPage'),main=page.querySelector('main');
- if(!page.classList.contains('active')||page.classList.contains('vam-home')||main.classList.contains('vam-depart'))return;
- const token=++vamDeskToken;vamDeskBusy=true;
- main.classList.remove('vam-arrive');void main.offsetWidth;main.classList.add('vam-depart');
- await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:650));
- if(token===vamDeskToken&&page.classList.contains('active'))vamDeskHome();
+window.addEventListener('message',async event => {
+    if(event.origin!==location.origin) return;
+    const payload=event.data;
+    if(!payload || typeof payload!=='object') return;
+    const guest=document.getElementById('vamGuestFrame'), admin=document.getElementById('vamAdminFrame');
+    const page=document.getElementById('registryPage');
+    if(event.source===guest.contentWindow) {
+        if(payload.vamGuest==='ready') vamGuestReady=true;
+        if(payload.vamGuest==='failed') vamGuestFailure=payload.message || 'Public desk could not load.';
+        if(userRole==='guest'&&page.classList.contains('active')&&page.classList.contains('vam-home')) {
+            if(payload.vamGuest==='ready') vamDeskHome();
+            if(payload.vamGuest==='open'&&['personnel','ranks','updates'].includes(payload.tab)) await deskOpenCompartment(payload.tab);
+        }
+        return;
+    }
+    if(event.source!==admin.contentWindow || !vamAdminEligible() || !page.classList.contains('active')) return;
+    if(payload.vamAdmin==='ready') {
+        vamAdminReady=true;
+        clearTimeout(vamAdminTimer);
+        if(page.classList.contains('vam-home')) vamAdminHome();
+        return;
+    }
+    if(payload.vamAdmin==='failed') { vamAdminClassic(); return; }
+    if(vamAdminClassicMode || !page.classList.contains('vam-home')) return;
+    const route=deskObjects[payload.id];
+    if(payload.vamAdmin==='choose' && deskPickerRoutes.has(route) && deskCanOpen(route)) {
+        await deskShowPicker(payload.id,route);
+    } else if(payload.vamAdmin==='selectDocument' && deskPicker?.id===payload.id) {
+        deskPicker.select?.(payload.index);
+    } else if(payload.vamAdmin==='taken' && deskPicker?.id===payload.id && deskPicker.request===payload.request) {
+        const saved=deskPicker;
+        deskResetPicker();
+        deskSelectedDocument=saved.document;
+        await deskOpenCompartment(saved.route);
+    } else if(payload.vamAdmin==='open' && route&&!deskPickerRoutes.has(route)&&deskCanOpen(route)) {
+        await deskOpenCompartment(route);
+    } else if(payload.vamAdmin==='filed' && deskPrepared?.nonce===payload.nonce && deskCanOpen('documents')) {
+        await deskFilePreparedDocument();
+    } else if(payload.vamAdmin==='ritualCancelled' && deskPrepared?.nonce===payload.nonce) {
+        deskPrepared=null;
+    }
+});
+
+let deskUiEpoch=0, deskSelectedDocument=null, deskWorkState=null;
+function deskNode(tag,text,className) {
+    const node = document.createElement(tag);
+    if(text!==undefined && text!==null) node.textContent=String(text);
+    if(className) node.className=className;
+    return node;
 }
+function deskButton(text,handler,primary=false) {
+    const button=deskNode('button',text,primary?'primary-btn':'secondary-btn');
+    button.type='button';
+    button.addEventListener('click',handler);
+    return button;
+}
+function deskField(label,control) {
+    const node=deskNode('label',label);
+    node.append(control);
+    return node;
+}
+function deskFieldInput(type='text',value='',max=160) {
+    const field=document.createElement(type==='textarea'?'textarea':'input');
+    if(type!=='textarea') field.type=type;
+    field.value=value??'';
+    if(type==='text'||type==='textarea') field.maxLength=max;
+    return field;
+}
+function deskSelect(items,initial='') {
+    const field=document.createElement('select');
+    for(const [value,label] of items) field.append(new Option(label,value));
+    field.value=initial;
+    if(field.selectedIndex<0) field.selectedIndex=0;
+    return field;
+}
+function deskStatus(host,message,isError=false) {
+    const status=host.closest('.desk-work-panel')?.querySelector('[data-desk-status]')||host.querySelector('[data-desk-status]');
+    if(status) { status.textContent=message;status.classList.toggle('desk-error',isError); }
+}
+function deskNotice(host,message) {
+    host.append(deskNode('p',message,'desk-notice'));
+}
+async function deskRpc(name,args={}) {
+    const {data,error}=await supabaseClient.rpc('registry_v050_'+name,args);
+    if(error) throw new Error(error.message||'The Registry did not confirm this operation.');
+    return data;
+}
+function deskEpoch() { return [deskUiEpoch,currentStaffProfile?.id,userRole,deskOpenRoute].join('/'); }
+async function deskRun(host,button,action,success='') {
+    if(button.disabled) return;
+    const guard=deskEpoch();
+    button.disabled=true;
+    deskStatus(host,'');
+    try {
+        const value=await action(guard);
+        if(guard===deskEpoch()&&success) deskStatus(host,success);
+        return value;
+    } catch(error) {
+        if(guard===deskEpoch()) deskStatus(host,error.message,true);
+    } finally {
+        if(button.isConnected) button.disabled=false;
+    }
+}
+function deskWhenCurrent(expected,action) {
+    if(expected===deskEpoch()) action();
+}
+function deskRunForm(form,host,button,operation) {
+    button.type='submit';
+    form.addEventListener('submit',event=>{
+        event.preventDefault();
+        deskRun(host,button,operation);
+    });
+}
+function deskDate(value) {
+    if(!value) return '';
+    return new Date(value).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
+}
+const deskActions={
+    Username:'Username update',Transfer:'Regiment transfer',Award:'New award',Enlistment:'Enlistment',
+    Commission:'Commission',Promotion:'Promotion',Demotion:'Demotion',
+    Discharge:'Discharge',Resignation:'Resignation'
+};
+function deskActionLabel(action) { return deskActions[action]||action; }
+function deskUnitLabel(id) { return unitRoster.find(unit=>String(unit.id)===id)?.title || id || 'Former regiment'; }
+function deskHumanList(rows,headers,makeRow) {
+    const container=deskNode('div',null,'desk-table-scroll');
+    const table=document.createElement('table');
+    const headings=table.createTHead().insertRow();
+    headers.forEach(header=>headings.append(deskNode('th',header)));
+    const body=table.createTBody();
+    for(const row of rows) {
+        const tr=body.insertRow();
+        for(const cell of makeRow(row)) tr.insertCell().append(cell instanceof Node?cell:document.createTextNode(cell??''));
+    }
+    container.append(table);
+    return container;
+}
+function deskSectionTabs(host,items,selected,change) {
+    const bar=deskNode('div',null,'desk-tab-row');
+    for(const [id,label] of items) {
+        const button=deskButton(label,()=>change(id));
+        button.setAttribute('aria-pressed',String(id===selected));
+        bar.append(button);
+    }
+    host.append(bar);
+}
+function deskClearWorkflows() {
+    deskUiEpoch++;
+    deskSelectedDocument=null;deskPrepared=null;deskWorkState=null;
+    const passport=document.getElementById('deskArchivePassport');
+    if(passport?.open) passport.close();
+    deskRestoreReadOnlyPassport();
+    document.querySelectorAll('[data-desk-content],[data-desk-status]').forEach(container=>container.replaceChildren());
+    deskResetPicker();
+}
+async function deskRenderPanel(route) {
+    const section=document.getElementById(route+'Tab');
+    const host=section?.querySelector('[data-desk-content]');
+    if(!host||route!==deskOpenRoute||!deskCanOpen(route)) return;
+    const epoch=++deskUiEpoch;
+    const guard=deskEpoch();
+    host.replaceChildren(deskNode('p','Loading…'));
+    try {
+        const content=await deskPanelRenderers[route](host,guard);
+        if(epoch===deskUiEpoch && guard===deskEpoch() && content) host.replaceChildren(content);
+    } catch(error) {
+        if(guard===deskEpoch()) host.replaceChildren(deskNode('p',error.message,'desk-error'));
+    }
+}
+async function deskRequireWorkState() {
+    deskWorkState=await deskRpc('work_state');
+    if(!deskWorkState) throw Error('Verify your staff session before continuing.');
+    return deskWorkState;
+}
+function deskReceiptNotice(host,status) {
+    if(status.receipt_valid) return;
+    deskNotice(host,'Renew your weekly Commission Receipt to draft, upload, or file work.');
+    host.append(deskButton('Open Commission Receipt',()=>deskOpenCompartment('receipt')));
+}
+
+function deskProfileButton(person) {
+    return deskButton('Open Profile',()=>deskOpenReadOnlyPassport(person.id));
+}
+function deskRestoreReadOnlyPassport() {
+    const panel=document.getElementById('passportPanel');
+    if(panel?.closest('#deskArchivePassport')) document.getElementById('deskPassportAnchor').after(panel);
+}
+function deskOpenReadOnlyPassport(personId) {
+    if(!personnel.some(p=>p.id===personId)) return;
+    const dialog=document.getElementById('deskArchivePassport');
+    document.getElementById('deskArchivePassportBody').append(document.getElementById('passportPanel'));
+    openPassport(personId);
+    if(!dialog.open) dialog.showModal();
+}
+async function deskArchivePanel() {
+    const content=deskNode('div');
+    let mode='people';
+    const search=deskFieldInput('search');
+    search.placeholder='Search names, ranks, or regiments';
+    const results=deskNode('div');
+    const header=deskNode('div');
+    const archivedUnit=u=>u.status==='Archived'||['archive','inactive'].includes(normalizeRobloxUsername(u.unitType))
+        ||normalizeRobloxUsername(u.title)==='archive';
+    const archivedPerson=p=>['inactive','archived','archive','discharged','resigned'].includes(normalizeRobloxUsername(p.status))
+        ||getLinkedPersonnelStatus(p)==='Inactive'||normalizeRobloxUsername(p.unit)==='archive'
+        ||unitRoster.some(u=>archivedUnit(u)&&normalizeRobloxUsername(u.title)===normalizeRobloxUsername(p.unit));
+    function draw() {
+        header.replaceChildren();
+        deskSectionTabs(header,[['people','Archived Personnel'],['units','Archived Regiments & Korps']],mode,value=>{mode=value;draw();});
+        results.replaceChildren();
+        const q=normalizeRobloxUsername(search.value);
+        const textMatch=values=>values.some(value=>normalizeRobloxUsername(value).includes(q));
+        if(mode==='people') {
+            const people=personnel.filter(p=>archivedPerson(p)&&textMatch([p.id,p.name,p.username,p.rank,p.unit]));
+            if(!people.length) return deskNotice(results,'No archived personnel match.');
+            results.append(deskHumanList(people,['Record','Personnel','Rank','Regiment / Unit','Service details'],p=>[
+                p.id,p.username||p.name,p.rank||'Unranked',p.unit||'—',deskProfileButton(p)
+            ]));
+        } else {
+            const unitList=unitRoster.filter(u=>archivedUnit(u)&&textMatch([u.title,u.commander,u.unitType]));
+            for(const unit of unitList) {
+                const details=document.createElement('details');
+                const people=personnel.filter(p=>normalizeRobloxUsername(p.unit)===normalizeRobloxUsername(unit.title));
+                details.append(deskNode('summary',unit.title+' · '+people.length+' personnel'),
+                    deskNode('p',[unit.unitType,unit.commander?'Commander '+unit.commander:'Commander unassigned',
+                        unit.date?'Recorded '+unit.date:''].filter(Boolean).join(' · ')));
+                if(people.length) details.append(deskHumanList(people,['Personnel','Rank','Service details'],p=>[p.username||p.name,p.rank||'—',deskProfileButton(p)]));
+                results.append(details);
+            }
+            for(const corps of korpsRecords.filter(k=>k.status==='Archived'&&textMatch([k.title,k.commander,k.unit_type]))) {
+                const details=document.createElement('details');
+                details.append(deskNode('summary',corps.title+' · Korps'),
+                    deskNode('p',[corps.unit_type,corps.commander?'Commander '+corps.commander:'Commander unassigned',corps.record_date].filter(Boolean).join(' · ')));
+                const names=korpsMemberships.filter(m=>m.korps_id===corps.id)
+                    .map(m=>deskUnitLabel(String(m.regiment_id)));
+                details.append(deskNode('p',names.length?names.join(' · '):'No linked regiments.'));
+                results.append(details);
+            }
+            if(!results.children.length) deskNotice(results,'No archived formations match.');
+        }
+    }
+    search.addEventListener('input',draw);
+    content.append(header,deskField('Search the archive',search),results);
+    draw();
+    return content;
+}
+async function deskReceiptPanel(host) {
+    const state=await deskRequireWorkState();
+    const content=deskNode('div',null,'desk-card');
+    content.append(deskNode('h2','Weekly Commission Receipt'),
+        deskNode('p','Reporting week beginning '+state.week+' (London time).'),
+        deskNode('p',state.receipt_valid?'Your receipt is current.':'Renew your receipt to resume administrative work.'));
+    if(!state.receipt_valid) {
+        const button=deskButton('Renew receipt',()=>deskRun(host,button,async guard=>{
+            await deskRpc('renew_receipt');
+            deskWhenCurrent(guard,()=>deskRenderPanel('receipt'));
+        }),true);
+        content.append(button);
+    }
+    return content;
+}
+function deskLineValue(row) {
+    if(row.action==='Transfer') return deskUnitLabel(row.value);
+    if(row.action==='Enlistment') return (row.details?.rank||'')+' · '+row.value;
+    if(['Commission','Promotion','Demotion'].includes(row.action)) {
+        return (row.original_rank||'Unranked')+' → '+row.value;
+    }
+    return row.value;
+}
+function deskPacketSummary(packet,host,state,route) {
+    const details=document.createElement('details');
+    details.className='desk-card';
+    details.open=deskSelectedDocument?.id===packet.id || packet.state==='Draft';
+    details.append(deskNode('summary',packet.title+' · '+packet.state+' · '+packet.lines.length+' actions'));
+    details.append(deskNode('p',[packet.unit||'Former regiment',packet.week?'Filed week '+packet.week:'',
+        packet.submitted?'Submitted '+deskDate(packet.submitted):''].filter(Boolean).join(' · ')));
+    if(packet.note) details.append(deskNode('p',packet.note,'desk-notice'));
+    details.append(deskHumanList(packet.lines,['Person','Action','Proposed value','Reason','Entered by','Record'],line=>{
+        let action=line.recorded_person_id||'';
+        if(packet.state==='Approved' && line.recorded_person_id && personnel.some(p=>p.id===line.recorded_person_id)) {
+            action=deskProfileButton({id:line.recorded_person_id});
+        }
+        if(packet.state==='Draft'&&line.mine&&state.receipt_valid) {
+            const withdraw=deskButton('Withdraw',()=>deskRun(host,withdraw,async guard=>{
+                await deskRpc('withdraw',{p_line:line.id});
+                deskWhenCurrent(guard,()=>deskRenderPanel(route));
+            }));
+            action=withdraw;
+        }
+        return [line.person,deskActionLabel(line.action),deskLineValue(line),line.reason,line.entered_by||'Registry account',action];
+    }));
+    if(packet.state==='Draft') {
+        const weekly=packet.kind==='Weekly';
+        const eligible=state.receipt_valid && (!weekly||state.sunday);
+        const submit=deskButton(weekly?'File weekly list':'Submit for authorisation',()=>deskRun(host,submit,async guard=>{
+            await deskRpc('submit',{p_packet:packet.id});
+            deskWhenCurrent(guard,()=>deskRenderPanel(route));
+        }),true);
+        submit.disabled=!eligible;
+        details.append(submit);
+        if(!eligible&&weekly&&!state.sunday) deskNotice(details,'Weekly lists can be filed on Sunday, London time.');
+        if(eligible) details.append(deskButton('Prepare for Document Box',()=>deskPrepareDocument({
+            type:'packet',id:packet.id,title:packet.title,address:'Founder and Tsar'
+        })));
+    }
+    return details;
+}
+function deskRankList(officer) {
+    const cutoff=QUICK_RANKS.indexOf('Praporschik');
+    return bulkRanks().filter(rank=>{
+        const position=getRegistryRankPosition(rank);
+        return rank!=='Tsar'&&(officer?position<=cutoff:position>cutoff);
+    });
+}
+async function deskRequestsPanel(host,route) {
+    const [state,assignment,packets]=await Promise.all([deskRequireWorkState(),assignedRosterRequest(),deskRpc('packets')]);
+    const content=deskNode('div');
+    deskReceiptNotice(content,state);
+    content.append(deskButton('Refresh drafts',()=>deskRenderPanel(route)));
+    const weekly=route==='jurisdiction';
+    const titles=weekly?['Username','Transfer','Award','Enlistment']:route==='commission'?['Commission','Promotion','Demotion']:['Discharge','Resignation'];
+    const kind=weekly?'Weekly':route==='commission'?'Rank':'Departure';
+    const assigned=assignment.regiments.filter(regiment=>regiment.status==='Active'
+        && normalizeRobloxUsername(regiment.title)!=='archive');
+    if(!assigned.length) {
+        deskNotice(content,'There is no active regiment in your appointment.');
+        return content;
+    }
+    const form=document.createElement('form');
+    form.className='desk-card desk-editor';
+    const unit=deskSelect(assigned.map(row=>[row.id,row.title]),assigned[0].id);
+    const defaultUnit=deskSelectedDocument?.unit;
+    if(defaultUnit&&assigned.some(row=>row.id===defaultUnit)) unit.value=defaultUnit;
+    const action=deskSelect(titles.map(title=>[title,deskActionLabel(title)]),titles[0]);
+    const person=deskSelect([]);
+    const from=deskNode('p',null,'desk-notice');
+    const valueSlot=deskNode('div');
+    const enlistSlot=deskNode('div');
+    const reason=deskFieldInput('textarea','',2000);
+    const reasonLine=deskField('Reason',reason);
+    const save=deskButton('Add to draft',()=>{},true);
+    const list=deskNode('div');
+    let valueControl, recruitName, recruitId, recruitGrade;
+    function people() {
+        const regiment=assigned.find(item=>item.id===unit.value);
+        return assignment.personnel.filter(p=>p.regiment===regiment?.title&&(!p.status||p.status==='Active')
+            && (route!=='departure'||deskOffice()!=='Adjutant'||!isAbovePraporschik(p.rank)));
+    }
+    function configure() {
+        const persons=people(), last=person.value, type=action.value;
+        person.replaceChildren(new Option('Select a personnel record',''),...persons.map(p=>new Option(
+            (p.username||p.id)+' · '+(p.rank||'Unranked'),p.id)));
+        if(persons.some(p=>p.id===last)) person.value=last;
+        const selected=persons.find(item=>item.id===person.value);
+        person.required=type!=='Enlistment';
+        person.parentElement.hidden=!person.required;
+        from.hidden=!selected||route==='jurisdiction';
+        from.textContent=selected?'Current rank · '+(selected.rank||'Unranked'):'';
+        valueSlot.replaceChildren();enlistSlot.replaceChildren();
+        valueControl=null;
+        if(type==='Username'||type==='Enlistment') {
+            valueControl=deskFieldInput('text','',20);valueControl.pattern='[A-Za-z0-9_]{3,20}';valueControl.required=true;
+            valueSlot.append(deskField(type==='Enlistment'?'Recruit Roblox username':'New Roblox username',valueControl));
+        }
+        if(type==='Enlistment') {
+            recruitName=deskFieldInput('text','',160);
+            recruitId=deskFieldInput('text','',20);recruitId.pattern='[1-9][0-9]{0,19}';
+            recruitGrade=deskSelect(deskRankList(false).map(rank=>[rank,rank]),'Rekrut');
+            enlistSlot.append(deskField('Name (optional)',recruitName),deskField('Roblox ID (optional)',recruitId),deskField('Enlistment rank',recruitGrade));
+        }
+        if(type==='Transfer') {
+            valueControl=deskSelect([['','Choose a destination'],...unitRoster.filter(u=>String(u.id)!==unit.value
+                && u.status!=='Archived' && normalizeRobloxUsername(u.unitType)!=='archive'
+                && normalizeRobloxUsername(u.title)!=='archive').map(u=>[String(u.id),u.title])]);
+            valueControl.required=true;valueSlot.append(deskField('Destination regiment',valueControl));
+        }
+        if(type==='Award') {
+            valueControl=deskSelect([['','Choose an award'],...QUICK_MEDALS.map(m=>[m,m])]);valueControl.required=true;
+            valueSlot.append(deskField('Award',valueControl));
+        }
+        if(route==='commission') {
+            const present=selected?bulkRankOrder(selected.rank):null;
+            const cutoff=QUICK_RANKS.indexOf('Praporschik');
+            const eligible=selected&&(type==='Commission'?(!present||present[0]>cutoff):present&&present[0]<=cutoff);
+            const grades=eligible?deskRankList(true).filter(rank=>{
+                if(type==='Commission') return true;
+                const target=bulkRankOrder(rank);
+                const difference=target[0]-present[0]||target[1]-present[1];
+                return type==='Promotion'?difference<0:difference>0;
+            }):[];
+            valueControl=deskSelect([['','Choose a target rank'],...grades.map(rank=>[rank,rank])]);valueControl.required=true;
+            valueSlot.append(deskField(type==='Commission'?'Commission as':type==='Promotion'?'Promote to':'Demote to',valueControl));
+        }
+        reason.required=['Award','Promotion','Demotion','Discharge'].includes(type);
+        reasonLine.hidden=['Commission','Resignation'].includes(type);
+        drawList();
+    }
+    function drawList() {
+        list.replaceChildren();
+        const visible=packets.filter(p=>p.kind===kind&&p.unit_id===unit.value);
+        if(!visible.length) deskNotice(list,'No drafts or filed packets for this regiment.');
+        for(const packet of visible) list.append(deskPacketSummary(packet,host,state,route));
+    }
+    form.append(deskNode('h2',weekly?'Weekly regimental updates':route==='commission'?'Commission, promotion and demotion':'Discharge or resignation'),
+        deskField('Assigned regiment',unit),deskField('Action',action),deskField('Personnel',person),from,valueSlot,enlistSlot,reasonLine,save);
+    form.hidden=!state.receipt_valid;
+    unit.onchange=configure;action.onchange=configure;person.onchange=configure;
+    deskRunForm(form,host,save,async guard=>{
+        const type=action.value;
+        const payload={
+            p_unit:unit.value,p_action:type,p_person:type==='Enlistment'?null:person.value,
+            p_value:valueControl?.value||'',p_reason:reasonLine.hidden?'':reason.value.trim(),
+            p_details:type==='Enlistment'?{name:recruitName.value.trim()||valueControl.value.trim(),
+                roblox_id:recruitId.value.trim(),rank:recruitGrade.value}:{}
+        };
+        await deskRpc('stage',payload);
+        deskWhenCurrent(guard,()=>{
+            deskSelectedDocument={unit:payload.p_unit};deskRenderPanel(route);
+        });
+    });
+    if(!state.receipt_valid) {
+        // Keep the shared list available while the draft editor is locked.
+        content.append(deskField('Assigned regiment',unit));
+    }
+    content.append(form,list);
+    configure();
+    return content;
+}
+async function deskPendingPanel(host) {
+    const packets=await deskRpc('packets');
+    const content=deskNode('div');
+    content.append(deskButton('Refresh submissions',()=>deskRenderPanel('pending')));
+    const state={receipt_valid:true,sunday:false};
+    for(const packet of packets.sort((a,b)=>Number(b.state==='Submitted')-Number(a.state==='Submitted'))) {
+        const card=deskPacketSummary(packet,host,state,'pending');
+        if(packet.state==='Submitted') {
+            card.open ||= !deskSelectedDocument?.id;
+            const note=deskFieldInput('textarea','',2000);
+            card.append(deskField('Decision note',note));
+            const decide=async (button,approve)=>deskRun(host,button,async guard=>{
+                if(!await deskConfirm(approve?'Approve this packet and record all its actions?':'Return this packet to the regiment?')) return;
+                if(guard!==deskEpoch()) return;
+                await deskRpc('decide',{p_packet:packet.id,p_approve:approve,p_note:note.value.trim()});
+                if(guard!==deskEpoch()) return;
+                if(approve) await loadRegistryCoreDataFromSupabase();
+                deskWhenCurrent(guard,()=>{renderEverything();deskRenderPanel('pending');});
+            });
+            const approve=deskButton('Approve and record',()=>decide(approve,true),true);
+            const reject=deskButton('Return packet',()=>decide(reject,false));
+            card.append(approve,reject);
+        }
+        content.append(card);
+    }
+    if(!packets.length) deskNotice(content,'There are no submitted regimental packets.');
+    return content;
+}
+let deskManualAudience='Tsar';
+async function deskManualPanel(host) {
+    const founder=deskOffice()==='Founder';
+    const audiences=[['Tsar','Tsar'],['Administrator','Administrator'],['Officer','Officer'],['Adjutant','Adjutant']];
+    const audience=founder?deskManualAudience:deskOffice();
+    const manuals=await deskRpc('manuals',{p_audience:audience});
+    const content=deskNode('div');
+    if(founder) deskSectionTabs(content,audiences,audience,choice=>{deskManualAudience=choice;deskRenderPanel('manuals');});
+    for(const entry of manuals) {
+        const article=deskNode('article',null,'desk-card');
+        article.append(deskNode('h2',entry.title),deskNode('p',entry.body,'desk-multiline'),
+            deskNode('small',entry.published_at?'Last released '+deskDate(entry.published_at):'Draft'));
+        if(founder) article.append(deskButton('Edit manual',()=>edit(entry)));
+        content.append(article);
+    }
+    if(!manuals.length) deskNotice(content,'No manuals are available for '+audience+'.');
+    const editor=deskNode('div');
+    function edit(entry) {
+        const form=document.createElement('form');form.className='desk-card';
+        const title=deskFieldInput('text',entry?.title||'',160);title.required=true;
+        const body=deskFieldInput('textarea',entry?.body||'',50000);body.required=true;
+        function send(button,publish) {
+            if(!form.reportValidity()) return;
+            deskRun(host,button,async guard=>{
+                await deskRpc('save_manual',{p_audience:audience,p_title:title.value.trim(),p_body:body.value,
+                    p_publish:publish,p_id:entry?.id||null});
+                deskWhenCurrent(guard,()=>deskRenderPanel('manuals'));
+            });
+        }
+        const save=deskButton('Save manual draft',()=>send(save,false));
+        const release=deskButton('Release to '+audience,()=>send(release,true),true);
+        form.addEventListener('submit',e=>e.preventDefault());
+        form.append(deskField('Manual title',title),deskField('Manual contents',body),save,release,
+            deskButton('Close editor',()=>editor.replaceChildren()));
+        editor.replaceChildren(form);title.focus();
+    }
+    if(founder) content.append(deskButton('New manual',()=>edit(null)),editor);
+    return content;
+}
+
+let deskFormsView='forms';
+let deskDispatchView='received';
+const deskFileBucket='registry-v050-dispatch';
+const deskImageTypes=['image/png','image/jpeg','image/webp','image/gif'];
+const deskDocumentTypes=[...deskImageTypes,'application/pdf','text/plain','text/csv',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation'];
+function deskEditForm(editor,host,accounts,entry={}) {
+    const form=document.createElement('form');form.className='desk-card desk-editor';
+    const title=deskFieldInput('text',entry.title,160);title.required=true;
+    const instructions=deskFieldInput('textarea',entry.instructions,12000);
+    const deadline=deskFieldInput('datetime-local');
+    if(entry.deadline) {
+        const date=new Date(entry.deadline);
+        deadline.value=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    }
+    const accountList=deskNode('div',null,'desk-recipient-list');
+    const filter=deskFieldInput('search');
+    filter.placeholder='Filter recipients';
+    const targets=new Set(entry.targets||[]);
+    for(const account of accounts) {
+        const select=deskFieldInput('checkbox');
+        select.checked=targets.has(account.id);
+        select.onchange=()=>select.checked?targets.add(account.id):targets.delete(account.id);
+        accountList.append(deskField(account.name+' · '+account.office,select));
+    }
+    filter.oninput=()=>{
+        const query=filter.value.toLowerCase().trim();
+        for(const label of accountList.children) label.hidden=!label.textContent.toLowerCase().includes(query);
+    };
+    const rows=deskNode('div',null,'desk-questions');
+    const editors=[];
+    function addQuestion(model={}) {
+        const panel=deskNode('fieldset',null,'desk-question');
+        const legend=deskNode('legend');
+        const id=model.id||crypto.randomUUID();
+        const label=deskFieldInput('text',model.label,400);label.required=true;
+        const type=deskSelect([['text','Short answer'],['paragraph','Long answer'],['choice','Single choice'],['attachment','Attachment only']],model.type||'text');
+        const required=deskFieldInput('checkbox');required.checked=Boolean(model.required);
+        const options=deskFieldInput('textarea',model.options?.join('\n')||'',3800);
+        const optionRow=deskField('Choice options, one per line',options);
+        const maxFiles=deskFieldInput('number',model.max_files??0);
+        maxFiles.min='0';maxFiles.max='10';maxFiles.step='1';maxFiles.required=true;
+        const kind=deskSelect([['files','Images and common documents'],['images','Images only']],model.upload_kind||'files');
+        const kindRow=deskField('Attachment type',kind);
+        const record={label,panel,legend,value:()=>({id,label:label.value.trim(),type:type.value,required:required.checked,
+            options:type.value==='choice'?options.value.split('\n').map(value=>value.trim()).filter(Boolean):[],
+            max_files:Number(maxFiles.value),upload_kind:kind.value})};
+        function update() {
+            optionRow.hidden=type.value!=='choice';
+            options.required=!optionRow.hidden;
+            kindRow.hidden=Number(maxFiles.value)===0;
+            if(type.value==='attachment'&&Number(maxFiles.value)===0) {maxFiles.value='1';kindRow.hidden=false;}
+        }
+        type.onchange=update;maxFiles.onchange=update;
+        const remove=deskButton('Remove question',()=>{
+            editors.splice(editors.indexOf(record),1);
+            panel.remove();
+            editors.forEach((row,index)=>{row.legend.textContent='Question '+(index+1);});
+        });
+        panel.append(legend,deskField('Question text',label),deskField('Answer type',type),deskField('Required answer',required),
+            optionRow,deskField('Maximum attachments',maxFiles),kindRow,remove);
+        editors.push(record);
+        legend.textContent='Question '+editors.length;
+        rows.append(panel);update();
+    }
+    for(const question of entry.questions||[]) addQuestion(question);
+    if(!editors.length) addQuestion();
+    form.append(deskNode('h2',entry.id?'Edit Form or Circular':'Draft a Form or Circular'),
+        deskField('Title',title),deskField('Instructions',instructions),deskField('Response deadline (local time)',deadline),
+        deskField('Find an account',filter),accountList,rows,
+        deskButton('Add question',()=>{if(editors.length<40) {addQuestion();editors.at(-1).label.focus();}}));
+    const formatName=deskFieldInput('text','',160);
+    const draft=deskButton('Save addressed draft',()=>submit(draft,'draft'),true);
+    const store=deskButton('Save format',()=>submit(store,'format'));
+    function submit(button,mode) {
+        if(!form.reportValidity()) return;
+        deskRun(host,button,async guard=>{
+            await deskRpc('save_form',{p_action:mode,p_title:title.value.trim(),p_instructions:instructions.value,
+                p_questions:editors.map(e=>e.value()),p_deadline:mode==='draft'&&deadline.value?new Date(deadline.value).toISOString():null,
+                p_targets:mode==='draft'?[...targets]:[],p_format_name:formatName.value.trim()||null,p_id:entry.id||null,
+                p_revision:entry.revision||null});
+            deskWhenCurrent(guard,()=>{
+                deskFormsView=mode==='format'?'formats':'forms';
+                deskRenderPanel('forms');
+            });
+        });
+    }
+    form.addEventListener('submit',event=>event.preventDefault());
+    form.append(draft,deskField('Format name',formatName),store,deskButton('Close editor',()=>editor.replaceChildren()));
+    editor.replaceChildren(form);title.focus();
+}
+async function deskFormsPanel(host) {
+    const catalog=await deskRpc('forms',{p_view:'catalog'});
+    const content=deskNode('div'), editor=deskNode('div');
+    deskSectionTabs(content,[['forms','Forms & Circulars'],['formats','Format Storage']],deskFormsView,
+        view=>{deskFormsView=view;deskRenderPanel('forms');});
+    if(deskFormsView==='formats') {
+        if(!catalog.formats.length) deskNotice(content,'No formats have been saved.');
+        for(const format of catalog.formats) {
+            const card=deskNode('article',null,'desk-card');
+            card.append(deskNode('h2',format.name),deskNode('p',format.questions.length+' question rows'),
+                deskButton('Reuse format',()=>deskEditForm(editor,host,catalog.accounts,{
+                    title:format.title,instructions:format.instructions,questions:format.questions
+                })));
+            content.append(card);
+        }
+    } else {
+        content.append(deskButton('New form or circular',()=>deskEditForm(editor,host,catalog.accounts)));
+        for(const item of catalog.forms) {
+            const card=deskNode('article',null,'desk-card');
+            card.append(deskNode('h2',item.title),
+                deskNode('p',(item.issued_at?'Issued '+deskDate(item.issued_at):'Draft')+' · '+item.recipients+' recipients · '+item.responses+' responses'),
+                deskNode('small',item.deadline?'Deadline '+deskDate(item.deadline)+' London time':'No response deadline'));
+            if(!item.issued_at) {
+                const edit=deskButton('Edit draft',()=>deskRun(host,edit,async guard=>{
+                    const entry=await deskRpc('forms',{p_view:'draft',p_id:item.id});
+                    deskWhenCurrent(guard,()=>deskEditForm(editor,host,catalog.accounts,entry));
+                }));
+                const issue=deskButton('Issue form',()=>deskRun(host,issue,async guard=>{
+                    if(!await deskConfirm('Issue this form to the '+item.recipients+' assigned accounts?')||guard!==deskEpoch()) return;
+                    await deskRpc('save_form',{p_action:'issue',p_title:'',p_instructions:'',p_questions:[],p_id:item.id,p_revision:item.revision});
+                    deskWhenCurrent(guard,()=>deskRenderPanel('forms'));
+                }),true);
+                issue.disabled=item.recipients===0;
+                card.append(edit,issue);
+                if(item.recipients>0) card.append(deskButton('Prepare for Document Box',()=>deskPrepareDocument({
+                    type:'form',id:item.id,title:item.title,address:deskFormAddress(item),revision:item.revision
+                })));
+            }
+            if(deskSelectedDocument?.id===item.id) card.classList.add('desk-selected-document');
+            content.append(card);
+        }
+    }
+    content.append(editor);
+    return content;
+}
+async function deskDownloadAttachment(file) {
+    const {data,error}=await supabaseClient.storage.from(deskFileBucket).download(file.path);
+    if(error) throw Error(error.message||'The attachment is unavailable.');
+    const url=URL.createObjectURL(data);
+    const link=document.createElement('a');
+    link.href=url;link.download=file.name;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function deskRenderAnswer(host,content,entry,readResponse,state) {
+    const writable=!readResponse&&!entry.submitted_at&&(!entry.deadline||Date.parse(entry.deadline)>Date.now())&&state.receipt_valid;
+    content.replaceChildren(deskButton('Back to dispatches',()=>{deskSelectedDocument=null;deskRenderPanel('dispatch');}),
+        deskNode('h2',entry.title),deskNode('p',entry.instructions,'desk-multiline'));
+    if(entry.submitted_at) deskNotice(content,'Filed '+deskDate(entry.submitted_at)+' by '+(entry.account||'the recipient')+'.');
+    if(entry.deadline) deskNotice(content,'Deadline '+deskDate(entry.deadline)+' London time.');
+    if(!readResponse&&!writable&&!entry.submitted_at&&!state.receipt_valid) deskReceiptNotice(content,state);
+    if(!readResponse&&!writable&&!entry.submitted_at&&state.receipt_valid) deskNotice(content,'The response deadline has passed.');
+    const form=document.createElement('form');
+    form.className='desk-editor';
+    const answers=new Map();
+    function currentAnswers() {
+        return Object.fromEntries([...answers].map(([key,control])=>[key,control.value]));
+    }
+    function actions(run,submit,label) {
+        const button=deskButton(label,()=>{},submit);
+        if(!writable) {button.disabled=true;return button;}
+        button.onclick=()=>deskRun(host,button,async guard=>{
+            await run(guard);
+        });
+        return button;
+    }
+    for(const question of entry.questions) {
+        const row=deskNode('fieldset',null,'desk-question');
+        row.append(deskNode('legend',question.label+(question.required?' (required)':'')));
+        if(question.type!=='attachment') {
+            const field=question.type==='choice' ? deskSelect([['','Choose an answer'],...question.options.map(option=>[option,option])],
+                entry.answers[question.id]||'') : deskFieldInput(question.type==='paragraph'?'textarea':'text',entry.answers[question.id],5000);
+            field.disabled=!writable;field.setAttribute('aria-label',question.label);
+            answers.set(question.id,field);row.append(field);
+        }
+        if(question.max_files>0) {
+            const items=deskNode('ul');
+            let currentFiles=entry.files.filter(file=>file.question_id===question.id);
+            async function refresh() {
+                const fresh=await deskRpc('forms',{p_view:'received',p_id:entry.id});
+                currentFiles=fresh.files.filter(file=>file.question_id===question.id);
+                redraw();
+            }
+            function redraw() {
+                items.replaceChildren();
+                for(const file of currentFiles) {
+                    const item=deskNode('li');
+                    if(file.present) {
+                        const download=deskButton(file.name,()=>deskRun(host,download,()=>deskDownloadAttachment(file)));
+                        item.append(download);
+                    } else item.append(deskNode('span',file.name+' (upload unfinished)'));
+                    if(writable) {
+                        const remove=deskButton('Remove attachment',()=>deskRun(host,remove,async()=>{
+                            if(file.present) {
+                                const {error}=await supabaseClient.storage.from(deskFileBucket).remove([file.path]);
+                                if(error) throw Error(error.message);
+                            }
+                            await deskRpc('release_file',{p_id:file.id});
+                            await refresh();
+                        }));
+                        item.append(remove);
+                    }
+                    items.append(item);
+                }
+            }
+            redraw();
+            row.append(items);
+            if(writable) {
+                row.append(deskNode('small','Up to '+question.max_files+' attachments on this answer. Each file may be up to 10 MiB.'));
+                const picker=deskFieldInput('file');
+                picker.multiple=true;
+                picker.hidden=true;
+                picker.accept=(question.upload_kind==='images'?deskImageTypes:deskDocumentTypes).join(',');
+                const upload=deskButton('Upload attachments',()=>picker.click());
+                picker.onchange=()=>{
+                    const files=Array.from(picker.files);
+                    picker.value='';
+                    if(!files.length) return;
+                    deskRun(host,upload,async()=>{
+                        if(files.length+currentFiles.length>question.max_files) throw Error('This answer would exceed its attachment limit.');
+                        try {
+                            for(const file of files) {
+                                const slot=await deskRpc('reserve_file',{p_form:entry.id,p_question:question.id,
+                                    p_name:file.name,p_mime:file.type,p_size:file.size});
+                                const {error}=await supabaseClient.storage.from(deskFileBucket).upload(slot.path,file,{contentType:file.type,upsert:false});
+                                if(error) {
+                                    await deskRpc('release_file',{p_id:slot.id}).catch(()=>{});
+                                    throw Error(error.message);
+                                }
+                            }
+                        } finally {await refresh();}
+                    });
+                };
+                row.append(upload,picker);
+            }
+        }
+        form.append(row);
+    }
+    if(writable) {
+        const save=actions(async()=>{await deskRpc('answer',{p_id:entry.id,p_answers:currentAnswers(),p_send:false});deskStatus(host,'Response draft saved.');},false,'Save response draft');
+        const send=actions(async guard=>{
+            await deskRpc('answer',{p_id:entry.id,p_answers:currentAnswers(),p_send:true});
+            deskWhenCurrent(guard,()=>deskRenderPanel('dispatch'));
+        },true,'Send response');
+        const prepare=actions(async guard=>{
+            await deskRpc('answer',{p_id:entry.id,p_answers:currentAnswers(),p_send:false});
+            deskWhenCurrent(guard,()=>deskPrepareDocument({type:'answer',id:entry.id,title:entry.title+' · Response',address:'Founder and Tsar'}));
+        },false,'Prepare for Document Box');
+        form.append(save,send,prepare);
+    }
+    form.addEventListener('submit',event=>event.preventDefault());
+    content.append(form);
+}
+async function deskDispatchPanel(host) {
+    const [inbox,state]=await Promise.all([deskRpc('forms',{p_view:'inbox'}),deskRequireWorkState()]);
+    const content=deskNode('div');
+    const picked=deskSelectedDocument;
+    async function read(item,response,expected) {
+        const data=await deskRpc('forms',{p_view:response?'response':'received',p_id:item.id,p_account:item.account_id||null});
+        if(expected!==deskEpoch()) return;
+        deskRenderAnswer(host,content,data,response,state);
+    }
+    if(picked?.id&&['received','response'].includes(picked.type)) {
+        await read(picked,picked.type==='response',deskEpoch());
+        return content;
+    }
+    const responses=canImplementPersonnel()&&deskDispatchView==='responses';
+    if(canImplementPersonnel()) deskSectionTabs(content,[['received','Received Forms'],['responses','Responses']],deskDispatchView,
+        choice=>{deskDispatchView=choice;deskRenderPanel('dispatch');});
+    const list=responses?inbox.responses:inbox.received;
+    if(!list.length) deskNotice(content,'No dispatches are awaiting review.');
+    for(const item of list) {
+        const row=deskNode('article',null,'desk-card');
+        const label=item.title+(item.account?' · '+item.account:'');
+        const link=deskButton(label,()=>deskRun(host,link,guard=>read(item,responses,guard)));
+        row.append(link,deskNode('p',item.submitted_at?'Filed '+deskDate(item.submitted_at):item.deadline?'Respond by '+deskDate(item.deadline):'Awaiting response'));
+        content.append(row);
+    }
+    return content;
+}
+
+async function deskDocumentPanel(host) {
+    const state=await deskRequireWorkState();
+    const content=deskNode('div');
+    deskReceiptNotice(content,state);
+    if(deskPrepared) deskNotice(content,'Prepared document · '+deskPrepared.title+' · Addressed to '+deskPrepared.address);
+    const files=[];
+    if(hasAssignedOffice() && state.receipt_valid) {
+        for(const packet of await deskRpc('packets')) {
+            if(packet.state==='Draft' && (packet.kind!=='Weekly'||state.sunday)) {
+                files.push({type:'packet',id:packet.id,title:packet.title,address:'Founder and Tsar'});
+            }
+        }
+    }
+    if(canImplementPersonnel()) {
+        const catalog=await deskRpc('forms',{p_view:'catalog'});
+        for(const f of catalog.forms) if(!f.issued_at&&f.recipients)
+            files.push({type:'form',id:f.id,title:f.title,address:deskFormAddress(f),revision:f.revision});
+    }
+    const inbox=await deskRpc('forms',{p_view:'inbox'});
+    if(state.receipt_valid) for(const f of inbox.received)
+        if(!f.submitted_at&&(!f.deadline||Date.parse(f.deadline)>Date.now()))
+            files.push({type:'answer',id:f.id,title:f.title+' · Response',address:'Founder and Tsar'});
+    if(!files.length) deskNotice(content,'No addressed documents are ready to prepare.');
+    for(const entry of files) {
+        const row=deskNode('article',null,'desk-card');
+        row.append(deskNode('h2',entry.title),deskNode('p','Addressed to '+entry.address),
+            deskButton('Prepare on desk',()=>deskPrepareDocument(entry)));
+        content.append(row);
+    }
+    return content;
+}
+function deskFormAddress(form) {
+    const names=form.recipient_names||[];
+    const summary=names.slice(0,3).join(', ');
+    return names.length>3?summary+' and '+(names.length-3)+' more':summary||form.recipients+' assigned accounts';
+}
+function deskPrepareDocument(entry) {
+    if(!deskCanOpen('documents')) return;
+    const status=document.querySelector('#'+deskOpenRoute+'Tab [data-desk-status]');
+    if(!vamAdminReady||vamAdminClassicMode) {
+        if(status) status.textContent='Open the animated desk to prepare this document.';
+        return;
+    }
+    deskPrepared={...entry,nonce:crypto.randomUUID()};
+    vamDeskHome();
+    deskEngine({vamAdmin:'prepare',nonce:deskPrepared.nonce,title:entry.title,address:entry.address});
+}
+async function deskFilePreparedDocument() {
+    const documentToFile=deskPrepared;
+    if(!documentToFile||documentToFile.filing) return;
+    documentToFile.filing=true;
+    try {
+        if(documentToFile.type==='packet') await deskRpc('submit',{p_packet:documentToFile.id});
+        if(documentToFile.type==='form') await deskRpc('save_form',
+            {p_action:'issue',p_title:'',p_instructions:'',p_questions:[],p_id:documentToFile.id,p_revision:documentToFile.revision});
+        if(documentToFile.type==='answer') {
+            const answer=await deskRpc('forms',{p_view:'received',p_id:documentToFile.id});
+            if(deskPrepared!==documentToFile) return;
+            await deskRpc('answer',{p_id:documentToFile.id,p_answers:answer.answers,p_send:true});
+        }
+        if(deskPrepared!==documentToFile) return;
+        deskEngine({vamAdmin:'filingResult',nonce:documentToFile.nonce,ok:true,message:'Document filed.'});
+        deskPrepared=null;
+    } catch(error) {
+        if(deskPrepared===documentToFile) deskEngine({vamAdmin:'filingResult',nonce:documentToFile.nonce,ok:false,message:error.message});
+    } finally {documentToFile.filing=false;}
+}
+async function deskShowPicker(id,route) {
+    deskResetPicker();
+    const picker={id,route};
+    deskPicker=picker;
+    const panel=document.getElementById('deskDocumentPicker');
+    panel.hidden=false;
+    const title=deskNode('h2',deskRoutes[route]);
+    const rows=deskNode('div');
+    panel.append(title,rows,deskButton('Close drawer',()=>{deskResetPicker();deskEngine({vamAdmin:'close'});}));
+    rows.append(deskNode('p','Checking documents…'));
+    try {
+        let documents=[];
+        if(route==='pending') {
+            const packets=await deskRpc('packets');
+            documents=packets.filter(p=>p.state==='Submitted').map(p=>({id:p.id,title:p.title+' · '+(p.unit||'Regiment')}));
+        }
+        if(route==='forms') {
+            const catalog=await deskRpc('forms',{p_view:'catalog'});
+            documents=catalog.forms.filter(f=>!f.issued_at).map(f=>({id:f.id,title:f.title}));
+        }
+        if(route==='dispatch') {
+            const inbox=await deskRpc('forms',{p_view:'inbox'});
+            documents=[...inbox.received.map(d=>({...d,type:'received'})),
+                ...inbox.responses.map(d=>({...d,type:'response',title:d.title+' · '+(d.account||'Response')}))];
+        }
+        if(deskPicker!==picker) return;
+        rows.replaceChildren();
+        if(!documents.length) deskNotice(rows,'There are no open documents here.');
+        function take(entry) {
+            if(picker.request) return;
+            picker.document=entry;
+            picker.request=crypto.randomUUID();
+            rows.replaceChildren(deskNode('p','Retrieving document…'));
+            deskEngine({vamAdmin:'take',id,request:picker.request,index:documents.indexOf(entry)});
+        }
+        picker.select=index=>{if(Number.isInteger(index)&&documents[index]) take(documents[index]);};
+        deskEngine({vamAdmin:'documents',id,count:documents.length});
+        for(const entry of documents) rows.append(deskButton(entry.title,()=>take(entry)));
+        rows.append(deskButton(route==='forms'?'Open Forms & Circulars':'Open '+deskRoutes[route],()=>take(null)));
+    } catch(error) {
+        if(deskPicker===picker) rows.replaceChildren(deskNode('p',error.message,'desk-error'));
+    }
+}
+const deskPanelRenderers={
+    archive:deskArchivePanel,receipt:deskReceiptPanel,
+    jurisdiction:host=>deskRequestsPanel(host,'jurisdiction'),commission:host=>deskRequestsPanel(host,'commission'),
+    departure:host=>deskRequestsPanel(host,'departure'),pending:deskPendingPanel,manuals:deskManualPanel,
+    forms:deskFormsPanel,dispatch:deskDispatchPanel,documents:deskDocumentPanel
+};
+
 
 function showPage(pageID) {
  if(pageID!=="registryPage"){const f=document.getElementById("vamAdminFrame");if(f?.getAttribute("src"))f.removeAttribute("src");vamAdminReady=false;vamAdminClassicMode=false;clearTimeout(vamAdminTimer);document.getElementById("registryPage").classList.remove("vam-admin-3d");document.getElementById("vamAdminDesk").classList.add("hidden");}
@@ -4099,9 +5262,6 @@ async function enterGuest() {
     /* Load the shared public Personnel + Unit data before rendering.
        Guests never upload local browser data to Supabase. */
     await loadRegistryCoreDataFromSupabase();
-    await loadReviewQueueFromSupabase({silent: true});
-    await loadSharedAudit();
-
     renderEverything();
     await loadRegistryUpdatesFromSupabase();
 
@@ -4186,8 +5346,11 @@ function applyStaffProfileUpdate(profile) {
     if(accessChanged) clearFoundationPanels();
     configurePermissions();
     if(accessChanged) {
+        resetCoreSession();
+        personnel=publicCoreCacheRows(personnel);unitRoster=publicCoreCacheRows(unitRoster);
         renderEverything();
         vamDeskHome();
+        loadRegistryCoreDataFromSupabase().then(()=>renderEverything());
     }
 }
 
@@ -4485,9 +5648,9 @@ function configurePermissions() {
     });
     document.querySelectorAll(".supreme-only").forEach(element => element.classList.toggle("hidden", !supreme));
     document.querySelectorAll(".staff-review-only").forEach(element => element.classList.toggle("hidden", !staff));
-    document.getElementById("unitRosterTabButton").classList.toggle("hidden", staff && !manager);
+    deskRefreshEntries();
     document.getElementById("jurisdictionTabButton").classList.toggle("hidden", !hasAssignedOffice());
-    document.getElementById("vamJurisdictionCompartment").classList.toggle("hidden", !hasAssignedOffice());
+    document.getElementById("vamJurisdictionCompartment").hidden = !hasAssignedOffice();
     document.getElementById("founderAccountsTabButton").classList.toggle("hidden", !founderAccountsAuthorized());
     document.getElementById("registryImportAuthority").classList.toggle("hidden", !manager || supreme);
     document.getElementById("registryEditOwnUsername").classList.toggle("hidden",
@@ -4555,69 +5718,6 @@ async function refreshRegistrySection() {
     url.searchParams.set("_vam_refresh", String(Date.now()));
     window.location.replace(url.href);
 }
-
-async function openTab(tabName,button) {
-    if(userRole !== "staff" && userRole !== "guest") return;
-    if(userRole === "guest" && !["personnel","ranks","updates"].includes(tabName)) return;
-    if(button !== vamOriginalTab(tabName) || !button || button.classList.contains("hidden")) return;
-    const vamRoleAtOpen=userRole, vamTokenAtOpen=vamDeskToken;
-    if(tabName === "jurisdiction") await renderAssignedRoster();
-    if(tabName === "colours") {
-        if(!flagAdmin() || !await flagLoad() || !flagAdmin()) return;
-        flagStorage();
-    }
-    if(tabName === "ranks") {
-        await loadFormationFlags();
-        if(userRole === vamRoleAtOpen && vamTokenAtOpen === vamDeskToken) renderUnitRoster();
-    }
-    if(tabName === "founderAccounts") {
-        if(!founderAccountsAuthorized()) return;
-        const {data: allowed, error: accessError} = await supabaseClient.rpc("registry_mfa_access_ok");
-        if(accessError || allowed !== true) return;
-        await renderFounderAccounts();
-    }
-
-    if(tabName === "review" && userRole !== "staff") {
-        return;
-    }
-
-    /* Always refresh the shared queue before displaying it.
-       Awaiting the Supabase read prevents a stale local recordFlags array
-       from being rendered while the shared query is still in flight. */
-    if((tabName === "review" || tabName === "staff") && userRole === "staff") await loadSharedAudit();
-    if(tabName === "review" && userRole === "staff") {
-        await loadReviewQueueFromSupabase({silent: false});
-    }
-
-    if(userRole!==vamRoleAtOpen || vamTokenAtOpen!==vamDeskToken) return;
-    document
-    .querySelectorAll(".tab-content")
-    .forEach(tab => {
-
-        tab.classList.remove("active");
-
-    });
-
-
-    document
-    .querySelectorAll(".tab-button")
-    .forEach(tab => {
-
-        tab.classList.remove("active");
-
-    });
-
-
-    document
-    .getElementById(tabName + "Tab")
-    .classList.add("active");
-
-
-    button.classList.add("active");
-    vamDeskWork();
-
-}
-
 
 /* =========================================================
    SAVE DATA
@@ -4751,7 +5851,7 @@ async function saveFormationDate() {
 function renderKorpsRoster(){ renderUnitRoster(); }
 function renderKorpsRosterLegacy(){
     const panel=document.getElementById("korpsRosterTable");if(!panel)return;
-    const staff=canManageRegistry(), cols=staff?8:7;
+    const staff=deskFormationMode==="administration"&&canManageRegistry(), cols=staff?8:7;
     const rows=korpsRecords.slice().sort((a,b)=>Number(a.status==="Archived")-Number(b.status==="Archived")||KORPS_TYPES.indexOf(a.unit_type)-KORPS_TYPES.indexOf(b.unit_type)||a.title.localeCompare(b.title));
     const free=unitRoster.filter(u=>!korpsMemberships.some(m=>m.regiment_id===String(u.id))).sort(compareUnitsByType);
     const out=rows.map(k=>{
@@ -4784,8 +5884,8 @@ function resetCoreSession() {
 }
 
 function cacheRegistryCoreData() {
-    localStorage.setItem("vamPersonnel", JSON.stringify(personnel));
-    localStorage.setItem("vamUnitRoster", JSON.stringify(unitRoster));
+    localStorage.setItem("vamPersonnel", JSON.stringify(publicCoreCacheRows(personnel)));
+    localStorage.setItem("vamUnitRoster", JSON.stringify(publicCoreCacheRows(unitRoster)));
 }
 
 async function getAuthenticatedRegistryUser() {
@@ -4808,8 +5908,7 @@ async function fetchSupabaseCollection(table) {
     const kind = table === "registry_personnel" ? "personnel" : "units";
     const result = [];
     for(let start = 0; ; start += 500) {
-        const { data, error } = await supabaseClient.from(table)
-            .select(kind === "personnel" ? "*" : "id,data,updated_at")
+        const { data, error } = await supabaseClient.rpc(kind === "personnel" ? "registry_v050_person_rows" : "registry_v050_unit_rows")
             .order("id").range(start, start + 499);
         if(error) throw error;
         result.push(...(data || []));
@@ -6986,6 +8085,9 @@ function confirmServiceHistoryRemoval() {
 
 /* VAM SECTION 05.04 | Personnel profile rendering */
 function openPassport(personID) {
+    const profileActions=deskBook==='red'&&deskOpenRoute==='personnel';
+    const profileStaffActions=profileActions&&isRegistryStaff()&&(!hasAssignedOffice()||deskWorkState?.receipt_valid);
+
 
     selectedPerson =
     personID;
@@ -7228,8 +8330,9 @@ function serviceHistorySortValue(dateText) {
 
         pushServiceHistoryEvent(
             entry.date,
-            entry.action === "Demotion" || /^Demoted from /i.test(entry.reason || "") ? "Demotion" : "Promotion",
-            entry.rank,
+            entry.action === "Commission" ? "Commission"
+            : entry.action === "Demotion" || /^Demoted from /i.test(entry.reason || "") ? "Demotion" : "Promotion",
+            entry.fromRank ? entry.fromRank + " → " + entry.rank : entry.rank,
             entry.reason || "",
             "",
             entry._serviceHistoryId || ""
@@ -7356,6 +8459,12 @@ function serviceHistorySortValue(dateText) {
             );
         }
 
+        if(["discharge","resignation"].includes(event.type)) {
+            pushServiceHistoryEvent(event.date, event.type==="discharge"?"Discharge":"Resignation",
+                event.item ? "Transferred to Archive from " + event.item : "Transferred to Archive",
+                event.reason || "", "", event._serviceHistoryId || "");
+        }
+
         if(event.type === "username_changed") {
             pushServiceHistoryEvent(
                 event.date,
@@ -7407,7 +8516,7 @@ function serviceHistorySortValue(dateText) {
     sortedServiceHistory
     .map(event => `
 
-        <div class="service-history-entry${userRole === "staff" && event.historyId ? " has-history-actions" : ""}">
+        <div class="service-history-entry${profileStaffActions && event.historyId ? " has-history-actions" : ""}">
 
             <strong>
             ${escapeHTML(formatServiceHistoryDate(event.date))}
@@ -7438,14 +8547,14 @@ function serviceHistorySortValue(dateText) {
             }
 
             ${
-                userRole === "staff"
+                profileStaffActions
                 &&
                 event.historyId
                 ?
                 `
                 <div class="service-history-actions">
                 <button class="service-history-delete-btn" type="button" onclick="openFlagRecordDialog('${escapeJS(person.id)}','service_history','${escapeJS(event.type + " — " + event.label)}','${escapeJS(event.historyId || "")}')" title="Flag" aria-label="Flag service history entry">&#9873;</button>
-                ${canImplementPersonnel() ? `
+                ${profileActions && canImplementPersonnel() ? `
                 <button
                 class="service-history-delete-btn"
                 type="button"
@@ -7520,7 +8629,7 @@ function serviceHistorySortValue(dateText) {
             </div>
 
             ${
-                canImplementPersonnel()
+                profileActions && canImplementPersonnel()
                 ?
                 `
                 <div class="service-honour-actions">
@@ -7574,7 +8683,7 @@ function serviceHistorySortValue(dateText) {
         <section class="service-profile-panel">
 
 
-            ${userRole === "staff" ? `
+            ${profileStaffActions ? `
             <div style="text-align:center;margin-bottom:16px;">
                 <button class="flag-record-btn" type="button" onclick="openFlagRecordDialog('${escapeJS(person.id)}','profile','Entire Profile')">⚑ Flag Record</button>
                 ${recordFlags.some(f => f.personId === person.id && f.status === "open") ? `<div class="profile-review-status">⚑ UNDER REVIEW — ${recordFlags.filter(f => f.personId === person.id && f.status === "open").length} open flag(s)</div>` : ``}
@@ -7610,7 +8719,7 @@ function serviceHistorySortValue(dateText) {
                         </strong>
 
                         ${
-                            canImplementPersonnel()
+                            profileActions && canImplementPersonnel()
                             ?
                             `
                             <button class="secondary-btn service-save-id" type="button" onclick="openUsernameUpdate('${escapeJS(person.id)}')">
@@ -7629,7 +8738,7 @@ function serviceHistorySortValue(dateText) {
                         <small>Roblox ID</small>
 
                         ${
-                            canImplementPersonnel()
+                            profileActions && canImplementPersonnel()
                             ?
                             `
                             <input
@@ -7682,7 +8791,7 @@ function serviceHistorySortValue(dateText) {
                     </strong>
 
                     ${
-                        canImplementPersonnel()
+                        profileActions && canImplementPersonnel()
                         ?
                         `
                         <div class="service-rank-actions">
@@ -7734,7 +8843,7 @@ function serviceHistorySortValue(dateText) {
 
                     <small>Title</small>
                     <strong>${escapeHTML(person.title || "None")}</strong>
-                    ${canImplementPersonnel() ? `
+                    ${profileActions && canImplementPersonnel() ? `
                         <div class="service-rank-actions">
                             <button class="service-promote-btn" type="button"
                                 onclick="promoteCurrentTitle('${escapeJS(person.id)}')">Promote</button>
@@ -8644,7 +9753,7 @@ function renderUnitRoster() {
                 </td>
 
                 ${
-                    canManageRegistry()
+                    (deskFormationMode==="administration" && canManageRegistry())
                     ?
                     `<td>
                         <div class="unit-action-wrap">
@@ -8745,7 +9854,7 @@ function renderUnitRoster() {
                         <th>Status</th>
 
                         ${
-                            canManageRegistry()
+                            (deskFormationMode==="administration" && canManageRegistry())
                             ? "<th>Actions</th>"
                             : ""
                         }
@@ -8803,7 +9912,8 @@ function renderUnitRoster() {
         "Former or inactive formations retained in the historical registry.",
         archivedUnits
     );
-    renderOrderOfBattle();
+    if(deskFormationMode==="administration") document.getElementById("korpsRosterTable").style.display="";
+    else renderOrderOfBattle();
 
 }
 
@@ -8823,7 +9933,7 @@ function renderOrderOfBattle(){
  for(const row of kr){if(row.classList.contains('korps-child')){if(current&&row.querySelector('select')){const add=document.createElement('div');add.className='oob-add';while(row.cells[0].firstChild)add.append(row.cells[0].firstChild);current.card.querySelector(".oob-detail").append(add);current.card.querySelector(".oob-toggle").click();}continue;}
  const k=korpsRecords.find(k=>norm(k.title)===norm(row.cells[0]?.querySelector('strong')?.textContent));if(!k)continue;
  const card=make(row,k,true);card.classList.add('oob-corps');const branch=document.createElement('div');branch.className='oob-branch';card.append(branch);current={card,branch};groups[priority(k.unit_type,k.status==='Archived')].push(card);
- for(const m of korpsMemberships.filter(m=>m.korps_id===k.id)){const u=unitRoster.find(u=>String(u.id)===String(m.regiment_id));if(!u||archive(u)||!unitCards.has(String(u.id)))continue;attached.add(String(u.id));const child=unitCards.get(String(u.id));if(userRole==='staff'){const b=document.createElement('button');b.type='button';b.className='oob-cancel';b.textContent='Remove from Korps';b.onclick=()=>removeKorpsRegiment(k.id,u.id);child.querySelector(".oob-detail").append(b);}branch.append(child);}
+ for(const m of korpsMemberships.filter(m=>m.korps_id===k.id)){const u=unitRoster.find(u=>String(u.id)===String(m.regiment_id));if(!u||archive(u)||!unitCards.has(String(u.id)))continue;attached.add(String(u.id));const child=unitCards.get(String(u.id));if(deskFormationMode==='administration'&&canManageRegistry()){const b=document.createElement('button');b.type='button';b.className='oob-cancel';b.textContent='Remove from Korps';b.onclick=()=>removeKorpsRegiment(k.id,u.id);child.querySelector(".oob-detail").append(b);}branch.append(child);}
  }
  for(const u of unitRoster.slice().sort(compareUnitsByType)){const id=String(u.id);if(!attached.has(id)&&unitCards.has(id))groups[priority(u.unitType,archive(u))].push(unitCards.get(id));}
  kp.replaceChildren();kp.style.display='none';up.replaceChildren();const imperial=document.createElement('div');imperial.className='oob-imperial-title';imperial.textContent='RUSSKAYA IMPERATORSKAYA ARMIYA';const title=document.createElement('h2');title.textContent='Order of Battle';up.append(imperial,title);if(groups.slice(0,3).some(g=>g.length))up.prepend(oobDownloadButton(false));if(!korpsReady){const note=document.createElement('p');note.textContent='Korps data unavailable; regiments shown independently.';up.append(note);}
@@ -8855,7 +9965,7 @@ function robloxCommissionDescription(person) {
     const matches = unitRoster.filter(u => u.title === person.unit);
     if (v.regimentId != null) {
         const u = matches.length === 1 ? matches[0] : null;
-        if (!u || u.id !== v.regimentId || String(u.robloxVerificationRevision ?? "") !== String(v.revision ?? "") || String(u.robloxGroupId ?? "") !== String(v.groupId ?? "") || String(u.robloxOfficerThreshold ?? 2) !== String(v.threshold ?? 2)) return "Awaiting Updated Verification.";
+        if (!u || u.id !== v.regimentId || String(u.robloxVerificationRevision ?? "") !== String(v.revision ?? "") || String(u.robloxGroupId ?? "") !== String(v.groupId ?? "") || (canManageRegistry() && String(u.robloxOfficerThreshold ?? 2) !== String(v.threshold ?? 2))) return "Awaiting Updated Verification.";
     } else if (matches.length === 1 && matches[0].robloxGroupId && person.robloxId) return "Awaiting Updated Verification.";
     if (matches.length === 1 && matches[0].unitType === "General Staff" && String(v.groupId) === "10789997") {
         const description = ({
@@ -11252,6 +12362,7 @@ function hasAssignedOffice() {
 }
 
 function clearFoundationPanels() {
+    deskClearWorkflows();
     clearFlagStorage();
     registryAccountRowsVersion += 1;
     assignedRosterVersion += 1;
@@ -11563,9 +12674,7 @@ async function renderAssignedRoster() {
                 link.type = "button";
                 link.className = "secondary-btn";
                 link.textContent = person.username || person.id;
-                link.addEventListener("click", () => openTab("personnel", vamOriginalTab("personnel")).then(() => {
-                    if(hasAssignedOffice()) openPassport(person.id);
-                }));
+                link.addEventListener("click", () => { if(hasAssignedOffice()) deskOpenReadOnlyPassport(person.id); });
                 row.append(link, " " + (person.rank || "Unranked"));
                 members.append(row);
             }
@@ -11737,8 +12846,7 @@ function renderRegistryUpdates() {
 
     if(
         versionInput
-        && userRole === "staff"
-        && staffRole === "admin"
+        && canImplementPersonnel()
         && !document.getElementById("updateAdminEditor")?.dataset.editingId
     ) {
         versionInput.value = siteVersion || "";
@@ -11753,7 +12861,7 @@ function renderRegistryUpdates() {
     }
 
     list.innerHTML = registryUpdates.map(update => {
-        const canEdit = userRole === "staff" && staffRole === "admin";
+        const canEdit = canImplementPersonnel();
         return `
         <article class="update-entry">
             <h3>${escapeRegistryHTML(update.title || "Registry Update")}</h3>
@@ -11765,7 +12873,7 @@ function renderRegistryUpdates() {
 }
 
 async function publishRegistryUpdate() {
-    if(userRole !== "staff" || staffRole !== "admin") return;
+    if(!canImplementPersonnel()) return;
 
     const title = document.getElementById("updateTitleInput").value.trim();
     const body = document.getElementById("updateBodyInput").value.trim();
@@ -11778,55 +12886,10 @@ async function publishRegistryUpdate() {
 
     const editor = document.getElementById("updateAdminEditor");
     const editingId = editor.dataset.editingId || "";
-    const updateId = editingId || ("UPD-" + Date.now());
-    const displayDate = new Date().toLocaleDateString(
-        "en-GB",
-        {day:"2-digit", month:"long", year:"numeric"}
-    );
-
-    const payload = {
-        id: updateId,
-        title,
-        body,
-        version: version || siteVersion || "",
-        date: displayDate
-    };
-
-    setUpdateEditorMessage(
-        editingId ? "Saving update to Supabase..." : "Publishing update to Supabase..."
-    );
-
+    setUpdateEditorMessage(editingId ? "Saving official update…" : "Publishing official update…");
     try {
-        const { error: updateError } = await supabaseClient
-            .from("registry_updates")
-            .upsert(
-                {
-                    id: updateId,
-                    data: payload,
-                    updated_at: new Date().toISOString()
-                },
-                { onConflict: "id" }
-            );
-
-        if(updateError) throw updateError;
-
-        if(version) {
-            const { error: versionError } = await supabaseClient
-                .from("registry_settings")
-                .upsert(
-                    {
-                        setting_key: "current_version",
-                        setting_value: version,
-                        updated_at: new Date().toISOString()
-                    },
-                    { onConflict: "setting_key" }
-                );
-
-            if(versionError) throw versionError;
-            siteVersion = version;
-        }
-
-        delete editor.dataset.editingId;
+        await deskRpc('publish',{p_title:title,p_body:body,p_version:version,p_id:editingId||null});
+    delete editor.dataset.editingId;
         document.getElementById("updateTitleInput").value = "";
         document.getElementById("updateBodyInput").value = "";
 
@@ -11857,7 +12920,7 @@ async function publishRegistryUpdate() {
 }
 
 function editRegistryUpdate(id) {
-    if(userRole !== "staff" || staffRole !== "admin") return;
+    if(!canImplementPersonnel()) return;
 
     const update = registryUpdates.find(item => item.id === id);
     if(!update) return;
@@ -11874,7 +12937,7 @@ function editRegistryUpdate(id) {
 }
 
 async function deleteRegistryUpdate(id) {
-    if(userRole !== "staff" || staffRole !== "admin") return;
+    if(!canImplementPersonnel()) return;
     if(!await deskConfirm("Delete this public update from Supabase?")) return;
 
     setUpdateEditorMessage("Deleting update from Supabase...");
@@ -11906,7 +12969,7 @@ async function deleteRegistryUpdate(id) {
 }
 
 async function saveWebsiteVersion() {
-    if(userRole !== "staff" || staffRole !== "admin") return;
+    if(!canImplementPersonnel()) return;
 
     const input = document.getElementById("siteVersionInput");
     const value = input.value.trim();
