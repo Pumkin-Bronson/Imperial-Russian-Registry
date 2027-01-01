@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><style>body>header,body>main,body>.app{visibility:hidden}#spatial{visibility:visible!important}#deskLoad{display:none!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imperial Campaign Desk · V0.5.0</title><script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script><style>
+<!doctype html><html lang="en"><head><style>body>header,body>main,body>.app{visibility:hidden}#spatial{visibility:visible!important}#deskLoad{display:none!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imperial Campaign Desk · V0.5.1</title><script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#202226;color:#e9e5dc;font:13px system-ui}header{padding:12px 16px;background:#17191c;border-bottom:1px solid #9c8050;display:flex;gap:14px;align-items:center}h1{font:20px Georgia;margin:0;color:#d5b77b}small{color:#aaa}button,select,input{background:#36393f;color:#eee;border:1px solid #50535a;border-radius:4px;padding:7px}button{cursor:pointer}button:hover{border-color:#d5b77b;background:#45474d}nav{display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#292c31}main{display:grid;grid-template-columns:220px minmax(0,1fr) 245px;height:calc(100vh - 120px)}aside{overflow:auto;padding:12px;background:#292c31}h3{font-size:12px;color:#d5b77b;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #555;padding-bottom:8px}.library{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.shape{height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px}.shape svg{width:44px;height:42px;fill:#d5b77b;stroke:#d5b77b}.workspace{overflow:auto;background:#494c51;padding:32px;display:block;min-width:0;min-height:0}.canvas-container{margin:0 auto;box-shadow:0 5px 25px #0006}label{display:flex;justify-content:space-between;align-items:center;margin:7px 0;gap:6px}label input{width:100px}input[type=color]{height:30px;padding:2px}input[type=checkbox]{width:auto}.layer{display:flex;gap:4px;margin:4px 0}.layer .layer-name{flex:1;text-align:left;overflow:hidden}.active{border-color:#d5b77b}footer{padding:6px 12px;background:#17191c;color:#bbb} @media(max-width:850px){main{grid-template-columns:145px minmax(0,1fr) 190px}.workspace{padding:12px}}
 .canvas-container.transparent-bg{background-color:#fff;background-image:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0);background-size:20px 20px}.canvas-actions{display:grid;gap:6px;margin-top:8px}.colour-tools{display:flex;gap:4px;margin:0 0 9px;align-items:center}.colour-tools input{min-width:0;width:100%;font-family:monospace}.colour-tools button{padding:6px 8px;white-space:nowrap}.align-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.align-tools button{font-size:11px;padding:7px 3px}.layer{align-items:center}.layer button{padding:5px 6px}.layer .layer-name{min-width:0;flex:1;text-overflow:ellipsis;white-space:nowrap}.layer.drag-over{outline:1px solid #d5b77b}.layer-grip{cursor:grab;color:#aaa;padding:3px}.layer-actions{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.layer-actions button{font-size:11px}.layer button:disabled{opacity:.35;cursor:default}.text-panel input,.text-panel select{max-width:100%;min-width:0}.text-panel .font-input{width:100%}.text-panel .format-buttons{display:flex;gap:5px}.text-panel .format-buttons button{flex:1}.text-panel button[aria-pressed=true]{background:#77613b;border-color:#d5b77b}.text-panel button:disabled{opacity:.4}</style><style>body{margin:0;background:#38332f}#spatial{inset:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important}#spatial>nav,#spatial>aside,#spatial>footer,#spQuick{display:none!important}#spView{grid-area:1/1!important}#deskLoad{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;background:#38332f;color:#ead4a5;text-align:center;font:18px Georgia}#deskLoad[hidden],#deskDoc[hidden]{display:none!important}#deskDoc{position:fixed;z-index:10001;left:15%;right:15%;top:22%;bottom:12%;background:#f1e5c9;color:#503622;border:5px double #a98743;padding:30px;overflow:auto;font:18px Georgia;box-shadow:0 10px 30px #0006}#deskDoc{left:auto;right:12px;top:12px;bottom:auto;width:min(300px,35vw);padding:12px;font-size:14px;background:#f1e5c9ee}#deskActions button{display:block;margin:6px 0;width:100%}#deskClose{float:right;font-size:24px}#deskLoad input{max-width:320px}</style></head><body><header><h1>Imperial Design Studio</h1><small>V8.3 · Administrative correspondence prototype</small></header><nav id="toolbar"></nav><main><aside><h3>Geometric shapes</h3><div class="library" id="basic"></div><h3>19th-century military & heraldry</h3><div class="library" id="military"></div></aside><section class="workspace"><canvas id="canvas" width="1000" height="700"></canvas></section><aside><h3>Object properties</h3><div id="props"></div><div id="textPanel" class="text-panel" hidden><h3>Text formatting</h3><input id="fontFamily" class="font-input" list="fontList" placeholder="Search or type font name" aria-label="Font family"><datalist id="fontList"></datalist><label>Font size (px)<input id="fontSize" type="number" min="1" max="2000"></label><label>Text colour<input id="textColour" type="color"></label><div class="colour-tools"><input id="textHex" aria-label="Text HEX colour" maxlength="7"><button id="textCopy">Copy</button></div><div class="format-buttons"><button id="textBold" title="Bold"><b>B</b></button><button id="textItalic" title="Italic"><i>I</i></button><button id="textUnderline" title="Underline"><u>U</u></button></div><label>Text alignment<select id="textAlign"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option><option value="justify">Justify</option></select></label><small>Double-click text to edit. Drag circular handles to resize.</small></div><h3>Material &amp; Texture</h3><div id="materials"><label>Apply to<select id="matTarget"><option value="object">Selection</option><option value="canvas">Canvas</option></select></label><label>Texture target<select id="matSurface"><option value="auto">Automatic</option><option value="fill">Fill only</option><option value="stroke">Outline only</option><option value="both">Fill and outline</option></select></label><label>Material<select id="matKind"></select></label><canvas id="matPreview" width="200" height="80" style="width:100%;border:1px solid #777"></canvas><label>Tint<input id="matTint" type="color" value="#573824"></label><label>Scale %<input id="matScale" type="number" min="10" max="300" value="100"></label><label>Rotation °<input id="matAngle" type="number" value="0"></label><label>Intensity<input id="matStrength" type="range" min="0" max="100" value="80"></label><label>Fit<select id="matFit"><option>Repeat</option><option>Stretch</option><option>Cover</option></select></label><label>Offset X<input id="matX" type="number" value="0"></label><label>Offset Y<input id="matY" type="number" value="0"></label><button id="matImport">Import texture</button><input id="matFile" type="file" accept="image/*" hidden><button id="matApply">Apply material</button><button id="matClear">Solid colour</button><small>High-resolution generated textures or your own image. Select an object before applying.</small></div><h3>Alignment</h3><label>Align to<select id="alignMode"><option value="canvas">Canvas</option><option value="objects">Selected shapes</option></select></label><div id="alignTools" class="align-tools"></div><h3>Canvas</h3><label>Width<input id="cw" type="number" value="1000" min="1" max="6000"></label><label>Height<input id="ch" type="number" value="700" min="1" max="6000"></label><label>Background<input id="bg" type="color" value="#ffffff"></label><label>Transparent<input id="transparent" type="checkbox"></label><label>Auto align to canvas<input id="autoCanvas" type="checkbox" checked></label><label>Auto align to shapes<input id="autoShapes" type="checkbox" checked></label><label>Rotation snap (45°)<input id="rotationSnap" type="checkbox" checked></label><label>Grid snap<input id="snap" type="checkbox"></label><label>Zoom<input id="zoom" type="range" min="25" max="200" value="100"></label><div class="canvas-actions"><button id="resize">Apply dimensions</button><label>Padding (px)<input id="padding" type="number" min="0" max="1000" value="0"></label><button id="fitSelection">Fit canvas to selection</button><button id="fitArtwork">Fit canvas to artwork</button></div><h3>Layers</h3><small>Top layer appears in front. Drag rows to reorder.</small><div class="layer-actions"><button id="layerUp">↑ Up</button><button id="layerDown">↓ Down</button><button id="layerRename">Rename</button></div><div id="layers"></div></aside></main><footer id="status">Ready</footer><input type="file" id="file" hidden accept=".json,.svg,.png,.jpg,.jpeg"><script>
  'use strict';
@@ -482,7 +482,9 @@ function loadSceneTexture(url, onLoad, onProgress, onError) {
     // A user can replace textures many times in the designer. Bound the retained cache.
     if(sceneImageSources.size > 64) sceneImageSources.delete(sceneImageSources.keys().next().value);
     pending.then(source => {
-        onLoad(source.clone());
+        const texture=source.clone();
+        texture.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
+        onLoad(texture);
         invalidateSceneFrame();
     }, error => {
         if(sceneImageSources.get(url) === pending) sceneImageSources.delete(url);
@@ -496,9 +498,11 @@ function sceneTileTexture(canvas) {
         texture = new T.CanvasTexture(canvas);
         sceneTileSources.set(canvas, texture);
     }
-    return texture.clone();
+    const copy=texture.clone();
+    copy.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
+    return copy;
 }
-const view=el('spView'),scene=new T.Scene();scene.background=new T.Color('#38332f');const camera=new T.PerspectiveCamera(42,1,1,10000);const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:false,alpha:true,logarithmicDepthBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;view.append(renderer.domElement);const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=false;orbit.mouseButtons.LEFT=-1;orbit.mouseButtons.MIDDLE=T.MOUSE.ROTATE;orbit.mouseButtons.RIGHT=T.MOUSE.PAN;orbit.maxPolarAngle=Math.PI/2-.02;const ambient=new T.HemisphereLight(0xfff3db,0x51433a,1.3);scene.add(ambient);const sun=new T.DirectionalLight(0xffe4c0,2);sun.position.set(-300,600,350);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-700,right:700,top:700,bottom:-700,far:1800});sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00015;sun.shadow.normalBias=.12;scene.add(sun,sun.target);const floor=new T.Mesh(new T.PlaneGeometry(5000,5000),new T.MeshStandardMaterial({color:0x29231f}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);let clip=null;let chosen=new Set(),outlines=[];let data=[],meshes=new Map(),active=null,bookmarks=[],hist=[],index=-1,serial=0,transition=null;let env={background:'#38332f',ground:'#29231f',floor:true,size:5000,transparent:false,quality:'Standard',shadowQuality:'Balanced',shadowSoftness:3,shadowEnabled:true,sunPower:2,sunX:-300,sunY:600,sunZ:350};const presets={Cube:[80,80,80,'#b39458'],Cuboid:[100,70,50,'#b39458'],Sphere:[80,80,80,'#b39458'],Round:[100,100,8,'#b39458'],Oval:[120,75,8,'#b39458'],Triangle:[100,86.6,8,'#b39458'],Cone:[80,80,100,'#b39458'],Pyramid:[80,80,100,'#b39458'],Prism:[80,80,80,'#b39458'],Hexagon:[80,80,80,'#b39458'],Hemisphere:[80,80,40,'#b39458'],Torus:[80,80,25,'#b39458'],Tube:[80,80,80,'#b39458'],Plane:[100,100,.2,'#b39458'],Desk:[600,360,20,'#795236'],Book:[125,165,15,'#681b20'],Map:[150,120,1,'#e8d7a0'],Paper:[90,120,1,'#eee4cd'],Frame:[100,130,6,'#b39458'],Cylinder:[45,45,30,'#b39458'],Lamp:[38,38,25,'#b39458'],Shape:[80,80,10,'#b39458']};const status=s=>el('spStatus').textContent=s;const btn=(parent,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b};function state(){return {version:1,objects:data,bookmarks,env,ambient:ambient.intensity,camera:{position:camera.position.toArray(),target:orbit.target.toArray()}}}function record(){if(window.deskReadOnly)return;const next=JSON.stringify(state());if(hist[index]===next)return;hist=hist.slice(0,index+1);hist.push(next);index=hist.length-1;status(data.length+' objects · '+(active?.name||'No selection'))}function material(color,d){const glass=d?.glass&&d.glass!=='None';return new T.MeshPhysicalMaterial({color,roughness:d?.roughness??.8,metalness:d?.metalness??0,transmission:glass?(d.transmission??.95):0,ior:d?.ior??1.5,thickness:glass?(d.optical??5):0,attenuationColor:new T.Color(d?.tint||'#ffffff'),attenuationDistance:d?.absorption??100,emissive:new T.Color(d?.emissionColor||'#ffffff'),emissiveIntensity:d?.emission??0,envMapIntensity:d?.reflection??1})}function clearMesh(id){releasePivot();const g=meshes.get(id);if(!g)return;if(gizmo.object===g)gizmo.detach();scene.remove(g);g.traverse(o=>{if(o.shadow)o.shadow.dispose();if(o.geometry)o.geometry.dispose();if(o.material)for(const m of [].concat(o.material)){m.map?.dispose();m.dispose()}});meshes.delete(id)}const faceNames=['Right','Left','Top','Bottom','Front','Back'];let textureSide='All sides',textureDraft=null;
+const view=el('spView'),scene=new T.Scene();scene.background=new T.Color('#38332f');const camera=new T.PerspectiveCamera(42,1,1,10000);const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false,alpha:true,logarithmicDepthBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;view.append(renderer.domElement);const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=false;orbit.mouseButtons.LEFT=-1;orbit.mouseButtons.MIDDLE=T.MOUSE.ROTATE;orbit.mouseButtons.RIGHT=T.MOUSE.PAN;orbit.maxPolarAngle=Math.PI/2-.02;const ambient=new T.HemisphereLight(0xfff3db,0x51433a,1.3);scene.add(ambient);const sun=new T.DirectionalLight(0xffe4c0,2);sun.position.set(-300,600,350);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-700,right:700,top:700,bottom:-700,far:1800});sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00015;sun.shadow.normalBias=.12;scene.add(sun,sun.target);const floor=new T.Mesh(new T.PlaneGeometry(5000,5000),new T.MeshStandardMaterial({color:0x29231f}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);let clip=null;let chosen=new Set(),outlines=[];let data=[],meshes=new Map(),active=null,bookmarks=[],hist=[],index=-1,serial=0,transition=null;let env={background:'#38332f',ground:'#29231f',floor:true,size:5000,transparent:false,quality:'Standard',shadowQuality:'Balanced',shadowSoftness:3,shadowEnabled:true,sunPower:2,sunX:-300,sunY:600,sunZ:350};const presets={Cube:[80,80,80,'#b39458'],Cuboid:[100,70,50,'#b39458'],Sphere:[80,80,80,'#b39458'],Round:[100,100,8,'#b39458'],Oval:[120,75,8,'#b39458'],Triangle:[100,86.6,8,'#b39458'],Cone:[80,80,100,'#b39458'],Pyramid:[80,80,100,'#b39458'],Prism:[80,80,80,'#b39458'],Hexagon:[80,80,80,'#b39458'],Hemisphere:[80,80,40,'#b39458'],Torus:[80,80,25,'#b39458'],Tube:[80,80,80,'#b39458'],Plane:[100,100,.2,'#b39458'],Desk:[600,360,20,'#795236'],Book:[125,165,15,'#681b20'],Map:[150,120,1,'#e8d7a0'],Paper:[90,120,1,'#eee4cd'],Frame:[100,130,6,'#b39458'],Cylinder:[45,45,30,'#b39458'],Lamp:[38,38,25,'#b39458'],Shape:[80,80,10,'#b39458']};const status=s=>el('spStatus').textContent=s;const btn=(parent,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b};function state(){return {version:1,objects:data,bookmarks,env,ambient:ambient.intensity,camera:{position:camera.position.toArray(),target:orbit.target.toArray()}}}function record(){if(window.deskReadOnly)return;const next=JSON.stringify(state());if(hist[index]===next)return;hist=hist.slice(0,index+1);hist.push(next);index=hist.length-1;status(data.length+' objects · '+(active?.name||'No selection'))}function material(color,d){const glass=d?.glass&&d.glass!=='None';return new T.MeshPhysicalMaterial({color,roughness:d?.roughness??.8,metalness:d?.metalness??0,transmission:glass?(d.transmission??.95):0,ior:d?.ior??1.5,thickness:glass?(d.optical??5):0,attenuationColor:new T.Color(d?.tint||'#ffffff'),attenuationDistance:d?.absorption??100,emissive:new T.Color(d?.emissionColor||'#ffffff'),emissiveIntensity:d?.emission??0,envMapIntensity:d?.reflection??1})}function clearMesh(id){releasePivot();const g=meshes.get(id);if(!g)return;if(gizmo.object===g)gizmo.detach();scene.remove(g);g.traverse(o=>{if(o.shadow)o.shadow.dispose();if(o.geometry)o.geometry.dispose();if(o.material)for(const m of [].concat(o.material)){m.map?.dispose();m.dispose()}});meshes.delete(id)}const faceNames=['Right','Left','Top','Bottom','Front','Back'];let textureSide='All sides',textureDraft=null;
 function applyFaces(o,d,g){const geo=o.geometry,n=geo.attributes.normal,idx=geo.index;geo.clearGroups();const buckets=faceNames.map(()=>[]);let last=-1,start=0,count=idx?idx.count:n.count;for(let i=0;i<count;i+=3){let v=new T.Vector3();for(let j=0;j<3;j++){const k=idx?idx.getX(i+j):i+j;v.x+=n.getX(k);v.y+=n.getY(k);v.z+=n.getZ(k)}const a=[Math.abs(v.x),Math.abs(v.y),Math.abs(v.z)],axis=a.indexOf(Math.max(...a)),side=axis*2+((axis===0?v.x:axis===1?v.y:v.z)<0?1:0);for(let j=0;j<3;j++)buckets[side].push(idx?idx.getX(i+j):i+j)}let offset=0;geo.setIndex(buckets.flat());for(let i=0;i<6;i++){if(buckets[i].length)geo.addGroup(offset,buckets[i].length,i);offset+=buckets[i].length;}const base=o.material;o.material=faceNames.map((name,i)=>{const m=base.clone(),f=d.faces[name]??d.faces['All sides'];if(!f)return m;m.color.set(f.colour||'#ffffff');if(f.image){loadSceneTexture(f.image,t=>{if(meshes.get(d.id)!==g){t.dispose();return}t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;const w=i<2?d.l:d.w,h=i===2||i===3?d.l:d.h;const scale=Math.max(.1,f.scale/100),aspect=t.image.width/t.image.height;let x=1/scale,y=1/scale;if(f.fit==='Repeat'){x=w/(256*scale);y=h/(256*scale)}else if(f.fit==='Cover'){const r=w/Math.max(1,h);x=Math.min(1,r/aspect)/scale;y=Math.min(1,aspect/r)/scale}t.repeat.set(x,y);t.center.set(.5,.5);t.rotation=-f.angle*Math.PI/180;t.offset.set(f.x/Math.max(1,w),-f.y/Math.max(1,h));m.map=t;m.needsUpdate=true})}return m});base.dispose()}
 function texturePanel(p,d){heading(p,'Material & Texture');const wrap=document.createElement('div');p.append(wrap);const defaults={kind:'Mahogany',tint:materials.Mahogany,scale:100,angle:0,strength:80,fit:'Repeat',x:0,y:0};let cfg={...defaults,...(textureDraft?.cfg||{})},source=textureDraft?.source||null,sourceURL=textureDraft?.sourceURL||null,tile=null,cache='',timer;const side=field(wrap,'Surface',textureSide,['All sides','Top','Bottom','Front','Back','Left','Right'],v=>{textureSide=v;remember();});const saved=d.faces?.[textureSide]??d.faces?.['All sides'];if(!textureDraft&&saved)cfg={...defaults,...saved};const controls={};const preview=document.createElement('canvas');preview.width=200;preview.height=80;preview.style.cssText='width:100%;border:1px solid #777';function remember(){textureDraft={cfg:{...cfg},source,sourceURL}}function update(){remember();clearTimeout(timer);timer=setTimeout(draw,80)}function draw(){const key=[cfg.kind,cfg.tint,cfg.strength,sourceURL].join('|');if(!tile||key!==cache){tile=materialTile({...cfg,source});cache=key}const ctx=preview.getContext('2d'),pat=ctx.createPattern(tile,'repeat'),sc=cfg.scale/100;let x=256*sc/tile.width,y=256*sc/tile.height;if(cfg.fit==='Stretch'){x=200*sc/tile.width;y=80*sc/tile.height}else if(cfg.fit==='Cover')x=y=Math.max(200/tile.width,80/tile.height)*sc;const a=cfg.angle*Math.PI/180;pat.setTransform(new DOMMatrix([Math.cos(a)*x,Math.sin(a)*x,-Math.sin(a)*y,Math.cos(a)*y,cfg.x,cfg.y]));ctx.fillStyle=pat;ctx.fillRect(0,0,200,80)}function f(label,key,opt){return controls[key]=field(wrap,label,cfg[key],opt,v=>{cfg[key]=v;update()})}const kind=f('Material','kind',Object.keys(materials));kind.onchange=()=>{cfg.kind=kind.value;cfg.tint=materials[cfg.kind];controls.tint.value=cfg.tint;hex.value=cfg.tint.toUpperCase();update()};wrap.append(preview);const tint=f('Tint','tint','color');const row=document.createElement('div');row.className='colour-tools';const hex=document.createElement('input');hex.value=cfg.tint.toUpperCase();hex.maxLength=7;row.append(hex);btn(row,'Copy',async()=>{try{await navigator.clipboard.writeText(hex.value)}catch{hex.select();document.execCommand('copy')}});wrap.append(row);tint.oninput=()=>{cfg.tint=tint.value;hex.value=cfg.tint.toUpperCase();update()};hex.onchange=()=>{let v=hex.value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){cfg.tint=v;tint.value=v;update()}hex.value=cfg.tint.toUpperCase()};f('Scale %','scale');f('Rotation °','angle');const strength=f('Intensity','strength');strength.type='range';strength.min=0;strength.max=100;strength.oninput=()=>{cfg.strength=Number(strength.value);update()};f('Fit','fit',['Repeat','Stretch','Cover']);f('Offset X','x');f('Offset Y','y');const imp=document.createElement('input');imp.type='file';imp.accept='image/*';imp.hidden=true;wrap.append(imp);btn(wrap,'Import texture',()=>imp.click());function loadSource(url){const im=new Image();im.onload=()=>{source=im;sourceURL=url;update()};im.src=url}imp.onchange=()=>{const file=imp.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{cfg.kind='Custom texture';kind.value=cfg.kind;cfg.tint='#ffffff';tint.value=cfg.tint;hex.value=cfg.tint;loadSource(r.result)};r.readAsDataURL(file)};if(!source&&sourceURL)loadSource(sourceURL);else if(!textureDraft&&saved?.sourceURL)loadSource(saved.sourceURL);btn(wrap,'Load selected surface material',()=>{const f=d.faces?.[textureSide]??d.faces?.['All sides'];if(!f){alert('No saved material on this surface.');return}textureDraft={cfg:{...defaults,...f},source:null,sourceURL:f.sourceURL||null};if(f.sourceURL){const im=new Image();im.onload=()=>{textureDraft.source=im;select(d,true)};im.src=f.sourceURL}else select(d,true)});function commit(clear){if(active!==d)return;remember();cfg.scale=Math.max(10,Math.min(300,Number(cfg.scale)||100));if(!clear&&cfg.kind==='Custom texture'&&!source){alert('Import a texture image first.');return}draw();const entry={...cfg,colour:clear?cfg.tint:'#ffffff',image:clear?null:tile.toDataURL(),sourceURL:sourceURL||null};edit(o=>{if(!o.faces){o.faces={};if(o.texture)o.faces['All sides']={...defaults,image:o.texture,colour:'#ffffff'}}if(textureSide==='All sides')o.faces={'All sides':entry};else o.faces[textureSide]=entry;delete o.texture})}btn(wrap,'Apply material',()=>commit(false));btn(wrap,'Solid colour',()=>commit(true));const note=document.createElement('small');note.textContent='Faces use local object axes. Front = +Z. Curved surfaces are divided by dominant normal. Imported artwork remains separate.';wrap.append(note);remember();draw()}
 function configureShadow(light){if(!light.shadow)return;const max=renderer.capabilities.maxTextureSize;const size=Math.min(env.shadowQuality==='High'?2048:env.shadowQuality==='Fast'?512:1024,light.isPointLight?1024:max);const n=Math.min(size,max);if(light.shadow.mapSize.x!==n){light.shadow.map?.dispose();light.shadow.map=null;light.shadow.mapSize.set(n,n)}light.shadow.radius=Math.max(0,Math.min(8,Number(env.shadowSoftness)||0));light.shadow.bias=-.00015;light.shadow.normalBias=.12;light.shadow.camera.near=.5;if(light.isPointLight||light.isSpotLight)light.shadow.camera.far=light.distance>0?Math.max(2,light.distance):2500;light.shadow.camera.updateProjectionMatrix();light.shadow.needsUpdate=true;}
@@ -568,7 +572,7 @@ function syncCoverAttachments(){for(const d of data){if(!d.coverAttachment)conti
     const geometryMoving = Boolean(movingDeskObject || animatingObjects || (published && gesture?.moved));
     const moving = Boolean(hasDeskTween || movingCamera || geometryMoving);
     if(published && !moving && !sceneNeedsFrame && !publishedWasMoving &&
-        !publishedNeedsShadow && !(deskBusy || !!gesture)) return;
+        !publishedNeedsShadow && !gesture) return;
 
     tickBooks();
     tickDrawers();
@@ -577,7 +581,7 @@ function syncCoverAttachments(){for(const d of data){if(!d.coverAttachment)conti
     syncDrawerObjects();
     orbit.update();
     if(published) {
-        renderPublishedDesk(now, moving || (deskBusy || !!gesture), geometryMoving);
+        renderPublishedDesk(now, moving || !!gesture, geometryMoving);
         return;
     }
 
@@ -685,12 +689,40 @@ function invalidateDeskShadow() {
     invalidateSceneFrame();
 }
 
+const publishedPixelBudgets=[5500000,3000000,1650000,950000];
+let publishedMotionTier=0, publishedLastMotionFrame=null;
+let publishedSlowFrames=0, publishedSteadyFrames=0, publishedLastTierChange=-Infinity;
+
+function motionPixelBudget(now,moving) {
+    if(!moving) {
+        publishedLastMotionFrame=null;
+        return publishedPixelBudgets[0];
+    }
+    if(publishedLastMotionFrame!==null) {
+        const interval=now-publishedLastMotionFrame;
+        publishedSlowFrames=interval>44?publishedSlowFrames+1:0;
+        publishedSteadyFrames=interval<21?publishedSteadyFrames+1:0;
+        if(publishedSlowFrames>=3 && publishedMotionTier<publishedPixelBudgets.length-1
+            && now-publishedLastTierChange>=500) {
+            publishedMotionTier++;
+            publishedSlowFrames=0;
+            publishedLastTierChange=now;
+        } else if(publishedSteadyFrames>=45 && publishedMotionTier>0
+            && now-publishedLastTierChange>=1500) {
+            publishedMotionTier--;
+            publishedSteadyFrames=0;
+            publishedLastTierChange=now;
+        }
+    }
+    publishedLastMotionFrame=now;
+    return publishedPixelBudgets[publishedMotionTier];
+}
+
 function renderPublishedDesk(now, moving, geometryMoving) {
     renderer.shadowMap.autoUpdate = false;
     const pixels = Math.max(1, view.clientWidth * view.clientHeight);
-    const budget = moving ? 850000 : 1450000;
-    const ratio = Math.max(.55, Math.min(devicePixelRatio, moving ? 1 : 1.35, Math.sqrt(budget / pixels)));
-    if(renderer.getPixelRatio() !== ratio) {
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(motionPixelBudget(now,moving) / pixels));
+    if(Math.abs(renderer.getPixelRatio() - ratio) > .005) {
         renderer.setPixelRatio(ratio);
         invalidateSceneFrame();
     }
@@ -741,8 +773,141 @@ function deskTween(duration, update, movesObjects = true) {
     });
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function buildDeskPaper(d,g,box){const w=d.w,l=d.l,h=Math.max(.5,d.h),fold=new T.Group();g.add(fold);fold.position.z=-l/6;const base=box(w,h,l/3,d.color,h/2);base.position.z=0;const upper=new T.Group(),lower=new T.Group();upper.position.z=-l/6;lower.position.z=l/6;g.add(upper,lower);for(const [hinge,sign] of [[upper,-1],[lower,1]]){const m=box(w,h,l/3,d.color,h/2);hinge.add(m);m.position.z=sign*l/6;}fold.removeFromParent();const wax=new T.Mesh(new T.CylinderGeometry(w*.055,w*.06,2.5,40),new T.MeshStandardMaterial({color:0x8c2028,roughness:.55}));wax.position.set(0,4,0);g.add(wax);g.userData.paper={upper,lower,wax};setFold(g,d.type==='Dispatch'?1:0);wax.visible=d.type==='Dispatch';}
-function setFold(g,t){const p=g.userData.paper;if(!p)return;p.upper.rotation.x=Math.PI*t;p.lower.rotation.x=-Math.PI*t;p.lower.position.y=t*2;p.upper.position.y=t;}
+// Preserve the Design Studio's half-fold document, three-panel dispatch and wax finishes.
+function buildDeskPaper(d,group,box) {
+    const thickness=Math.max(.2,d.h*.35);
+    const length=d.l/(d.type==='Document'?2:3);
+    const signs=d.type==='Document'?[1]:[-1,1];
+    box(d.w,thickness,length,d.color,thickness/2);
+    const folds=signs.map(sign=>{
+        const hinge=new T.Group();
+        hinge.position.set(0,thickness*(sign===1?2.3:1.25),sign*length/2);
+        const page=box(d.w,thickness,length,d.color);
+        page.position.z=sign*length/2;
+        hinge.add(page);
+        group.add(hinge);
+        return {hinge,sign};
+    });
+    const color=d.waxColour||'#8b2525';
+    const wax=new T.Mesh(new T.CylinderGeometry(d.w*.062,d.w*.069,thickness*2,40),
+        new T.MeshStandardMaterial({color,roughness:.38}));
+    wax.position.y=thickness*4.5;
+    const impression=new T.Mesh(new T.TorusGeometry(d.w*.044,thickness*.25,8,40),
+        new T.MeshStandardMaterial({color,roughness:.49}));
+    impression.rotation.x=-Math.PI/2;
+    impression.position.y=thickness*.9;
+    wax.add(impression);
+    wax.castShadow=true;
+    group.add(wax);
+    group.userData.paper={folds,wax};
+    setFold(group,1-(d.paperOpen??0));
+    wax.visible=(d.paperOpen??0)===0&&!['none','broken'].includes(d.waxState);
+    if(d.waxState==='poured') {
+        wax.scale.set(1.3,1,.8);
+        impression.visible=false;
+    }
+}
+function setFold(group,closed) {
+    for(const {hinge,sign} of group.userData.paper.folds) {
+        const fraction=sign===1?Math.min(closed*1.6,1):Math.max((closed-.38)/.62,0);
+        hinge.rotation.x=-sign*Math.PI*fraction;
+    }
+}
+
+// Camera and travel shared by the public and staff desks.
+const deskVector = (x,y,z) => new T.Vector3(x,y,z);
+const deskMotionMedia = matchMedia('(prefers-reduced-motion: reduce)');
+function deskAnimate(ms,update,geometry=true) {
+    if(!deskMotionMedia.matches) return deskTween(ms,update,geometry);
+    update(1);
+    if(geometry) invalidateDeskShadow();
+    else invalidateSceneFrame();
+    return Promise.resolve();
+}
+function deskCamera(position,target,ms=1050) {
+    const previousTarget=orbit.target.clone();
+    const from=new T.Spherical().setFromVector3(camera.position.clone().sub(previousTarget));
+    const to=new T.Spherical().setFromVector3(position.clone().sub(target));
+    const delta=Math.atan2(Math.sin(to.theta-from.theta),Math.cos(to.theta-from.theta));
+    const offset=new T.Spherical();
+    return deskAnimate(ms,t=>{
+        orbit.target.lerpVectors(previousTarget,target,t);
+        offset.set(T.MathUtils.lerp(from.radius,to.radius,t),T.MathUtils.lerp(from.phi,to.phi,t),from.theta+delta*t);
+        camera.position.setFromSpherical(offset).add(orbit.target);
+        orbit.update();
+    },false);
+}
+function deskRaiseCamera() {
+    return deskCamera(camera.position.clone().add(deskVector(0,175,0)),orbit.target.clone(),440);
+}
+function deskAltitude(width,length) {
+    const aspect=Math.max(.28,camera.aspect);
+    return Math.max(320,Math.max(length,width/aspect)*1.6);
+}
+function deskOverhead(target,altitude,dock=false) {
+    const focus=target.clone();
+    if(dock) focus.z+=altitude*.12;
+    return deskCamera(focus.clone().add(deskVector(0,altitude,.12)),focus,1180);
+}
+function deskShift(object,destination,ms=520) {
+    const from=object.position.clone();
+    return deskAnimate(ms,t=>object.position.lerpVectors(from,destination,t));
+}
+function deskBounds(object) {
+    object.updateWorldMatrix(true,true);
+    const bounds=new T.Box3();
+    object.traverseVisible(child=>{
+        if(!child.isMesh) return;
+        if(!child.geometry.boundingBox) child.geometry.computeBoundingBox();
+        bounds.union(child.geometry.boundingBox.clone().applyMatrix4(child.matrixWorld));
+    });
+    return bounds;
+}
+function deskSurfaceAt(id,x,z) {
+    const surface=meshes.get(id);
+    surface.updateWorldMatrix(true,true);
+    const above=new T.Raycaster(deskVector(x,2000,z),deskVector(0,-1,0));
+    return above.intersectObject(surface,true)[0]?.point.y ?? deskBounds(surface).max.y;
+}
+function deskCrossHeight(from,to,movingBounds,obstacles) {
+    const movingSize=movingBounds.getSize(new T.Vector3());
+    const start=deskVector(from.x,0,from.z),end=deskVector(to.x,0,to.z);
+    const ray=new T.Ray(start,end.clone().sub(start).normalize());
+    const length=start.distanceTo(end);
+    let top=-Infinity;
+    for(const obstacle of obstacles) {
+        if(!obstacle?.visible) continue;
+        const box=deskBounds(obstacle);
+        const footprint=new T.Box3(deskVector(box.min.x-movingSize.x/2,-1,box.min.z-movingSize.z/2),
+            deskVector(box.max.x+movingSize.x/2,1,box.max.z+movingSize.z/2));
+        const hit=ray.intersectBox(footprint,new T.Vector3());
+        if(footprint.containsPoint(start) || (hit&&hit.distanceTo(start)<=length)) top=Math.max(top,box.max.y);
+    }
+    return top;
+}
+async function deskCarry(object,surface,clearance,obstacles,altitude) {
+    const from=object.position.clone(),bounds=deskBounds(object);
+    const lift=from.y-bounds.min.y;
+    const landing=deskVector(surface.x,surface.y+lift+.6,surface.z);
+    const y=Math.max(clearance,deskCrossHeight(from,landing,bounds,obstacles)+16,from.y+20,landing.y+26)+lift;
+    const raised=deskVector(from.x,y,from.z);
+    const overDesk=deskVector(landing.x,y,landing.z);
+    await deskShift(object,raised,560);
+    await Promise.all([deskShift(object,overDesk,920),deskOverhead(surface,altitude)]);
+    await deskShift(object,landing,620);
+    return {from,raised,overDesk,landing};
+}
+async function deskReturn(object,trip) {
+    await deskShift(object,trip.overDesk,460);
+    await deskShift(object,trip.raised,800);
+    await deskShift(object,trip.from,520);
+}
+async function deskBookHinge(hinge,angle) {
+    if(!hinge) return;
+    const start=hinge.rotation.z;
+    await deskAnimate(920,t=>{hinge.rotation.z=T.MathUtils.lerp(start,angle,t);});
+}
+
 const deskRoutesById = {
     13:'personnel',29:'ranks',47:'receipt',48:'commission',49:'departure',50:'pending',
     76:'updates',77:'jurisdiction',79:'archive',80:'forms',82:'manuals',
@@ -750,40 +915,32 @@ const deskRoutesById = {
 };
 for(const type of ['Dispatch','Document','Document box']) presets[type]=[200,300,1,'#e7d5af'];
 const deskChoosing = new Set([50,80,103]);
-const deskVector = (x,y,z)=>new T.Vector3(x,y,z);
-const deskWorkSurface=deskVector(20,84,160);
-const deskMotionMedia=matchMedia('(prefers-reduced-motion: reduce)');
+const deskTemplateIds=[135,149,152,153,154,155,156,157,159,160];
+const deskWorkSurface=deskVector(0,69,80.31);
 const deskPost=(message,info={})=>parent.postMessage({vamAdmin:message,...info},location.origin);
-let deskPermissions = new Set();
+let deskPermissions=new Set();
 let deskActionsQueue=Promise.resolve();
 let deskSceneLoaded=false;
 let deskViewVisible=true;
 let deskRitual=null;
+let deskPaneSequence=0;
+let deskSession=null;
+const deskFiledPapers=[];
 let gesture=null;
 
-function deskAnimate(ms,update,geometry=true) {
-    if(deskMotionMedia.matches) {
-        update(1);invalidateSceneFrame();return Promise.resolve();
-    }
-    return deskTween(ms,update,geometry);
-}
-function deskCamera(p,q,ms=550) {
-    const a=camera.position.clone(), b=orbit.target.clone();
-    return deskAnimate(ms,t=>{camera.position.lerpVectors(a,p,t);orbit.target.lerpVectors(b,q,t);orbit.update();},false);
-}
-function deskOverhead(target,altitude) {
-    return deskCamera(target.clone().add(deskVector(0,altitude,0.1)),target);
-}
-function deskShift(object,destination,ms=330) {
-    const from=object.position.clone();
-    return deskAnimate(ms,t=>object.position.lerpVectors(from,destination,t));
-}
 function deskMotionQueue(action) {
     deskActionsQueue=deskActionsQueue.then(async()=>{
         deskBusy=true;
+        orbit.enabled=false;
         try { await action(); }
-        catch(error) { console.error(error); deskPost('failed',{message:'The writing desk could not complete that animation.'}); }
-        finally {deskBusy=false;invalidateSceneFrame();}
+        catch(error) {
+            console.error(error);
+            deskPost('failed',{message:'The writing desk could not complete that animation.'});
+        } finally {
+            deskBusy=false;
+            orbit.enabled=true;
+            invalidateSceneFrame();
+        }
     });
     return deskActionsQueue;
 }
@@ -799,138 +956,229 @@ function deskHits(event,objects) {
     cast(event);
     return ray.intersectObjects(objects,true).filter(hit=>deskVisible(hit.object));
 }
-function deskDrawerContents(target,width,length,folded=false) {
-    const group=new T.Group();
-    const paper=new T.Mesh(new T.BoxGeometry(width,1.2,length),new T.MeshStandardMaterial({color:'#e3cc9b',roughness:.88}));
-    paper.receiveShadow=true;
-    group.add(paper);
-    if(folded) {
-        const seal=new T.Mesh(new T.CylinderGeometry(7,7,1.2,16),new T.MeshStandardMaterial({color:'#822326'}));
-        seal.position.y=1;group.add(seal);
-    }
-    group.position.copy(target);
-    scene.add(group);
-    return group;
-}
 function deskDisposeTemporary(object) {
     object.removeFromParent();
     object.traverse(item=>{
         if(item.isMesh) {item.geometry.dispose();item.material.dispose();}
     });
 }
+function deskCopyModel(id) {
+    const source=meshes.get(id);
+    if(!source) throw Error('Desk stationery template '+id+' is missing.');
+    const copies=new Map();
+    function copy(item) {
+        const part=item.isMesh ? new T.Mesh(item.geometry,item.material) : new T.Group();
+        part.position.copy(item.position);
+        part.quaternion.copy(item.quaternion);
+        part.scale.copy(item.scale);
+        part.visible=item.visible;
+        part.castShadow=item.castShadow;
+        part.receiveShadow=item.receiveShadow;
+        copies.set(item,part);
+        for(const child of item.children) part.add(copy(child));
+        return part;
+    }
+    const replica=copy(source);
+    source.updateWorldMatrix(true,false);
+    source.matrixWorld.decompose(replica.position,replica.quaternion,replica.scale);
+    replica.visible=true;
+    if(source.userData.bookHinge) {
+        const hinge=copies.get(source.userData.bookHinge);
+        replica.userData.bookHinge=hinge;
+        for(const decoration of data.filter(item=>item.coverAttachment?.book===id)) {
+            const detail=deskCopyModel(decoration.id);
+            new T.Matrix4().fromArray(decoration.coverAttachment.matrix)
+                .decompose(detail.position,detail.quaternion,detail.scale);
+            hinge.add(detail);
+        }
+    }
+    if(source.userData.paper) {
+        const {folds,wax}=source.userData.paper;
+        replica.userData.paper={wax:copies.get(wax),folds:folds.map(({hinge,sign})=>({hinge:copies.get(hinge),sign}))};
+    }
+    return replica;
+}
 function deskContainer(d,host) {
-    const moving=host.userData.drawerSlide || host.userData.dispatchHinge;
-    if(!moving) return {motion:()=>Promise.resolve(),target:()=>host.getWorldPosition(new T.Vector3())};
-    const slide=host.userData.drawerSlide===moving;
-    const closed=slide?moving.position.z:moving.rotation.x;
+    const moving=host.userData.drawerSlide||host.userData.dispatchHinge;
+    const slide=host.userData.drawerSlide;
+    const closed=slide?moving.position.z:moving?.rotation.x??0;
+    const travel=d.l*(d.id===82?1.42:1.12);
+    const anchor=deskVector(0,d.h*.23,d.id===82?45:55);
     return {
-        motion(open) {
-            const from=slide?moving.position.z:moving.rotation.x;
-            const to=open?(slide?closed+d.l*.90:closed-Math.PI*.50):closed;
-            return deskAnimate(420,t=>{
-                if(slide) moving.position.z=from+(to-from)*t;
-                else moving.rotation.x=from+(to-from)*t;
-            });
+        anchor:slide||host,
+        offset() {
+            if(!slide) return new T.Vector3();
+            return moving.getWorldPosition(new T.Vector3())
+                .sub(host.localToWorld(deskVector(moving.position.x,moving.position.y,closed)));
         },
-        target() {
-            return slide ? moving.localToWorld(deskVector(0,d.h*.35,d.l*.17))
-                : host.localToWorld(deskVector(0,d.h*.34,0));
+        target(open) {
+            if(!slide) return host.localToWorld(deskVector(0,d.h*.28,0));
+            const offset=open?closed+travel-moving.position.z:0;
+            return moving.localToWorld(anchor.clone().add(deskVector(0,0,offset)));
+        },
+        motion(open) {
+            if(!moving) return Promise.resolve();
+            const from=slide?moving.position.z:moving.rotation.x;
+            const to=open?(slide?closed+travel:closed-105*Math.PI/180):closed;
+            return deskAnimate(820,t=>{
+                if(slide) moving.position.z=T.MathUtils.lerp(from,to,t);
+                else moving.rotation.x=T.MathUtils.lerp(from,to,t);
+            });
         }
     };
 }
-async function deskOpen(d) {
-    if(deskCurrent||deskRitual||!deskPermissions.has(deskRoutesById[d.id])) return;
-    const host=meshes.get(d.id);
-    const route=deskRoutesById[d.id];
-    const pane={d,host,route,papers:[],phase:'opening'};
-    deskCurrent=pane;
-    if(d.type==='Book') {
-        pane.book={position:host.position.clone(),rotation:host.quaternion.clone(),cover:host.userData.bookHinge?.rotation.z||0};
-        const home=host.position.clone(), rotation=host.quaternion.clone(), flat=new T.Quaternion();
-        await Promise.all([
-            deskOverhead(deskWorkSurface,950),
-            deskAnimate(560,t=>{
-                host.position.lerpVectors(home,deskWorkSurface,t);
-                host.quaternion.copy(rotation).slerp(flat,t);
-                if(host.userData.bookHinge)host.userData.bookHinge.rotation.z=pane.book.cover+(2.55-pane.book.cover)*t;
-            })
-        ]);
-    } else {
-        pane.container=deskContainer(d,host);
-        await pane.container.motion(true);
-        pane.center=pane.container.target();
-        await deskOverhead(pane.center,Math.max(400,Math.max(d.w,d.l)*1.30));
+function deskMountDocuments(pane,count) {
+    const {d,container}=pane;
+    const dispatch=d.id===103, manuals=d.id===82, accounts=d.id===105;
+    const authorAnchor=meshes.get(dispatch?135:manuals?149:accounts?159:160);
+    const reference=meshes.get(78);
+    const stackIds=d.id===80?[153,152,154]:[154,153,152];
+    const stackTurn=[0,-.035,.045];
+    const movement=container.offset();
+    for(let index=0;index<Math.min(count,3);index++) {
+        const authored=dispatch?135:manuals?149:accounts?159:deskChoosing.has(d.id)?stackIds[index]:160;
+        const copy=deskCopyModel(authored);
+        const depth=dispatch?index*6:index*12;
+        copy.position.copy(authorAnchor.position);
+        // The shared shallow drawers match the authored Register Review sheet offset.
+        if(!dispatch&&!manuals&&!accounts) copy.position.add(pane.host.position).sub(reference.position);
+        copy.position.add(deskVector(-depth,count>1?(Math.min(count,3)-index-1)*3:0,-depth));
+        if(index) copy.rotateY(stackTurn[index]);
+        if(accounts) {
+            // The folded accounts sheet keeps the authored lateral placement inside the short drawer.
+            copy.position.z=pane.host.position.z-16;
+        }
+        copy.position.add(movement);
+        scene.add(copy);
+        container.anchor.attach(copy);
+        pane.papers.push(copy);
     }
-    if(!deskPermissions.has(route)) return deskShut();
-    if(deskChoosing.has(d.id)) {
-        pane.phase='choose';
-        deskPost('choose',{id:d.id,route});
-    } else {
-        pane.phase='reading';
-        deskPost('open',{id:d.id,tab:route});
+    if(pane.papers.length) invalidateDeskShadow();
+}
+function deskSlotInTray(id,slot) {
+    const tray=meshes.get(137);
+    const copy=deskCopyModel(id);
+    const rest=tray.getWorldPosition(new T.Vector3());
+    // The two authored tray stacks are staged beside the model. Keep their fold, turn and offsets.
+    const rows=id>=155?[155,156,157]:[154,153,152];
+    const base=meshes.get(rows[0]).position;
+    const delta=copy.position.clone().sub(base);
+    copy.position.set(rest.x+(id>=155?21:-26)+delta.x,
+        rest.y+7+slot*2.7,rest.z+(id>=155?29:-21)+delta.z);
+    copy.position.y+=Math.min(Math.max(delta.y,0),1.4);
+    return copy;
+}
+function deskDisplayFiled(type) {
+    const id=type==='answer'?155:154;
+    if(deskFiledPapers.length===3) deskFiledPapers.shift().object.removeFromParent();
+    const file={id,object:null};
+    deskFiledPapers.push(file);
+    for(const [slot,entry] of deskFiledPapers.entries()) {
+        const base=entry.id===155?[155,156,157]:[154,153,152];
+        entry.object?.removeFromParent();
+        entry.object=deskSlotInTray(base[slot],slot);
+        scene.add(entry.object);
+    }
+    invalidateDeskShadow();
+}
+function deskObstacles() {
+    return [61,88,103,105,128,129,130,137,142,143,144].map(id=>meshes.get(id));
+}
+async function deskBringDocument(pane,object) {
+    const liftFloor=pane.d.type==='Dispatch box' ? pane.host.position.y+pane.d.h+18
+        : Math.max(deskBounds(pane.host).min.y+pane.d.h+14,object.getWorldPosition(new T.Vector3()).y+24);
+    scene.attach(object);
+    const size=deskBounds(object).getSize(new T.Vector3());
+    pane.object=object;
+    pane.trip=await deskCarry(object,deskWorkSurface,liftFloor,
+        deskObstacles().filter(obstacle=>obstacle!==pane.host&&obstacle!==object),
+        deskAltitude(Math.max(480,size.x),Math.max(460,size.z)));
+    const hinge=object.userData.bookHinge;
+    if(hinge) {
+        pane.leafAngle=hinge.rotation.z;
+        await deskBookHinge(hinge,Math.PI*.94);
     }
 }
-function deskShowDocuments(pane,count) {
-    if(pane.phase!=='choose') return;
-    pane.papers.forEach(deskDisposeTemporary);
-    pane.papers=[];
-    count=Math.max(0,Math.min(6,Number(count)||0));
-    const width=Math.min(74,pane.d.w*.22);
-    const length=Math.min(108,pane.d.l*.29);
-    for(let i=0;i<count;i++) {
-        const pos=pane.center.clone().add(deskVector((i%3-1)*(width+6),4+Math.floor(i/3)*2,
-            (Math.floor(i/3)-.45)*(length*.72)));
-        const paper=deskDrawerContents(pos,width,length,true);
-        paper.userData.deskSheet=i;
-        pane.papers.push(paper);
+async function deskBringBook(pane) {
+    const {host}=pane;
+    const hinge=host.userData.bookHinge;
+    pane.book={position:host.position.clone(),angle:hinge?.rotation.z??0};
+    const center=deskBounds(host).getCenter(new T.Vector3());
+    const exit=host.position.clone();
+    exit.z=-150;
+    // Withdraw the closed book through the shelf opening at its original elevation.
+    await Promise.all([
+        deskShift(host,exit,880),
+        deskOverhead(deskVector(center.x,center.y,-238),deskAltitude(pane.d.w,pane.d.l))
+    ]);
+    pane.object=host;
+    pane.trip=await deskCarry(host,deskWorkSurface,host.position.y+35,[],
+        deskAltitude(pane.d.w*2.15,pane.d.l*1.12));
+    await deskBookHinge(hinge,Math.PI*.94);
+}
+function deskAskContents(pane) {
+    return new Promise(resolve=>{
+        const deadline=setTimeout(()=>{pane.receive=null;resolve(0);},7500);
+        pane.receive=count=>{
+            clearTimeout(deadline);
+            pane.receive=null;
+            resolve(Math.max(0,Math.min(3,Math.floor(Number(count)||0))));
+        };
+        deskPost('contentsRequest',{id:pane.d.id,opening:pane.opening});
+    });
+}
+async function deskOpen(d) {
+    const route=deskRoutesById[d?.id];
+    if(deskCurrent||deskRitual||!deskPermissions.has(route)) return;
+    const host=meshes.get(d.id);
+    const pane={d,host,route,papers:[],phase:'opening',opening:++deskPaneSequence};
+    deskCurrent=pane;
+    const choosing=deskChoosing.has(d.id);
+    const cameraRising=deskRaiseCamera();
+    const count=choosing?await deskAskContents(pane):1;
+    await cameraRising;
+    if(!deskPermissions.has(route)||pane.cancelled) return;
+    if(d.type==='Book') await deskBringBook(pane);
+    else {
+        pane.container=deskContainer(d,host);
+        if(d.id!==137) deskMountDocuments(pane,count);
+        pane.center=pane.container.target(true);
+        const depth=choosing&&d.type==='Drawer'?Math.min(d.l,465):d.l;
+        await Promise.all([pane.container.motion(true),deskOverhead(pane.center,deskAltitude(d.w,depth),choosing)]);
+        if(!choosing&&pane.papers[0]) await deskBringDocument(pane,pane.papers[0]);
     }
-    invalidateSceneFrame();
+    if(!deskPermissions.has(route)||pane.cancelled) return;
+    pane.phase=choosing?'choose':'reading';
+    deskPost(choosing?'choose':'open',{id:d.id,tab:route,opening:pane.opening});
 }
 async function deskTake(pane,request,index) {
-    if(pane.phase!=='choose'||!deskPermissions.has(pane.route)) return;
+    if(pane?.phase!=='choose'||!deskPermissions.has(pane.route)) return;
     pane.phase='reading';
-    const paper=pane.papers[Math.min(pane.papers.length-1,Math.max(0,Number(index)||0))]
-        || deskDrawerContents(pane.center,85,122,true);
-    if(!pane.papers.includes(paper)) pane.papers.push(paper);
-    const lifted=paper.position.clone().add(deskVector(0,135,90));
-    await deskShift(paper,lifted,340);
-    await Promise.all([deskShift(paper,deskWorkSurface),deskOverhead(deskWorkSurface,830)]);
-    deskPost('taken',{id:pane.d.id,request});
+    const paper=pane.papers[Math.min(pane.papers.length-1,Math.max(0,Number(index)||0))];
+    if(paper) await deskBringDocument(pane,paper);
+    if(!pane.cancelled) deskPost('taken',{id:pane.d.id,opening:pane.opening,request});
 }
 async function deskShut() {
     const pane=deskCurrent;
     if(!pane) return;
     deskCurrent=null;
-    for(const paper of pane.papers) deskDisposeTemporary(paper);
     if(pane.book) {
-        const from=pane.host.position.clone(), rotation=pane.host.quaternion.clone();
-        const hinge=pane.host.userData.bookHinge;
-        const angle=hinge?.rotation.z||0;
-        await Promise.all([
-            deskCamera(deskHome,deskTarget),
-            deskAnimate(460,t=>{
-                pane.host.position.lerpVectors(from,pane.book.position,t);
-                pane.host.quaternion.copy(rotation).slerp(pane.book.rotation,t);
-                if(hinge) hinge.rotation.z=angle+(pane.book.cover-angle)*t;
-            })
-        ]);
-    } else await Promise.all([pane.container?.motion(false),deskCamera(deskHome,deskTarget)]);
+        await deskBookHinge(pane.host.userData.bookHinge,pane.book.angle);
+        if(pane.trip) await deskReturn(pane.host,pane.trip);
+        await Promise.all([deskShift(pane.host,pane.book.position,900),deskCamera(deskHome,deskTarget)]);
+    } else {
+        if(pane.trip&&!pane.cancelled) {
+            if(pane.leafAngle!==undefined) await deskBookHinge(pane.object.userData.bookHinge,pane.leafAngle);
+            await deskReturn(pane.object,pane.trip);
+            pane.container.anchor.attach(pane.object);
+        }
+        if(pane.cancelled) for(const paper of pane.papers) paper.removeFromParent();
+        await Promise.all([pane.container?.motion(false),deskCamera(deskHome,deskTarget)]);
+        for(const paper of pane.papers) paper.removeFromParent();
+    }
     invalidateDeskShadow();
 }
 
-function deskMakeLetter() {
-    const paper=new T.Group();
-    const material=new T.MeshStandardMaterial({color:'#ebd6af',roughness:.9});
-    const box=(w,h,l,color,y=0)=>{
-        const piece=new T.Mesh(new T.BoxGeometry(w,h,l),material.clone());
-        piece.position.y=y;piece.receiveShadow=true;paper.add(piece);return piece;
-    };
-    buildDeskPaper({type:'Document',w:216,h:1.5,l:294,color:'#ebd6af'},paper,box);
-    material.dispose();
-    paper.position.copy(deskWorkSurface);
-    scene.add(paper);
-    return paper;
-}
 function deskRitualPanel(title,message,nextLabel,next) {
     el('deskDoc').hidden=false;
     el('deskTitle').textContent=title;
@@ -952,9 +1200,16 @@ function deskRitualPrompt(item,info) {
 async function deskStartRitual(request) {
     if(!deskPermissions.has('documents')) return;
     await deskShut();
-    if(deskRitual) deskDisposeTemporary(deskRitual.paper);
-    const paper=deskMakeLetter();
-    deskRitual={paper,nonce:request.nonce,title:request.title,address:request.address,step:'open'};
+    if(deskRitual) deskRitual.paper.removeFromParent();
+    const paper=deskCopyModel(request.type==='answer'?135:154);
+    paper.quaternion.identity();
+    paper.position.copy(deskWorkSurface).add(deskVector(0,.6,0));
+    const wax=paper.userData.paper.wax;
+    wax.visible=false;
+    wax.children.forEach(item=>{item.visible=false;});
+    setFold(paper,0);
+    scene.add(paper);
+    deskRitual={paper,type:request.type,nonce:request.nonce,title:request.title,address:request.address,step:'open'};
     const tray=meshes.get(137);
     const box=tray ? new T.Box3().setFromObject(tray) : new T.Box3();
     const point=box.getCenter(new T.Vector3());
@@ -964,7 +1219,7 @@ async function deskStartRitual(request) {
 }
 async function deskFold(item) {
     if(item.step!=='open') return;
-    await deskAnimate(480,t=>setFold(item.paper,t));
+    await deskAnimate(850,t=>setFold(item.paper,t));
     item.step='folded';deskRitualPrompt(item);
 }
 async function deskToolStroke(id,item,action) {
@@ -973,21 +1228,21 @@ async function deskToolStroke(id,item,action) {
     if(!tool) {action(wax);return;}
     const home=tool.position.clone(), rotation=tool.quaternion.clone();
     const contact=item.paper.position.clone().add(deskVector(0,tool.userData.id===143?42:12,0));
-    await deskShift(tool,contact,290);
+    await deskShift(tool,contact,520);
     action(wax);
     if(id===143) {
         const stream=new T.Mesh(new T.CylinderGeometry(1.8,2.5,32,10),new T.MeshStandardMaterial({color:'#822326'}));
         stream.position.copy(item.paper.position).add(deskVector(0,22,0));
         scene.add(stream);
-        await deskAnimate(390,t=>{
+        await deskAnimate(790,t=>{
             tool.rotation.z=rotationToTilt(rotation,t);
             stream.scale.y=Math.sin(t*Math.PI);
             wax.scale.set(Math.max(.1,t),1,Math.max(.1,t));
         });
         deskDisposeTemporary(stream);
     }
-    else await deskAnimate(230,t=>{tool.position.y=contact.y-Math.sin(t*Math.PI)*9;});
-    await deskShift(tool,home,310);
+    else await deskAnimate(420,t=>{tool.position.y=contact.y-Math.sin(t*Math.PI)*9;});
+    await deskShift(tool,home,600);
     tool.quaternion.copy(rotation);
 }
 function rotationToTilt(rotation,progress) {
@@ -1000,19 +1255,21 @@ async function deskWax(item) {
 }
 async function deskStamp(item) {
     if(item.step!=='waxed') return;
-    await deskToolStroke(142,item,wax=>{wax.scale.set(1.13,.84,1.13);});
+    await deskToolStroke(142,item,wax=>{wax.scale.set(1.13,.84,1.13);wax.children.forEach(item=>{item.visible=true;});});
     item.step='sealed';deskRitualPrompt(item);
 }
 async function deskRitualClose() {
     if(!deskRitual) return;
     const item=deskRitual;
     deskRitual=null;gesture=null;
-    deskDisposeTemporary(item.paper);
+    item.paper.removeFromParent();
     el('deskDoc').hidden=true;
     deskPost('ritualCancelled',{nonce:item.nonce});
     await deskCamera(deskHome,deskTarget);
 }
-const deskDragPlane=new T.Plane(new T.Vector3(0,1,0),-deskWorkSurface.y);
+function deskFilingPlane() {
+    return new T.Plane(new T.Vector3(0,1,0),-deskWorkSurface.y);
+}
 function deskRitualPointerDown(event) {
     const item=deskRitual;
     const candidates=[item.paper,meshes.get(142),meshes.get(143)].filter(Boolean);
@@ -1023,7 +1280,7 @@ function deskRitualPointerDown(event) {
     if(id===143) return deskRitualAction(deskWax);
     if(item.step==='open') return deskRitualAction(deskFold);
     if(item.step!=='sealed') return;
-    const point=ray.ray.intersectPlane(deskDragPlane,new T.Vector3());
+    const point=ray.ray.intersectPlane(deskFilingPlane(),new T.Vector3());
     if(!point) return;
     gesture={pointer:event.pointerId,offset:item.paper.position.clone().sub(point),moved:false};
     renderer.domElement.setPointerCapture(event.pointerId);
@@ -1031,9 +1288,12 @@ function deskRitualPointerDown(event) {
 renderer.domElement.addEventListener('pointermove',event=>{
     if(!gesture || gesture.pointer!==event.pointerId || !deskRitual) return;
     cast(event);
-    const point=ray.ray.intersectPlane(deskDragPlane,new T.Vector3());
+    const point=ray.ray.intersectPlane(deskFilingPlane(),new T.Vector3());
     if(point) {
-        deskRitual.paper.position.copy(point.add(gesture.offset));
+        const paper=deskRitual.paper;
+        const trayTop=deskBounds(meshes.get(137)).max.y;
+        paper.position.copy(point.add(gesture.offset));
+        paper.position.y=trayTop+15;
         gesture.moved=true;
         invalidateSceneFrame();
     }
@@ -1042,38 +1302,74 @@ function deskRitualPointerUp(event) {
     if(!gesture || gesture.pointer!==event.pointerId || !deskRitual) return;
     const moved=gesture.moved;
     gesture=null;
-    if(!moved||event.type==='pointercancel') return;
+    if(!moved) return;
+    if(event.type==='pointercancel') {
+        deskMotionQueue(()=>deskReturnToSurface(deskRitual.paper));
+        return;
+    }
     const tray=meshes.get(137),item=deskRitual,box=new T.Box3().setFromObject(tray);
-    const center=box.getCenter(new T.Vector3()),position=item.paper.position;
+    const position=item.paper.position;
     if(position.x<box.min.x-45||position.x>box.max.x+45||position.z<box.min.z-45||position.z>box.max.z+45) {
-        deskMotionQueue(()=>deskShift(item.paper,deskWorkSurface));
+        deskMotionQueue(()=>deskReturnToSurface(item.paper));
         return;
     }
     deskMotionQueue(async()=>{
         item.step='filing';deskRitualPrompt(item);
-        center.y=box.max.y+5;
-        await deskShift(item.paper,center,280);
+        const slot=deskSlotInTray(item.type==='answer'?155:154,Math.min(2,deskFiledPapers.length));
+        const start=item.paper.quaternion.clone();
+        const above=slot.position.clone();
+        above.y=box.max.y+15;
+        await Promise.all([deskShift(item.paper,above,580),
+            deskAnimate(580,t=>item.paper.quaternion.slerpQuaternions(start,slot.quaternion,t))]);
+        await deskShift(item.paper,slot.position,560);
         deskPost('filed',{nonce:item.nonce});
     });
 }
 renderer.domElement.addEventListener('pointerup',deskRitualPointerUp);
 renderer.domElement.addEventListener('pointercancel',deskRitualPointerUp);
+
+async function deskReturnToSurface(paper) {
+    const height=deskBounds(meshes.get(137)).max.y+15;
+    const above=paper.position.clone();
+    above.y=height;
+    await deskShift(paper,above,340);
+    await deskShift(paper,deskVector(deskWorkSurface.x,height,deskWorkSurface.z),620);
+    await deskShift(paper,deskWorkSurface.clone().add(deskVector(0,.6,0)),450);
+}
+
+function deskPickCompartment(event) {
+    // Physical occlusion precedes the permission check, including for empty/locked drawers.
+    const objects=data.map(item=>meshes.get(item.id)).filter(object=>object?.visible);
+    const hit=deskHits(event,objects).find(entry=>
+        !entry.object.material?.transparent || entry.object.material.opacity>.05);
+    if(!hit) return null;
+    const selected=data.find(item=>item.id===deskOwner(hit.object));
+    const attached=selected?.drawerAttachment?.drawer||selected?.coverAttachment?.book;
+    return attached ? data.find(item=>item.id===attached) : selected;
+}
 function deskPick(event) {
     if(event.button!==0||!deskSceneLoaded||deskBusy||!deskViewVisible) return;
     if(deskRitual) return deskRitualPointerDown(event);
     if(deskCurrent?.phase==='choose') {
         const hit=deskHits(event,deskCurrent.papers)[0];
         if(hit) {
-            const index=deskCurrent.papers.findIndex(paper=>hit.object.parent===paper);
-            if(index>=0) deskPost('selectDocument',{id:deskCurrent.d.id,index});
+            let part=hit.object;
+            while(part&&!deskCurrent.papers.includes(part)) part=part.parent;
+            if(part) deskPost('selectDocument',{id:deskCurrent.d.id,opening:deskCurrent.opening,
+                index:deskCurrent.papers.indexOf(part)});
         }
         return;
     }
     if(deskCurrent) return;
-    const clickable=data.filter(d=>deskPermissions.has(deskRoutesById[d.id])&&!d.hidden);
-    const hit=deskHits(event,clickable.map(item=>meshes.get(item.id)).filter(Boolean))[0];
-    const selected=hit&&clickable.find(item=>item.id===deskOwner(hit.object));
-    if(selected) deskMotionQueue(()=>deskOpen(selected));
+    const selected=deskPickCompartment(event);
+    if(selected&&deskPermissions.has(deskRoutesById[selected.id])) deskMotionQueue(()=>deskOpen(selected));
+}
+function deskCancelOpening() {
+    if(!deskCurrent) return;
+    if(deskCurrent.phase==='opening') {
+        deskCurrent.cancelled=true;
+        deskCurrent.receive?.(0);
+    }
 }
 window.addEventListener('message',event=>{
     if(event.origin!==location.origin||event.source!==parent||!event.data) return;
@@ -1083,28 +1379,51 @@ window.addEventListener('message',event=>{
         if(deskViewVisible) invalidateSceneFrame();
     }
     if(command.vamAdmin==='permissions') {
+        const replaced=deskSession!==null&&deskSession!==command.session;
+        deskSession=command.session;
         deskPermissions=new Set(Array.isArray(command.tabs)?command.tabs:[]);
-        if(deskCurrent&&!deskPermissions.has(deskCurrent.route)) deskMotionQueue(deskShut);
+        if(replaced) {
+            for(const file of deskFiledPapers.splice(0)) file.object.removeFromParent();
+            if(deskRitual) deskMotionQueue(deskRitualClose);
+        }
+        if(deskCurrent&&(replaced||!deskPermissions.has(deskCurrent.route))) {
+            deskCurrent.cancelled=true;
+            deskCurrent.receive?.(0);
+            deskMotionQueue(deskShut);
+        }
     }
-    if(command.vamAdmin==='close') deskMotionQueue(async()=>{if(deskRitual) await deskRitualClose();else await deskShut();});
-    if(command.vamAdmin==='documents' && deskCurrent?.d.id===command.id) deskShowDocuments(deskCurrent,command.count);
-    if(command.vamAdmin==='take' && deskCurrent?.d.id===command.id) {
-        const pane=deskCurrent;
-        deskMotionQueue(()=>deskTake(pane,command.request,command.index));
+    if(command.vamAdmin==='close') {
+        deskCancelOpening();
+        deskMotionQueue(async()=>{if(deskRitual) await deskRitualClose();else await deskShut();});
+    }
+    const pane=deskCurrent;
+    if(pane&&pane.d.id===command.id&&pane.opening===command.opening) {
+        if(command.vamAdmin==='contents') {
+            if(pane.receive) pane.receive(command.count);
+            else if(pane.phase==='choose') {
+                const count=Math.max(0,Math.min(3,Math.floor(Number(command.count)||0)));
+                if(count!==pane.papers.length) {
+                    for(const paper of pane.papers.splice(0)) paper.removeFromParent();
+                    deskMountDocuments(pane,count);
+                    invalidateDeskShadow();
+                }
+            }
+        }
+        if(command.vamAdmin==='take') deskMotionQueue(()=>deskTake(pane,command.request,command.index));
     }
     if(command.vamAdmin==='prepare'&&typeof command.nonce==='string') deskMotionQueue(()=>deskStartRitual(command));
     if(command.vamAdmin==='filingResult'&&deskRitual?.nonce===command.nonce) {
         const item=deskRitual;
-        if(command.ok) {
-            const title=item.title;
-            deskMotionQueue(async()=>{
-                deskDisposeTemporary(item.paper);deskRitual=null;
-                await deskCamera(deskHome,deskTarget);
-                deskRitualPanel(title,command.message);
-                el('deskActions').replaceChildren(btn(el('deskActions'),'Return to desk',()=>{el('deskDoc').hidden=true;}));
-            });
-        } else deskMotionQueue(async()=>{
-            await deskShift(item.paper,deskWorkSurface);
+        if(command.ok) deskMotionQueue(async()=>{
+            item.paper.removeFromParent();
+            deskDisplayFiled(item.type);
+            deskRitual=null;
+            await deskCamera(deskHome,deskTarget);
+            deskRitualPanel(item.title,command.message);
+            el('deskActions').replaceChildren(btn(el('deskActions'),'Return to desk',()=>{el('deskDoc').hidden=true;}));
+        });
+        else deskMotionQueue(async()=>{
+            await deskReturnToSurface(item.paper);
             item.step='sealed';deskRitualPrompt(item,command.message);
         });
     }
@@ -1122,12 +1441,13 @@ async function loadCampaignDesk() {
             ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
             : new TextDecoder().decode(bytes);
         const saved=DeskSceneCodec.parse(raw);
-        saved.env={...saved.env,quality:'Standard',shadowQuality:'Fast'};
+        saved.env={...saved.env,quality:'High',shadowQuality:'High'};
+        for(const object of saved.objects) if(object.coverAttachment?.book===149) object.hidden=true;
+        const accountsPaper=saved.objects.find(object=>object.id===159);
+        if(accountsPaper) Object.assign(accountsPaper,{type:'Document',waxState:'none'});
         load(saved);
-        for(const id of [135,136,151,152,153,154,155,156,157,159,160]) {
-            const mesh=meshes.get(id);
-            if(mesh) mesh.visible=false;
-        }
+        for(const id of deskTemplateIds) if(meshes.has(id)) meshes.get(id).visible=false;
+        deskWorkSurface.y=deskSurfaceAt(41,deskWorkSurface.x,deskWorkSurface.z);
         deskTarget=deskVector(0,455,-400);
         deskHome=deskVector(0,720,1900);
         camera.position.copy(deskHome);orbit.target.copy(deskTarget);orbit.update();
@@ -1142,6 +1462,7 @@ async function loadCampaignDesk() {
     }
 }
 loadCampaignDesk();
+
 
 }
 entry.click();
