@@ -2292,7 +2292,7 @@ img,svg,canvas,#vamDeskGuest .vam-books{-webkit-touch-callout:none;-webkit-user-
 .desk-tab-row [aria-pressed=true] {background:#662c28;color:#fff5de;border-color:#662c28}
 .desk-work-panel {margin:0 0 24px}
 .desk-work-panel :is(button,input,select,textarea) {max-width:100%}
-.desk-work-panel [hidden],#deskFormationAdmin[hidden],#deskDocumentPicker[hidden],.desk-select-item[hidden],#deskOtherCompartments[hidden],#deskBookTabs[hidden] {display:none!important}
+.desk-work-panel [hidden],#deskFormationAdmin[hidden],#deskDocumentPicker[hidden],.desk-select-item[hidden],#deskBookTabs[hidden] {display:none!important}
 .desk-card {background:#f7eed8;border:1px solid #b59a65;box-shadow:0 2px 8px #633e201a;padding:clamp(12px,2vw,22px);margin:12px 0}
 .desk-card summary,.desk-card h2 {font-weight:bold;color:#46281c}
 .desk-card summary {cursor:pointer}
@@ -2314,7 +2314,6 @@ img,svg,canvas,#vamDeskGuest .vam-books{-webkit-touch-callout:none;-webkit-user-
 .desk-table-scroll table {width:100%;border-collapse:collapse}
 .desk-table-scroll td,.desk-table-scroll th {padding:8px;border-bottom:1px solid #c5ab77;text-align:left;vertical-align:top}
 .desk-table-scroll th {background:#e7d4ac}
-#deskOtherCompartments {position:absolute;z-index:2;right:12px;top:10px;display:flex;gap:7px}
 #deskDocumentPicker {position:absolute;z-index:5;top:10%;right:16px;width:min(360px,calc(100% - 32px));max-height:75%;overflow:auto;background:#f1e3c6;color:#332216;border:4px double #876636;box-shadow:0 12px 36px #0008;padding:16px}
 #deskDocumentPicker h2 {margin:0 0 13px}
 #deskDocumentPicker button {display:block;margin:7px 0;max-width:100%;text-align:left}
@@ -2589,7 +2588,6 @@ Exit
 <div id="vamAdminDesk" class="hidden">
 <iframe id="vamAdminFrame" title="Campaign writing desk"></iframe>
 <button id="vamAdminFallback" type="button" onclick="vamAdminClassic()">Desk navigation</button>
-<div id="deskOtherCompartments" hidden><button type="button" class="secondary-btn" onclick="deskOpenCompartment('colours')">Flag Storage</button></div>
 <section id="deskDocumentPicker" aria-labelledby="deskCompartmentHeading" hidden></section>
 </div>
 <p id="vamDeskLoading" role="status" hidden>Loading the campaign desk…</p>
@@ -2597,7 +2595,6 @@ Exit
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment desk-book desk-red" data-vam-tab="personnel" onclick="vamDeskSelect(this)"><span class="vam-plate">Red Book · Personnel</span></button></div>
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment desk-book desk-blue" data-vam-tab="ranks" onclick="vamDeskSelect(this)"><span class="vam-plate">Blue Book · Order of Battle</span></button></div>
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="updates" onclick="vamDeskSelect(this)"><span class="vam-plate">Official Updates</span></button></div>
-<div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="colours" onclick="vamDeskSelect(this)"><span class="vam-plate">Flag Storage</span></button></div>
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="founderAccounts" onclick="vamDeskSelect(this)"><span class="vam-plate">Staff Accounts</span></button></div>
 <div class="desk-select-item" id="vamJurisdictionCompartment" hidden><button type="button" class="vam-compartment" data-vam-tab="jurisdiction" onclick="vamDeskSelect(this)"><span class="vam-plate">Roster &amp; Template</span></button></div>
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="archive" onclick="vamDeskSelect(this)"><span class="vam-plate">Service Archive</span></button></div>
@@ -2610,7 +2607,7 @@ Exit
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="dispatch" onclick="vamDeskSelect(this)"><span class="vam-plate">Dispatch Box</span></button></div>
 <div class="desk-select-item" hidden><button type="button" class="vam-compartment" data-vam-tab="documents" onclick="vamDeskSelect(this)"><span class="vam-plate">Document Box</span></button></div>
 </div></div>
-<div id="vamDeskGuest" class="hidden"><iframe id="vamGuestFrame" title="Public records desk" data-src="guest-engine.html?v=0.5.1" style="width:100%;height:100%;min-height:0;border:0;display:block"></iframe></div>
+<div id="vamDeskGuest" class="hidden"><iframe id="vamGuestFrame" title="Public records desk" data-src="guest-engine.html?v=0.5.2" style="width:100%;height:100%;min-height:0;border:0;display:block"></iframe></div>
 <p id="vamDeskNotice" role="status">Select a book or compartment.</p>
 </section>
 
@@ -4013,7 +4010,7 @@ supabase.createClient(
 /* The authenticated user's staff profile from staff_profiles */
 
 let currentStaffProfile = null;
-const REGISTRY_BUILD_VERSION = "0.5.1";
+const REGISTRY_BUILD_VERSION = "0.5.2";
 const STAFF_PROFILE_FIELDS = "id, account_name, display_name, role, active, is_founder, administrative_classification, jurisdiction_regiment_id, jurisdiction_korps_id, account_revision";
 
 function isRegistryStaff() {
@@ -4162,6 +4159,9 @@ function vamOriginalTab(name) {
 function deskOffice() {
     return isRegistryStaff() ? currentStaffProfile.administrative_classification : '';
 }
+function deskCanDraft() {
+    return canManageRegistry() || hasAssignedOffice();
+}
 function deskCanOpen(route) {
     if(userRole !== 'guest' && !isRegistryStaff()) return false;
     if(['personnel','ranks','updates'].includes(route)) return true;
@@ -4171,11 +4171,10 @@ function deskCanOpen(route) {
     if(['colours','founderAccounts'].includes(route)) return canImplementPersonnel();
     if(['pending','forms'].includes(route)) return canManageRegistry();
     if(route === 'receipt') return true;
-    if(['jurisdiction','departure'].includes(route)) return canManageRegistry() || hasAssignedOffice();
+    if(['jurisdiction','departure','documents'].includes(route)) return deskCanDraft();
     if(route === 'commission') return canManageRegistry() || office === 'Officer';
     if(route === 'archive') return true;
     if(['manuals','dispatch'].includes(route)) return ['Founder','Tsar','Administrator','Officer','Adjutant'].includes(office);
-    if(route === 'documents') return canImplementPersonnel() || hasAssignedOffice() || office === 'Administrator';
     return false;
 }
 function vamAdminEligible() {
@@ -4200,7 +4199,6 @@ function deskRefreshEntries() {
         button.disabled = !allowed;
         button.closest('.desk-select-item').hidden = !allowed;
     });
-    document.getElementById('deskOtherCompartments').hidden = !canImplementPersonnel();
 }
 function vamAdminClassic() {
     deskEngine({vamAdmin:'close'});
@@ -4222,7 +4220,7 @@ function vamAdminHome() {
         return;
     }
     const layout = hasAssignedOffice() ? 'field' : 'headquarters';
-    const source = './admin-engine.html?v=0.5.1&layout='+layout;
+    const source = './admin-engine.html?v=0.5.2&layout='+layout;
     if(frame.getAttribute('src')!==source) {
         vamAdminReady = false;
         page.classList.remove('vam-admin-3d');
@@ -4289,9 +4287,17 @@ function deskWorkButtons() {
         if(deskCanOpen('staff')) add('Staff Desk',deskOpenRoute==='staff',()=>openTab('staff',vamOriginalTab('staff')));
     }
     if(deskBook==='blue') {
-        add('Order of Battle',deskFormationMode==='battle',()=>deskShowFormation('battle'));
-        if(canManageRegistry()) add('Regiment / Unit Administration',deskFormationMode==='administration',()=>deskShowFormation('administration'));
+        const ranks=deskOpenRoute==='ranks';
+        add('Order of Battle',ranks&&deskFormationMode==='battle',()=>deskSelectFormation('battle'));
+        if(canManageRegistry()) add('Regiment / Unit Administration',ranks&&deskFormationMode==='administration',()=>deskSelectFormation('administration'));
+        if(deskCanOpen('colours')) add('Flag Storage',deskOpenRoute==='colours',()=>openTab('colours',vamOriginalTab('colours')));
     }
+}
+function deskSelectFormation(mode) {
+    if(deskBook!=='blue'||(mode==='administration'&&!canManageRegistry())) return;
+    deskFormationMode=mode;
+    if(deskOpenRoute==='ranks') deskShowFormation(mode);
+    else openTab('ranks',vamOriginalTab('ranks'));
 }
 function deskShowFormation(mode) {
     if(deskBook!=='blue' || (mode==='administration' && !canManageRegistry())) return;
@@ -4317,7 +4323,7 @@ async function vamDeskSelect(button) {
     }
 }
 async function deskOpenCompartment(route) {
-    if(!deskCanOpen(route)) return false;
+    if(!deskCanOpen(route)||route==='colours') return false;
     deskBook = route==='personnel' ? 'red' : route==='ranks' ? 'blue' : '';
     if(deskBook==='blue') deskFormationMode='battle';
     return openTab(route,vamOriginalTab(route));
@@ -4340,8 +4346,8 @@ async function vamDeskClose() {
 async function openTab(name,button) {
     if(!deskCanOpen(name) || button!==vamOriginalTab(name) || !button) return false;
     if(['personnel','staff'].includes(name) && deskBook!=='red') return false;
-    if(name==='ranks' && deskBook!=='blue') return false;
-    if(!['personnel','staff','ranks'].includes(name)) deskBook='';
+    if(['ranks','colours'].includes(name) && deskBook!=='blue') return false;
+    if(!['personnel','staff','ranks','colours'].includes(name)) deskBook='';
     const identity = currentStaffProfile?.id || userRole;
     const token = ++vamDeskToken;
     try {
@@ -4470,7 +4476,11 @@ function deskNotice(host,message) {
 }
 async function deskRpc(name,args={}) {
     const {data,error}=await supabaseClient.rpc('registry_v050_'+name,args);
-    if(error) throw new Error(error.message||'The Registry did not confirm this operation.');
+    if(error) {
+        const failure=new Error(error.message||'The Registry did not confirm this operation.');
+        failure.code=error.code;
+        throw failure;
+    }
     return data;
 }
 async function deskRefinementRpc(name,args={}) {
@@ -4730,7 +4740,7 @@ function deskPacketSummary(packet,host,state,route) {
         }
         return [line.person,deskActionLabel(line.action),deskLineValue(line),line.reason,line.entered_by||'Registry account',action];
     }));
-    if(packet.state==='Draft') {
+    if(packet.state==='Draft'&&(packet.kind==='Weekly'||packet.mine)) {
         const weekly=packet.kind==='Weekly';
         const eligible=state.receipt_valid && (!weekly||state.sunday);
         const submit=deskButton(weekly?'File weekly list':'Submit for authorisation',()=>deskRun(host,submit,async guard=>{
@@ -4757,23 +4767,17 @@ async function deskRequestsPanel(host,route) {
     const content=deskNode('div');
     const weekly=route==='jurisdiction';
     const kind=weekly?'Weekly':route==='commission'?'Rank':'Departure';
-    if(canManageRegistry()) {
-        const filed=(await deskRpc('packets')).filter(packet=>packet.kind===kind);
-        content.append(deskNode('h2','Filed '+(weekly?'regimental updates':kind==='Rank'?'commission and rank requests':'discharge and resignation requests')),
-            deskButton('Refresh requests',()=>deskRenderPanel(route)));
-        if(!filed.length) deskNotice(content,'No requests have been filed here.');
-        for(const packet of filed) content.append(deskPacketSummary(packet,host,{},route));
-        if(canImplementPersonnel()) content.append(deskButton('Pending Authorisation',()=>deskOpenCompartment('pending')));
-        return content;
-    }
     const [state,assignment,packets]=await Promise.all([deskRequireWorkState(),assignedRosterRequest(),deskRpc('packets')]);
     deskReceiptNotice(content,state);
     content.append(deskButton('Refresh drafts',()=>deskRenderPanel(route)));
     const titles=weekly?['Username','Transfer','Award','Enlistment']:route==='commission'?['Commission','Promotion','Demotion']:['Discharge','Resignation'];
+    const armyWide=assignment.scope==='Army-wide';
+    const regimentLabel=armyWide?'Regiment':'Assigned regiment';
     const assigned=assignment.regiments.filter(regiment=>regiment.status==='Active'
-        && normalizeRobloxUsername(regiment.title)!=='archive');
+        && normalizeRobloxUsername(regiment.title)!=='archive'
+        && normalizeRobloxUsername(unitRoster.find(unit=>String(unit.id)===regiment.id)?.unitType)!=='archive');
     if(!assigned.length) {
-        deskNotice(content,'There is no active regiment in your appointment.');
+        deskNotice(content,armyWide?'There are no active regiments.':'There is no active regiment in your appointment.');
         return content;
     }
     const form=document.createElement('form');
@@ -4852,7 +4856,7 @@ async function deskRequestsPanel(host,route) {
         for(const packet of visible) list.append(deskPacketSummary(packet,host,state,route));
     }
     form.append(deskNode('h2',weekly?'Weekly regimental updates':route==='commission'?'Commission, promotion and demotion':'Discharge or resignation'),
-        deskField('Assigned regiment',unit),deskField('Action',action),deskField('Personnel',person),from,valueSlot,enlistSlot,reasonLine,save);
+        deskField('Action',action),deskField('Personnel',person),from,valueSlot,enlistSlot,reasonLine,save);
     form.hidden=!state.receipt_valid;
     unit.onchange=configure;action.onchange=configure;person.onchange=configure;
     deskRunForm(form,host,save,async guard=>{
@@ -4863,21 +4867,22 @@ async function deskRequestsPanel(host,route) {
             p_details:type==='Enlistment'?{name:recruitName.value.trim()||valueControl.value.trim(),
                 roblox_id:recruitId.value.trim(),rank:recruitGrade.value}:{}
         };
-        await deskRpc('stage',payload);
+        try {
+            await deskRpc('stage',payload);
+        } catch(error) {
+            if(error.code==='23505'&&guard===deskEpoch()) await deskAlert(error.message);
+            throw error;
+        }
         deskWhenCurrent(guard,()=>{
             deskSelectedDocument={unit:payload.p_unit};deskRenderPanel(route);
         });
     });
-    if(!state.receipt_valid) {
-        // Keep the shared list available while the draft editor is locked.
-        content.append(deskField('Assigned regiment',unit));
-    }
-    content.append(form,list);
+    content.append(deskField(regimentLabel,unit),form,list);
     configure();
     return content;
 }
 async function deskPendingPanel(host) {
-    const packets=await deskRpc('packets');
+    const packets=(await deskRpc('packets')).filter(packet=>packet.state!=='Draft');
     const content=deskNode('div');
     const ready=packets.filter(packet=>packet.state==='Submitted').length;
     const history=deskSelectedDocument?.type==='history';
@@ -5265,9 +5270,9 @@ async function deskDocumentPanel(host) {
     deskReceiptNotice(content,state);
     if(deskPrepared) deskNotice(content,'Prepared document · '+deskPrepared.title+' · Addressed to '+deskPrepared.address);
     const files=[];
-    if(hasAssignedOffice() && state.receipt_valid) {
+    if(deskCanDraft() && state.receipt_valid) {
         for(const packet of await deskRpc('packets')) {
-            if(packet.state==='Draft' && (packet.kind!=='Weekly'||state.sunday)) {
+            if(packet.state==='Draft' && (packet.kind==='Weekly'?state.sunday:packet.mine)) {
                 files.push({type:'packet',id:packet.id,title:packet.title,address:'Founder and Tsar'});
             }
         }
