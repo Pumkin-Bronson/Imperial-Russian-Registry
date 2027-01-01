@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Public Records Access · V0.5.1</title><link rel="preconnect" href="https://esm.sh"><script>window.vamGuestStart=performance.now();window.vamGuestDownload=fetch(new URL("guest-scene.json.gz?v=0.5.0",location.href),{cache:"default"}).then(async r=>{if(!r.ok)throw Error("Scene download HTTP "+r.status);const bytes=new Uint8Array(await r.arrayBuffer());console.info("Guest scene downloaded",Math.round(performance.now()-window.vamGuestStart),"ms",bytes.length,"bytes");return bytes;});window.vamGuestDownload.catch(()=>{});</script><script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Public Records Access · V0.5.2</title><link rel="preconnect" href="https://esm.sh"><script>window.vamGuestStart=performance.now();window.vamGuestDownload=fetch(new URL("guest-scene.json.gz?v=0.5.0",location.href),{cache:"default"}).then(async r=>{if(!r.ok)throw Error("Scene download HTTP "+r.status);const bytes=new Uint8Array(await r.arrayBuffer());console.info("Guest scene downloaded",Math.round(performance.now()-window.vamGuestStart),"ms",bytes.length,"bytes");return bytes;});window.vamGuestDownload.catch(()=>{});</script><script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#202226;color:#e9e5dc;font:13px system-ui}header{padding:12px 16px;background:#17191c;border-bottom:1px solid #9c8050;display:flex;gap:14px;align-items:center}h1{font:20px Georgia;margin:0;color:#d5b77b}small{color:#aaa}button,select,input{background:#36393f;color:#eee;border:1px solid #50535a;border-radius:4px;padding:7px}button{cursor:pointer}button:hover{border-color:#d5b77b;background:#45474d}nav{display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#292c31}main{display:grid;grid-template-columns:220px minmax(0,1fr) 245px;height:calc(100vh - 120px)}aside{overflow:auto;padding:12px;background:#292c31}h3{font-size:12px;color:#d5b77b;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #555;padding-bottom:8px}.library{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.shape{height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px}.shape svg{width:44px;height:42px;fill:#d5b77b;stroke:#d5b77b}.workspace{overflow:auto;background:#494c51;padding:32px;display:block;min-width:0;min-height:0}.canvas-container{margin:0 auto;box-shadow:0 5px 25px #0006}label{display:flex;justify-content:space-between;align-items:center;margin:7px 0;gap:6px}label input{width:100px}input[type=color]{height:30px;padding:2px}input[type=checkbox]{width:auto}.layer{display:flex;gap:4px;margin:4px 0}.layer .layer-name{flex:1;text-align:left;overflow:hidden}.active{border-color:#d5b77b}footer{padding:6px 12px;background:#17191c;color:#bbb} @media(max-width:850px){main{grid-template-columns:145px minmax(0,1fr) 190px}.workspace{padding:12px}}
-.canvas-container.transparent-bg{background-color:#fff;background-image:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0);background-size:20px 20px}.canvas-actions{display:grid;gap:6px;margin-top:8px}.colour-tools{display:flex;gap:4px;margin:0 0 9px;align-items:center}.colour-tools input{min-width:0;width:100%;font-family:monospace}.colour-tools button{padding:6px 8px;white-space:nowrap}.align-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.align-tools button{font-size:11px;padding:7px 3px}.layer{align-items:center}.layer button{padding:5px 6px}.layer .layer-name{min-width:0;flex:1;text-overflow:ellipsis;white-space:nowrap}.layer.drag-over{outline:1px solid #d5b77b}.layer-grip{cursor:grab;color:#aaa;padding:3px}.layer-actions{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.layer-actions button{font-size:11px}.layer button:disabled{opacity:.35;cursor:default}.text-panel input,.text-panel select{max-width:100%;min-width:0}.text-panel .font-input{width:100%}.text-panel .format-buttons{display:flex;gap:5px}.text-panel .format-buttons button{flex:1}.text-panel button[aria-pressed=true]{background:#77613b;border-color:#d5b77b}.text-panel button:disabled{opacity:.4}</style><style>body{margin:0;background:#38332f}#spatial{inset:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important}#spatial>nav,#spatial>aside,#spatial>footer,#spQuick{display:none!important}#spView{grid-area:1/1!important}#deskLoad{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;background:#38332f;color:#ead4a5;text-align:center;font:18px Georgia}#deskLoad[hidden],#deskDoc[hidden]{display:none!important}#deskDoc{position:fixed;z-index:10001;left:15%;right:15%;top:22%;bottom:12%;background:#f1e5c9;color:#503622;border:5px double #a98743;padding:30px;overflow:auto;font:18px Georgia;box-shadow:0 10px 30px #0006}#deskClose{float:right;font-size:24px}#deskLoad input{max-width:320px}</style><style>#deskFile{display:none!important}#deskDoc{display:none!important}</style><style>body>header,body>nav,body>main,body>footer{display:none!important}#spatial>aside,#spatial>nav,#spatial>footer,#spQuick{display:none!important}#deskLoad{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#38332f;color:#ead4a5;text-align:center;font:18px Georgia}#deskLoad[hidden]{display:none!important}#deskMessage{max-width:85vw;overflow-wrap:anywhere}</style><script>window.addEventListener("error",e=>{const p=document.getElementById("deskMessage");if(p&&!document.getElementById("deskLoad").hidden)p.textContent="Startup error: "+(e.message||"Resource failed")});window.addEventListener("unhandledrejection",e=>{const p=document.getElementById("deskMessage");if(p&&!document.getElementById("deskLoad").hidden)p.textContent="Startup error: "+(e.reason?.message||String(e.reason))});</script><style>#deskLoad{display:none!important}body:not(.guest-ready) #spatial{visibility:hidden}</style></head><body><div id="deskLoad"><h2>Public Records Access · V0.5.1</h2><p id="deskMessage">Loading guest scene…</p><input id="deskFile" type="file" accept=".json"></div><header><h1>Imperial Design Studio</h1><small>V0.3.28 · Vector & spatial design office</small></header><nav id="toolbar"></nav><main><aside><h3>Geometric shapes</h3><div class="library" id="basic"></div><h3>19th-century military & heraldry</h3><div class="library" id="military"></div></aside><section class="workspace"><canvas id="canvas" width="1000" height="700"></canvas></section><aside><h3>Object properties</h3><div id="props"></div><div id="textPanel" class="text-panel" hidden><h3>Text formatting</h3><input id="fontFamily" class="font-input" list="fontList" placeholder="Search or type font name" aria-label="Font family"><datalist id="fontList"></datalist><label>Font size (px)<input id="fontSize" type="number" min="1" max="2000"></label><label>Text colour<input id="textColour" type="color"></label><div class="colour-tools"><input id="textHex" aria-label="Text HEX colour" maxlength="7"><button id="textCopy">Copy</button></div><div class="format-buttons"><button id="textBold" title="Bold"><b>B</b></button><button id="textItalic" title="Italic"><i>I</i></button><button id="textUnderline" title="Underline"><u>U</u></button></div><label>Text alignment<select id="textAlign"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option><option value="justify">Justify</option></select></label><small>Double-click text to edit. Drag circular handles to resize.</small></div><h3>Material &amp; Texture</h3><div id="materials"><label>Apply to<select id="matTarget"><option value="object">Selection</option><option value="canvas">Canvas</option></select></label><label>Texture target<select id="matSurface"><option value="auto">Automatic</option><option value="fill">Fill only</option><option value="stroke">Outline only</option><option value="both">Fill and outline</option></select></label><label>Material<select id="matKind"></select></label><canvas id="matPreview" width="200" height="80" style="width:100%;border:1px solid #777"></canvas><label>Tint<input id="matTint" type="color" value="#573824"></label><label>Scale %<input id="matScale" type="number" min="10" max="300" value="100"></label><label>Rotation °<input id="matAngle" type="number" value="0"></label><label>Intensity<input id="matStrength" type="range" min="0" max="100" value="80"></label><label>Fit<select id="matFit"><option>Repeat</option><option>Stretch</option><option>Cover</option></select></label><label>Offset X<input id="matX" type="number" value="0"></label><label>Offset Y<input id="matY" type="number" value="0"></label><button id="matImport">Import texture</button><input id="matFile" type="file" accept="image/*" hidden><button id="matApply">Apply material</button><button id="matClear">Solid colour</button><small>High-resolution generated textures or your own image. Select an object before applying.</small></div><h3>Alignment</h3><label>Align to<select id="alignMode"><option value="canvas">Canvas</option><option value="objects">Selected shapes</option></select></label><div id="alignTools" class="align-tools"></div><h3>Canvas</h3><label>Width<input id="cw" type="number" value="1000" min="1" max="6000"></label><label>Height<input id="ch" type="number" value="700" min="1" max="6000"></label><label>Background<input id="bg" type="color" value="#ffffff"></label><label>Transparent<input id="transparent" type="checkbox"></label><label>Auto align to canvas<input id="autoCanvas" type="checkbox" checked></label><label>Auto align to shapes<input id="autoShapes" type="checkbox" checked></label><label>Rotation snap (45°)<input id="rotationSnap" type="checkbox" checked></label><label>Grid snap<input id="snap" type="checkbox"></label><label>Zoom<input id="zoom" type="range" min="25" max="200" value="100"></label><div class="canvas-actions"><button id="resize">Apply dimensions</button><label>Padding (px)<input id="padding" type="number" min="0" max="1000" value="0"></label><button id="fitSelection">Fit canvas to selection</button><button id="fitArtwork">Fit canvas to artwork</button></div><h3>Layers</h3><small>Top layer appears in front. Drag rows to reorder.</small><div class="layer-actions"><button id="layerUp">↑ Up</button><button id="layerDown">↓ Down</button><button id="layerRename">Rename</button></div><div id="layers"></div></aside></main><footer id="status">Ready</footer><input type="file" id="file" hidden accept=".json,.svg,.png,.jpg,.jpeg"><script>
+.canvas-container.transparent-bg{background-color:#fff;background-image:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0);background-size:20px 20px}.canvas-actions{display:grid;gap:6px;margin-top:8px}.colour-tools{display:flex;gap:4px;margin:0 0 9px;align-items:center}.colour-tools input{min-width:0;width:100%;font-family:monospace}.colour-tools button{padding:6px 8px;white-space:nowrap}.align-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.align-tools button{font-size:11px;padding:7px 3px}.layer{align-items:center}.layer button{padding:5px 6px}.layer .layer-name{min-width:0;flex:1;text-overflow:ellipsis;white-space:nowrap}.layer.drag-over{outline:1px solid #d5b77b}.layer-grip{cursor:grab;color:#aaa;padding:3px}.layer-actions{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.layer-actions button{font-size:11px}.layer button:disabled{opacity:.35;cursor:default}.text-panel input,.text-panel select{max-width:100%;min-width:0}.text-panel .font-input{width:100%}.text-panel .format-buttons{display:flex;gap:5px}.text-panel .format-buttons button{flex:1}.text-panel button[aria-pressed=true]{background:#77613b;border-color:#d5b77b}.text-panel button:disabled{opacity:.4}</style><style>body{margin:0;background:#38332f}#spatial{inset:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important}#spatial>nav,#spatial>aside,#spatial>footer,#spQuick{display:none!important}#spView{grid-area:1/1!important}#deskLoad{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;background:#38332f;color:#ead4a5;text-align:center;font:18px Georgia}#deskLoad[hidden],#deskDoc[hidden]{display:none!important}#deskDoc{position:fixed;z-index:10001;left:15%;right:15%;top:22%;bottom:12%;background:#f1e5c9;color:#503622;border:5px double #a98743;padding:30px;overflow:auto;font:18px Georgia;box-shadow:0 10px 30px #0006}#deskClose{float:right;font-size:24px}#deskLoad input{max-width:320px}</style><style>#deskFile{display:none!important}#deskDoc{display:none!important}</style><style>body>header,body>nav,body>main,body>footer{display:none!important}#spatial>aside,#spatial>nav,#spatial>footer,#spQuick{display:none!important}#deskLoad{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#38332f;color:#ead4a5;text-align:center;font:18px Georgia}#deskLoad[hidden]{display:none!important}#deskMessage{max-width:85vw;overflow-wrap:anywhere}</style><script>window.addEventListener("error",e=>{const p=document.getElementById("deskMessage");if(p&&!document.getElementById("deskLoad").hidden)p.textContent="Startup error: "+(e.message||"Resource failed")});window.addEventListener("unhandledrejection",e=>{const p=document.getElementById("deskMessage");if(p&&!document.getElementById("deskLoad").hidden)p.textContent="Startup error: "+(e.reason?.message||String(e.reason))});</script><style>#deskLoad{display:none!important}body:not(.guest-ready) #spatial{visibility:hidden}</style></head><body><div id="deskLoad"><h2>Public Records Access · V0.5.2</h2><p id="deskMessage">Loading guest scene…</p><input id="deskFile" type="file" accept=".json"></div><header><h1>Imperial Design Studio</h1><small>V0.3.28 · Vector & spatial design office</small></header><nav id="toolbar"></nav><main><aside><h3>Geometric shapes</h3><div class="library" id="basic"></div><h3>19th-century military & heraldry</h3><div class="library" id="military"></div></aside><section class="workspace"><canvas id="canvas" width="1000" height="700"></canvas></section><aside><h3>Object properties</h3><div id="props"></div><div id="textPanel" class="text-panel" hidden><h3>Text formatting</h3><input id="fontFamily" class="font-input" list="fontList" placeholder="Search or type font name" aria-label="Font family"><datalist id="fontList"></datalist><label>Font size (px)<input id="fontSize" type="number" min="1" max="2000"></label><label>Text colour<input id="textColour" type="color"></label><div class="colour-tools"><input id="textHex" aria-label="Text HEX colour" maxlength="7"><button id="textCopy">Copy</button></div><div class="format-buttons"><button id="textBold" title="Bold"><b>B</b></button><button id="textItalic" title="Italic"><i>I</i></button><button id="textUnderline" title="Underline"><u>U</u></button></div><label>Text alignment<select id="textAlign"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option><option value="justify">Justify</option></select></label><small>Double-click text to edit. Drag circular handles to resize.</small></div><h3>Material &amp; Texture</h3><div id="materials"><label>Apply to<select id="matTarget"><option value="object">Selection</option><option value="canvas">Canvas</option></select></label><label>Texture target<select id="matSurface"><option value="auto">Automatic</option><option value="fill">Fill only</option><option value="stroke">Outline only</option><option value="both">Fill and outline</option></select></label><label>Material<select id="matKind"></select></label><canvas id="matPreview" width="200" height="80" style="width:100%;border:1px solid #777"></canvas><label>Tint<input id="matTint" type="color" value="#573824"></label><label>Scale %<input id="matScale" type="number" min="10" max="300" value="100"></label><label>Rotation °<input id="matAngle" type="number" value="0"></label><label>Intensity<input id="matStrength" type="range" min="0" max="100" value="80"></label><label>Fit<select id="matFit"><option>Repeat</option><option>Stretch</option><option>Cover</option></select></label><label>Offset X<input id="matX" type="number" value="0"></label><label>Offset Y<input id="matY" type="number" value="0"></label><button id="matImport">Import texture</button><input id="matFile" type="file" accept="image/*" hidden><button id="matApply">Apply material</button><button id="matClear">Solid colour</button><small>High-resolution generated textures or your own image. Select an object before applying.</small></div><h3>Alignment</h3><label>Align to<select id="alignMode"><option value="canvas">Canvas</option><option value="objects">Selected shapes</option></select></label><div id="alignTools" class="align-tools"></div><h3>Canvas</h3><label>Width<input id="cw" type="number" value="1000" min="1" max="6000"></label><label>Height<input id="ch" type="number" value="700" min="1" max="6000"></label><label>Background<input id="bg" type="color" value="#ffffff"></label><label>Transparent<input id="transparent" type="checkbox"></label><label>Auto align to canvas<input id="autoCanvas" type="checkbox" checked></label><label>Auto align to shapes<input id="autoShapes" type="checkbox" checked></label><label>Rotation snap (45°)<input id="rotationSnap" type="checkbox" checked></label><label>Grid snap<input id="snap" type="checkbox"></label><label>Zoom<input id="zoom" type="range" min="25" max="200" value="100"></label><div class="canvas-actions"><button id="resize">Apply dimensions</button><label>Padding (px)<input id="padding" type="number" min="0" max="1000" value="0"></label><button id="fitSelection">Fit canvas to selection</button><button id="fitArtwork">Fit canvas to artwork</button></div><h3>Layers</h3><small>Top layer appears in front. Drag rows to reorder.</small><div class="layer-actions"><button id="layerUp">↑ Up</button><button id="layerDown">↓ Down</button><button id="layerRename">Rename</button></div><div id="layers"></div></aside></main><footer id="status">Ready</footer><input type="file" id="file" hidden accept=".json,.svg,.png,.jpg,.jpeg"><script>
  'use strict';
 // Explicit browser checkpoints, separate from the existing 2D autosave.
 function browserProject(mode,value){return new Promise((resolve,reject)=>{const request=indexedDB.open('imperial-design-studio-projects',1);request.onupgradeneeded=()=>request.result.createObjectStore('projects');request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Browser storage is blocked by another tab.'));request.onsuccess=()=>{const db=request.result;try{const writing=value!==undefined,tx=db.transaction('projects',writing?'readwrite':'readonly'),store=tx.objectStore('projects'),op=writing?store.put({savedAt:Date.now(),value},mode):store.get(mode);tx.oncomplete=()=>{db.close();resolve(writing?true:op.result)};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||op.error||new Error('Storage transaction failed'))};}catch(e){db.close();reject(e)}}})}
@@ -726,8 +726,8 @@ function deskTween(duration, update, movesObjects = true) {
     });
 }
 // Camera and travel shared by the public and staff desks.
-const deskVector = (x,y,z) => new T.Vector3(x,y,z);
-const deskMotionMedia = matchMedia('(prefers-reduced-motion: reduce)');
+const deskVector=(x,y,z)=>new T.Vector3(x,y,z);
+const deskMotionMedia=matchMedia('(prefers-reduced-motion: reduce)');
 function deskAnimate(ms,update,geometry=true) {
     if(!deskMotionMedia.matches) return deskTween(ms,update,geometry);
     update(1);
@@ -735,21 +735,13 @@ function deskAnimate(ms,update,geometry=true) {
     else invalidateSceneFrame();
     return Promise.resolve();
 }
-function deskCamera(position,target,ms=1050) {
-    const previousTarget=orbit.target.clone();
-    const from=new T.Spherical().setFromVector3(camera.position.clone().sub(previousTarget));
-    const to=new T.Spherical().setFromVector3(position.clone().sub(target));
-    const delta=Math.atan2(Math.sin(to.theta-from.theta),Math.cos(to.theta-from.theta));
-    const offset=new T.Spherical();
+function deskCamera(position,target,ms=1100) {
+    const from=camera.position.clone(), focus=orbit.target.clone();
     return deskAnimate(ms,t=>{
-        orbit.target.lerpVectors(previousTarget,target,t);
-        offset.set(T.MathUtils.lerp(from.radius,to.radius,t),T.MathUtils.lerp(from.phi,to.phi,t),from.theta+delta*t);
-        camera.position.setFromSpherical(offset).add(orbit.target);
+        camera.position.lerpVectors(from,position,t);
+        orbit.target.lerpVectors(focus,target,t);
         orbit.update();
     },false);
-}
-function deskRaiseCamera() {
-    return deskCamera(camera.position.clone().add(deskVector(0,175,0)),orbit.target.clone(),440);
 }
 function deskAltitude(width,length) {
     const aspect=Math.max(.28,camera.aspect);
@@ -758,11 +750,19 @@ function deskAltitude(width,length) {
 function deskOverhead(target,altitude,dock=false) {
     const focus=target.clone();
     if(dock) focus.z+=altitude*.12;
-    return deskCamera(focus.clone().add(deskVector(0,altitude,.12)),focus,1180);
+    return deskCamera(focus.clone().add(deskVector(0,altitude,.12)),focus,dock?1250:1100);
 }
-function deskShift(object,destination,ms=520) {
+function deskShift(object,destination,ms=500) {
     const from=object.position.clone();
+    if(from.distanceToSquared(destination)<.01) return Promise.resolve();
     return deskAnimate(ms,t=>object.position.lerpVectors(from,destination,t));
+}
+function deskTurn(object,angle,ms) {
+    const start=object.quaternion.clone();
+    return deskAnimate(ms,t=>object.quaternion.slerpQuaternions(start,angle,t));
+}
+async function deskPath(object,points) {
+    for(const point of points) await deskShift(object,point);
 }
 function deskBounds(object) {
     object.updateWorldMatrix(true,true);
@@ -778,10 +778,10 @@ function deskSurfaceAt(id,x,z) {
     const surface=meshes.get(id);
     surface.updateWorldMatrix(true,true);
     const above=new T.Raycaster(deskVector(x,2000,z),deskVector(0,-1,0));
-    return above.intersectObject(surface,true)[0]?.point.y ?? deskBounds(surface).max.y;
+    return above.intersectObject(surface,true)[0]?.point.y??deskBounds(surface).max.y;
 }
 function deskCrossHeight(from,to,movingBounds,obstacles) {
-    const movingSize=movingBounds.getSize(new T.Vector3());
+    const size=movingBounds.getSize(new T.Vector3());
     const start=deskVector(from.x,0,from.z),end=deskVector(to.x,0,to.z);
     const ray=new T.Ray(start,end.clone().sub(start).normalize());
     const length=start.distanceTo(end);
@@ -789,34 +789,17 @@ function deskCrossHeight(from,to,movingBounds,obstacles) {
     for(const obstacle of obstacles) {
         if(!obstacle?.visible) continue;
         const box=deskBounds(obstacle);
-        const footprint=new T.Box3(deskVector(box.min.x-movingSize.x/2,-1,box.min.z-movingSize.z/2),
-            deskVector(box.max.x+movingSize.x/2,1,box.max.z+movingSize.z/2));
+        const footprint=new T.Box3(deskVector(box.min.x-size.x/2,-1,box.min.z-size.z/2),
+            deskVector(box.max.x+size.x/2,1,box.max.z+size.z/2));
         const hit=ray.intersectBox(footprint,new T.Vector3());
-        if(footprint.containsPoint(start) || (hit&&hit.distanceTo(start)<=length)) top=Math.max(top,box.max.y);
+        if(footprint.containsPoint(start)||(hit&&hit.distanceTo(start)<=length)) top=Math.max(top,box.max.y);
     }
     return top;
 }
-async function deskCarry(object,surface,clearance,obstacles,altitude) {
-    const from=object.position.clone(),bounds=deskBounds(object);
-    const lift=from.y-bounds.min.y;
-    const landing=deskVector(surface.x,surface.y+lift+.6,surface.z);
-    const y=Math.max(clearance,deskCrossHeight(from,landing,bounds,obstacles)+16,from.y+20,landing.y+26)+lift;
-    const raised=deskVector(from.x,y,from.z);
-    const overDesk=deskVector(landing.x,y,landing.z);
-    await deskShift(object,raised,560);
-    await Promise.all([deskShift(object,overDesk,920),deskOverhead(surface,altitude)]);
-    await deskShift(object,landing,620);
-    return {from,raised,overDesk,landing};
-}
-async function deskReturn(object,trip) {
-    await deskShift(object,trip.overDesk,460);
-    await deskShift(object,trip.raised,800);
-    await deskShift(object,trip.from,520);
-}
-async function deskBookHinge(hinge,angle) {
+async function deskBookHinge(hinge,angle,ms=850) {
     if(!hinge) return;
     const start=hinge.rotation.z;
-    await deskAnimate(920,t=>{hinge.rotation.z=T.MathUtils.lerp(start,angle,t);});
+    await deskAnimate(ms,t=>{hinge.rotation.z=T.MathUtils.lerp(start,angle,t);});
 }
 function deskEligible(item) { return item&&!item.hidden&&[5,12,91].includes(item.id); }
 function deskPick(event) {
@@ -842,37 +825,22 @@ async function deskOpen(d) {
     const g=meshes.get(d.id);
     const pane=deskCurrent={d,g};
     try {
-        await deskRaiseCamera();
         if(d.id===91) {
             const hinge=g.userData.dispatchHinge;
             pane.lid=hinge.rotation.x;
-            const inside=g.localToWorld(deskVector(0,d.h*.2,0));
-            await Promise.all([
-                deskAnimate(900,t=>{hinge.rotation.x=T.MathUtils.lerp(pane.lid,-105*Math.PI/180,t);}),
-                deskOverhead(inside,deskAltitude(d.w,d.l))
-            ]);
+            await deskAnimate(800,t=>{hinge.rotation.x=T.MathUtils.lerp(pane.lid,-110*Math.PI/180,t);});
             parent.postMessage({vamGuest:'open',tab:'updates'},location.origin);
             return;
         }
-        const sibling=meshes.get(d.id===5?12:5);
-        pane.sibling={g:sibling,home:sibling.position.clone()};
-        const park=sibling.position.clone();
-        park.x=d.id===5?472:-472;
-        // Centre the opened spread while leaving room for the other closed book.
-        const landing=deskVector(d.w*.49,0,62);
-        landing.y=deskSurfaceAt(19,landing.x,landing.z);
         const hinge=g.userData.bookHinge;
         pane.angle=hinge?.rotation.z??0;
-        await Promise.all([
-            deskShift(sibling,park,720),
-            deskOverhead(deskBounds(g).getCenter(new T.Vector3()),deskAltitude(d.w,d.l))
-        ]);
-        const obstacles=[66,67,91].map(id=>meshes.get(id));
-        pane.trip=await deskCarry(g,landing,g.position.y+26,obstacles,deskAltitude(d.w*2.2,d.l));
-        await deskBookHinge(hinge,Math.PI*.94);
+        const focus=deskBounds(g).getCenter(new T.Vector3());
+        await deskOverhead(focus,Math.max(d.w,d.l)*2.6);
+        await deskBookHinge(hinge,155*Math.PI/180);
         parent.postMessage({vamGuest:'open',tab:d.id===5?'personnel':'ranks'},location.origin);
     } catch(error) {
         console.error(error);
+        deskCurrent=null;
         parent.postMessage({vamGuest:'failed',message:'The public desk could not open that compartment.'},location.origin);
     } finally {
         deskBusy=false;
@@ -888,12 +856,10 @@ async function closeGuest() {
         if(pane.lid!==undefined) {
             const hinge=pane.g.userData.dispatchHinge;
             const angle=hinge.rotation.x;
-            await Promise.all([deskAnimate(820,t=>{hinge.rotation.x=T.MathUtils.lerp(angle,pane.lid,t);}),
-                deskCamera(deskHome,deskTarget)]);
+            await deskAnimate(800,t=>{hinge.rotation.x=T.MathUtils.lerp(angle,pane.lid,t);});
         } else {
-            await deskBookHinge(pane.g.userData.bookHinge,pane.angle);
-            if(pane.trip) await deskReturn(pane.g,pane.trip);
-            await Promise.all([deskShift(pane.sibling.g,pane.sibling.home,720),deskCamera(deskHome,deskTarget)]);
+            await deskBookHinge(pane.g.userData.bookHinge,pane.angle,650);
+            await deskCamera(deskHome,deskTarget);
         }
     } finally {
         deskCurrent=null;
